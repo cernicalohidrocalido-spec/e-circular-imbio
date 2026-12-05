@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img">
+  <title>Ciclo de la economía circular</title>
+  <defs>
+    <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#16A34A"/>
+    </marker>
+  </defs>
+  <path d="M 266.6 114.8 A 128 128 0 0 1 363.0 204.7" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" marker-end="url(#flecha)"/>
+  <path d="M 365.2 266.6 A 128 128 0 0 1 275.3 363.0" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" marker-end="url(#flecha)"/>
+  <path d="M 213.4 365.2 A 128 128 0 0 1 117.0 275.3" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" marker-end="url(#flecha)"/>
+  <path d="M 114.8 213.4 A 128 128 0 0 1 204.7 117.0" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" marker-end="url(#flecha)"/>
+  <circle cx="240" cy="240" r="64" fill="#0F4C81"/>
+  <text x="240" y="234" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="700">Economía</text>
+  <text x="240" y="256" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, Arial, sans-serif" font-size="18" font-weight="700">circular</text>
+  <circle cx="240" cy="112" r="22" fill="#FFFFFF" stroke="#16A34A" stroke-width="4"/>
+  <circle cx="368" cy="240" r="22" fill="#FFFFFF" stroke="#16A34A" stroke-width="4"/>
+  <circle cx="240" cy="368" r="22" fill="#FFFFFF" stroke="#16A34A" stroke-width="4"/>
+  <circle cx="112" cy="240" r="22" fill="#FFFFFF" stroke="#16A34A" stroke-width="4"/>
+  <text x="240" y="74" text-anchor="middle" fill="#14532D" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Diseñar</text>
+  <text x="398" y="246" text-anchor="start" fill="#14532D" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Usar</text>
+  <text x="240" y="418" text-anchor="middle" fill="#14532D" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Reparar</text>
+  <text x="82" y="246" text-anchor="end" fill="#14532D" font-family="Montserrat, Arial, sans-serif" font-size="16" font-weight="700">Reciclar</text>
+</svg>

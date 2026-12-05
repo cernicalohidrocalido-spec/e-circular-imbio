@@ -13,6 +13,7 @@
   --verde-oscuro:#14532D; --verde:#16A34A; --verde-claro:#DCFCE7;
   --azul:#0F4C81; --azul-claro:#E0F2FE; --texto:#1F2937; --fondo:#F8FAFC;
   --blanco:#FFFFFF; --borde:#D6DEE8; --muted:#4B5563;
+  --imbio:#002A5C;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
@@ -33,7 +34,7 @@ section:first-of-type{border-top:0}
 .kicker{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);font-weight:700;margin-bottom:.4rem}
 
 /* Encabezado y navegación */
-header.top{background:var(--verde-oscuro);color:#fff;position:sticky;top:0;z-index:10}
+header.top{background:var(--imbio);color:#fff;position:sticky;top:0;z-index:10}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
 .logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.02em;color:#fff;text-decoration:none}
 .logo span{color:var(--verde-claro);font-weight:600}
@@ -103,7 +104,16 @@ input[type=number]{width:100%;padding:9px 11px;border:1px solid #B8C4D2;border-r
 .chip[aria-pressed="true"]{background:var(--azul);color:#fff}
 .empty{border:2px dashed #B8C4D2;border-radius:12px;padding:26px;text-align:center;color:var(--muted);margin-top:16px;background:#fff}
 
-footer{background:var(--texto);color:#D1D5DB;padding:32px 0;font-size:.92rem}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.brand-logo{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px}
+.brand-text strong{display:block;font-family:var(--serif);font-size:1.15rem}
+.brand-text strong span{color:#BFE3F5;font-weight:600}
+.brand-text small{display:block;font-size:.78rem;color:#C9DCEB;letter-spacing:.02em}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.foot-credit{display:flex;gap:12px;align-items:center;font-size:.9rem}
+.foot-credit img{background:#fff;border-radius:6px;padding:3px;height:40px;width:auto}
+
+footer{background:var(--imbio);color:#D1D5DB;padding:32px 0;font-size:.92rem}
 footer a{color:#A7F3D0}
 footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
 
@@ -119,7 +129,10 @@ footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#inicio">ECIRCULAR <span>Aguascalientes</span></a>
+    <a class="brand" href="#inicio">
+      <img class="brand-logo" src="assets/logo_ayuntamiento.jpg" alt="H. Ayuntamiento de Pabellón de Arteaga" width="44" height="44">
+      <span class="brand-text"><strong>ECIRCULAR <span>Aguascalientes</span></strong><small>IMBIO · Biodiversidad y Protección Ambiental</small></span>
+    </a>
     <nav aria-label="Principal">
       <ul>
         <li><a href="#concepto">Concepto</a></li>
@@ -354,9 +367,19 @@ footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
 </main>
 
 <footer>
-  <div class="wrap">
-    <div><strong>ECIRCULAR Aguascalientes</strong> · Plataforma de Economía Circular</div>
-    <div class="small">Iniciativa impulsada por el Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO), Pabellón de Arteaga, Aguascalientes. Información con fines educativos e informativos.</div>
+  <div class="wrap foot">
+    <div>
+      <strong>ECIRCULAR Aguascalientes</strong> · Plataforma de Economía Circular
+      <div class="small">Iniciativa impulsada por el Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO), Pabellón de Arteaga, Aguascalientes.</div>
+    </div>
+    <div class="foot-credit">
+      <img src="assets/logo_ayuntamiento.jpg" alt="H. Ayuntamiento de Pabellón de Arteaga">
+      <div>
+        <strong>IMBIO — Instituto Municipal de Biodiversidad</strong><br>
+        H. Ayuntamiento de Pabellón de Arteaga<br>
+        © IMBIO · Pabellón de Arteaga, Aguascalientes
+      </div>
+    </div>
   </div>
 </footer>
 

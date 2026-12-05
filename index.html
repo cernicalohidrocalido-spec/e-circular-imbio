@@ -415,29 +415,63 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <p class="lead">Datos del Informe final PS-098/2024-LICITACIÓN-SSMAA (febrero 2025), elaborado para la Secretaría de Sustentabilidad, Medio Ambiente y Agua de Aguascalientes. Son estimaciones del estudio, no registros verificados de operación.</p>
     </div>
     <div class="stats">
-      <div class="stat"><strong>1,161 t/día</strong><span>generación estimada de RSU en 2025 (423,744 t al año)</span></div>
-      <div class="stat"><strong>1,288 t/día</strong><span>proyección para 2030, con incremento anual de 1 % en la generación per cápita</span></div>
-      <div class="stat"><strong>0.749 kg/hab/día</strong><span>generación per cápita regional usada en el estudio (2025)</span></div>
-      <div class="stat"><strong>69.9 %</strong><span>de los RSU del estado se genera en el municipio de Aguascalientes</span></div>
+      <div class="stat"><strong>1,161 t/día</strong><span>generación estimada de RSU en el estado (2024)</span></div>
+      <div class="stat"><strong>1,288 t/día</strong><span>proyección para 2030 con incremento anual de 1 % en la generación per cápita</span></div>
+      <div class="stat"><strong>97.9 %</strong><span>cobertura estatal de recolección (censo 2021, citado en el informe)</span></div>
+      <div class="stat"><strong>68 %</strong><span>de los RSU de Aguascalientes son residuos orgánicos (caracterización 2025)</span></div>
     </div>
+
     <div class="chart-grid">
-      <div class="chart-card">
-        <h3>Participación por municipio</h3>
-        <div class="chart-box"><canvas id="chart-mun" role="img" aria-label="Participación en la generación de RSU: Aguascalientes 69.9 %, Jesús María 9.6 %, San Francisco de los Romo 5.2 %, entre otros"></canvas></div>
-        <p class="note">Fuente: informe PS-098/2024, tabla 1.81. La suma de porcentajes es 99.9 % por redondeo.</p>
-      </div>
       <div class="chart-card">
         <h3>Proyección de generación de RSU (t/día)</h3>
         <div class="chart-box"><canvas id="chart-proy" role="img" aria-label="Proyección de generación de RSU en el estado de 2025 a 2044, de 1,161 a 1,645 toneladas diarias"></canvas></div>
-        <p class="note">Fuente: informe PS-098/2024, tabla 1.33. Año base 2025; el estudio aplica 1 % anual de incremento a la generación per cápita.</p>
+        <p class="note">Fuente: informe PS-098/2024, tabla 1.33. Año base 2025.</p>
+      </div>
+      <div class="chart-card">
+        <h3>Composición general de los RSU</h3>
+        <div class="chart-box"><canvas id="chart-comp" role="img" aria-label="Composición: 68 % orgánicos, 21 % reciclables, 10 % confinables, 1 % peligrosos"></canvas></div>
+        <p class="note">Fuente: informe PS-098/2024, tabla 1.78, promedio estatal con base en el estudio de caracterización 2025.</p>
       </div>
     </div>
+
+    <h3 style="margin-top:36px">Generación por municipio (2024)</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Municipio</th><th>Población</th><th>RSU (t/día)</th><th>Per cápita (kg/hab/día)</th><th>Fracción orgánica</th></tr></thead>
+        <tbody>
+          <tr><td>Aguascalientes</td><td class="num">1,029,221</td><td class="num">813.1</td><td class="num">0.79</td><td class="num">56.7 %</td></tr>
+          <tr><td>Jesús María</td><td class="num">141,363</td><td class="num">111.7</td><td class="num">0.79</td><td class="num">56.7 %</td></tr>
+          <tr><td>San Francisco de los Romo</td><td class="num">76,129</td><td class="num">60.1</td><td class="num">0.79</td><td class="num">56.7 %</td></tr>
+          <tr><td>Calvillo</td><td class="num">60,886</td><td class="num">37.1</td><td class="num">0.61</td><td class="num">54.8 %</td></tr>
+          <tr><td>Rincón de Romos</td><td class="num">60,808</td><td class="num">37.1</td><td class="num">0.61</td><td class="num">54.8 %</td></tr>
+          <tr><td>Asientos</td><td class="num">57,713</td><td class="num">35.2</td><td class="num">0.61</td><td class="num">54.8 %</td></tr>
+          <tr><td>Pabellón de Arteaga</td><td class="num">49,080</td><td class="num">29.9</td><td class="num">0.61</td><td class="num">54.8 %</td></tr>
+          <tr><td>Tepezalá</td><td class="num">23,292</td><td class="num">11.6</td><td class="num">0.5</td><td class="num">37.0 %</td></tr>
+          <tr><td>El Llano</td><td class="num">21,824</td><td class="num">10.9</td><td class="num">0.5</td><td class="num">37.0 %</td></tr>
+          <tr><td>Cosío</td><td class="num">18,719</td><td class="num">9.4</td><td class="num">0.5</td><td class="num">37.0 %</td></tr>
+          <tr><td>San José de Gracia</td><td class="num">10,083</td><td class="num">5.0</td><td class="num">0.5</td><td class="num">37.0 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Fuente: informe PS-098/2024, tabla 1.79. El total de RSU suma 1,161.1 t/día. Los valores per cápita son los del estudio y no coinciden con la referencia nacional de SEMARNAT (1.076 kg/hab/día).</p>
+
     <h3 style="margin-top:36px">Destino de los RSU</h3>
     <div class="cards">
-      <article class="card"><span class="tag">Relleno sanitario San Nicolás</span><h3>88 % de los RSU</h3><p>Según el informe, este sitio recibe 88 % de los RSU, con 54 % de fracción orgánica.</p></article>
-      <article class="card"><span class="tag">CARS La Loma</span><h3>12 % de los RSU</h3><p>Según el informe, este centro recibe 12 % de los RSU, con 49 % de fracción orgánica.</p></article>
+      <article class="card"><span class="tag">Relleno sanitario San Nicolás</span><h3>92 % de los RSU</h3><p>Recibe 1,068.2 t/día, con 54 % de fracción orgánica.</p></article>
+      <article class="card"><span class="tag">CARS La Loma</span><h3>8 % de los RSU</h3><p>Recibe 94.6 t/día, con 49 % de fracción orgánica.</p></article>
     </div>
-    <p class="note">Ambas cifras de destino provienen de la página 175 del informe y son referenciales para el año de análisis.</p>
+    <p class="note">Fuente: informe PS-098/2024, tabla 1.80 (cifras con base en RSU). El texto de la página 175 indica 88 % y 12 %; la tabla es la cifra de referencia.</p>
+
+    <h3 style="margin-top:36px">Acciones propuestas en el informe</h3>
+    <div class="cards">
+      <article class="card"><h3>Normatividad</h3><p>Actualizar el programa estatal y los reglamentos municipales, con enfoque en economía circular y fortalecimiento institucional.</p></article>
+      <article class="card"><h3>Separación y municipios</h3><p>Fortalecer a los municipios y la capacitación comunitaria, con separación en la fuente, reciclaje y valorización.</p></article>
+      <article class="card"><h3>Rutas y flota</h3><p>Rediseñar rutas de recolección por municipio y reponer al menos 49 vehículos recolectores en el estado.</p></article>
+      <article class="card"><h3>Disposición</h3><p>Cerrar el sitio actual de San Nicolás, construir un relleno nuevo en el predio contiguo y rehabilitar estaciones de transferencia.</p></article>
+      <article class="card"><h3>Gestión intermunicipal</h3><p>Crear un organismo intermunicipal para planear, operar y evaluar los servicios regionales de residuos.</p></article>
+      <article class="card"><h3>Inversión</h3><p>El informe identifica $357.4 millones de pesos en infraestructura para implementar estas acciones.</p></article>
+    </div>
+    <p class="note">Estas son propuestas del consultor, no decisiones de la administración. Consulta el informe completo para el detalle de cada alternativa.</p>
   </div>
 </section>
 
@@ -526,7 +560,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <li>SEMARNAT. Diagnóstico Básico para la Gestión Integral de los Residuos 2026 (citado a través de Proyectos México).</li>
       <li>Circle Economy y Deloitte. The Circularity Gap Report 2026: The Value Gap. <a href="https://circularity-gap.world/report/2026/cgr-2026-introduction" rel="noopener">Sitio del informe</a></li>
       <li>Circle Economy y Deloitte. Circularity Gap Report 2025 (indicador de 6.9 %). <a href="https://www.sitra.fi/en/articles/circularity-gap-report-2025-cgr/" rel="noopener">Resumen</a></li>
-      <li>SSMAA de Aguascalientes, con Madridestrategia. Informe final PS-098/2024-LICITACIÓN-SSMAA: Servicio de consultoría para estudios de prefactibilidad del Programa de Manejo Integral de Residuos del Estado de Aguascalientes (febrero 2025).</li>
+      <li>SSMAA de Aguascalientes, con Madridestrategia. Informe final PS-098/2024-LICITACIÓN-SSMAA: Servicio de consultoría profesional técnica para estudios de prefactibilidad del Programa de Manejo Integral de Residuos del Estado de Aguascalientes (febrero 2025).</li>
     </ul>
     <p class="note" style="margin-top:16px">Revisión de fuentes: diciembre de 2026. El año de cada dato aparece junto a él.</p>
   </div>
@@ -629,18 +663,6 @@ function renderCharts(){
 
 function renderAgsCharts(){
   if (typeof Chart === "undefined") return;
-  new Chart(document.getElementById("chart-mun"), {
-    type: "bar",
-    data: {
-      labels: ["Aguascalientes","Jesús María","San Francisco de los Romo","Calvillo","Rincón de Romos","Asientos","Pabellón de Arteaga","Tepezalá","Cosío","El Llano","San José de Gracia"],
-      datasets: [{ data: [69.9,9.6,5.2,3.2,3.2,3.0,2.6,1.0,0.9,0.9,0.4], backgroundColor: "#0F4C81", borderRadius: 6 }]
-    },
-    options: {
-      indexAxis: "y", maintainAspectRatio: false,
-      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.x + " %" } } },
-      scales: { x: { ticks: { callback: v => v + " %" }, grid: { color: "#EEF2F6" } }, y: { grid: { display: false } } }
-    }
-  });
   const years = [];
   for (let y = 2025; y <= 2044; y++) years.push(String(y));
   const proy = [1160.94,1186.51,1212.02,1237.43,1262.76,1288.05,1313.36,1338.67,1364.02,1389.40,1414.81,1440.27,1465.72,1491.15,1516.46,1541.65,1567.19,1593.16,1618.74,1644.74];
@@ -655,6 +677,14 @@ function renderAgsCharts(){
       plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString("es-MX") + " t/día" } } },
       scales: { y: { ticks: { callback: v => v.toLocaleString("es-MX") }, grid: { color: "#EEF2F6" } }, x: { ticks: { autoSkip: true, maxTicksLimit: 10 }, grid: { display: false } } }
     }
+  });
+  new Chart(document.getElementById("chart-comp"), {
+    type: "doughnut",
+    data: {
+      labels: ["Orgánicos (68 %)", "Reciclables (21 %)", "Confinables (10 %)", "Peligrosos (1 %)"],
+      datasets: [{ data: [68, 21, 10, 1], backgroundColor: ["#16A34A", "#0F4C81", "#9CA3AF", "#B91C1C"], borderWidth: 0 }]
+    },
+    options: { maintainAspectRatio: false, cutout: "58%", plugins: { legend: { position: "bottom" } } }
   });
 }
 

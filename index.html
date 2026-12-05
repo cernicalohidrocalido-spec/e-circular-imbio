@@ -265,6 +265,19 @@ footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
     <div class="bars" id="bars-rsu" aria-label="Comparativo de residuos sólidos urbanos"></div>
     <p class="note">Recolección: INEGI, dato 2022. Generación total: SEMARNAT, Diagnóstico Básico 2026. Las cifras no son directamente comparables porque miden conceptos distintos.</p>
 
+    <div class="grid-2" style="margin-top:18px">
+      <div class="card">
+        <h3>Circularidad global</h3>
+        <div style="position:relative;height:260px"><canvas id="chart-circ" role="img" aria-label="Circularidad global: 7.2 % en 2024 y 6.9 % en 2025"></canvas></div>
+        <p class="note">Fuente: Circle Economy y Deloitte, Circularity Gap Report 2025 (dato 2024 citado en la misma serie).</p>
+      </div>
+      <div class="card">
+        <h3>Residuos ingresados a plantas de tratamiento (INEGI, 2022)</h3>
+        <div style="position:relative;height:260px"><canvas id="chart-rec" role="img" aria-label="42.3 % recuperado y 57.7 % no recuperado de los residuos que ingresan a plantas"></canvas></div>
+        <p class="note">Fuente: INEGI, dato 2022. El 57.7 % no recuperado es un cálculo: 100 menos 42.3.</p>
+      </div>
+    </div>
+
     <h3 style="margin-top:28px">Destino de los residuos recolectados (INEGI, 2022)</h3>
     <div class="grid-2" style="margin-top:12px">
       <div class="card"><strong style="font-family:var(--serif);font-size:1.8rem;color:var(--azul)">108,146</strong><p>toneladas diarias recolectadas en el país.</p></div>
@@ -384,7 +397,40 @@ footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script>
+function renderCharts(){
+  if (typeof Chart === "undefined") return;
+  Chart.defaults.font.family = "Montserrat, Arial, sans-serif";
+  Chart.defaults.color = "#1F2937";
+
+  new Chart(document.getElementById("chart-circ"), {
+    type: "line",
+    data: {
+      labels: ["2024","2025"],
+      datasets: [{ label: "Circularidad global (%)", data: [7.2, 6.9], borderColor: "#0F4C81", backgroundColor: "#0F4C81", tension: 0, pointRadius: 6 }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { min: 0, max: 10, title: { display: true, text: "%" } } }
+    }
+  });
+
+  new Chart(document.getElementById("chart-rec"), {
+    type: "doughnut",
+    data: {
+      labels: ["Recuperado (42.3 %)", "No recuperado (57.7 %)"],
+      datasets: [{ data: [42.3, 57.7], backgroundColor: ["#16A34A", "#D6DEE8"], borderWidth: 0 }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { position: "bottom" } }
+    }
+  });
+}
+renderCharts();
+
 /* ---------- Datos de referencia (fuentes en la sección Fuentes) ---------- */
 const RSU = [
   {label:"Generación total (SEMARNAT 2026)", value:139902, max:139902, cls:""},

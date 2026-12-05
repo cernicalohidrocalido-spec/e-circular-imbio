@@ -178,6 +178,22 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
   .foot-credit{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.ladder { display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
+.paso { background: #fff; border: 1px solid #d6dde6; border-radius: 12px; overflow: hidden; transition: box-shadow .2s; }
+.paso:hover { box-shadow: 0 4px 14px rgba(0,42,92,.08); }
+.paso-btn { all: unset; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 16px; padding: 16px 18px; cursor: pointer; }
+.paso-btn:focus-visible { outline: 3px solid var(--verde, #16A34A); outline-offset: -3px; border-radius: 12px; }
+.paso-num { flex: 0 0 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.1rem; }
+.paso-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.paso-txt strong { color: var(--imbio, #002A5C); font-size: 1.05rem; }
+.paso-txt span { color: #4b5563; font-size: .95rem; line-height: 1.45; }
+.paso-chev { font-size: 1.4rem; color: var(--imbio, #002A5C); width: 24px; text-align: center; }
+.paso-ej { padding: 0 18px 18px 78px; }
+.paso-ej[hidden] { display: none; }
+.paso-ej p { margin: 0 0 8px; font-weight: 600; color: var(--imbio, #002A5C); font-size: .9rem; text-transform: uppercase; letter-spacing: .04em; }
+.paso-ej ul { margin: 0; padding-left: 18px; color: #374151; line-height: 1.6; }
+@media (max-width: 560px) { .paso-ej { padding-left: 18px; } }
 </style>
 </head>
 <body>
@@ -268,13 +284,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <div>
         <p>Los productos se diseñan para durar, repararse y reutilizarse. Cuando ya no sirven como producto, sus componentes regresan al ciclo productivo.</p>
         <p>En la práctica, esto se ordena en una jerarquía: cuanto más arriba esté una acción, menos recursos consume y menos impacto genera.</p>
-        <div class="ladder" role="list">
-          <div class="rung" role="listitem"><i>1</i><div><b>Rechazar y reducir</b><span>Evitar el consumo innecesario o diseñar con menos material.</span></div></div>
-          <div class="rung" role="listitem"><i>2</i><div><b>Reutilizar</b><span>Dar un segundo uso al producto tal como está.</span></div></div>
-          <div class="rung" role="listitem"><i>3</i><div><b>Reparar y renovar</b><span>Extender la vida útil mediante mantenimiento o restauración.</span></div></div>
-          <div class="rung" role="listitem"><i>4</i><div><b>Reciclar</b><span>Convertir residuos en materia prima secundaria.</span></div></div>
-          <div class="rung" role="listitem"><i>5</i><div><b>Disponer</b><span>Último recurso: confinar solo lo que no pudo aprovecharse.</span></div></div>
-        </div>
+        <div class="ladder" id="escalera" role="list"></div>
       </div>
     </div>
   </div>
@@ -770,6 +780,67 @@ renderCharts();
 renderAgsCharts();
 renderDir();
 calc1(); calc2(); calc3();
+</script>
+<script>
+(function () {
+  const PASOS = [
+    { n: 1, titulo: "Rechazar y reducir", desc: "Evitar el consumo innecesario o diseñar con menos material.", color: "#14532d",
+      ejemplos: [
+        "Llevar bolsa de tela o mochila al súper y decir no a popotes y cubiertos desechables.",
+        "Imprimir solo lo necesario y, cuando haga falta, a doble cara.",
+        "Hacer una lista de compras para no comprar comida que termina tirada."
+      ] },
+    { n: 2, titulo: "Reutilizar", desc: "Dar un segundo uso al producto tal como está.", color: "#16A34A",
+      ejemplos: [
+        "Guardar frascos de vidrio para almacenar alimentos, semillas o tornillos.",
+        "Donar ropa, juguetes o muebles en buen estado a casas de asistencia o grupos vecinales.",
+        "Comprar detergente o jabón a granel o en envase recargable."
+      ] },
+    { n: 3, titulo: "Reparar y renovar", desc: "Extender la vida útil mediante mantenimiento o restauración.", color: "#16A34A",
+      ejemplos: [
+        "Llevar los zapatos al zapatero para cambiar suela o tacón.",
+        "Cambiar el empaque o la válvula de una llave que gotea, en lugar de tirar la llave.",
+        "Reemplazar la batería o la pantalla del celular en lugar de comprar uno nuevo."
+      ] },
+    { n: 4, titulo: "Reciclar", desc: "Convertir residuos en materia prima secundaria.", color: "#16A34A",
+      ejemplos: [
+        "Separar PET, aluminio y cartón limpios y entregarlos a un centro de acopio o recolector autorizado.",
+        "Hacer composta con cáscaras de fruta y restos de verdura.",
+        "Llevar pilas, baterías y aparatos electrónicos a un punto de acopio especial, no al bote común."
+      ] },
+    { n: 5, titulo: "Disponer", desc: "Último recurso: confinar solo lo que no pudo aprovecharse.", color: "#9CA3AF",
+      ejemplos: [
+        "Tirar al bote de no reciclables solo lo que de verdad no tiene otro uso, como envolturas de frituras.",
+        "Entregar medicamentos caducos en farmacias y no tirarlos a la basura.",
+        "Nunca verter aceite usado por el drenaje: guardarlo en un envase cerrado y llevarlo a un punto de acopio."
+      ] }
+  ];
+
+  const cont = document.getElementById("escalera");
+  if (!cont) return;
+
+  cont.innerHTML = PASOS.map((p) => `
+    <div class="paso" role="listitem">
+      <button class="paso-btn" type="button" aria-expanded="false" aria-controls="ej-${p.n}" data-n="${p.n}">
+        <span class="paso-num" style="background:${p.color}">${p.n}</span>
+        <span class="paso-txt"><strong>${p.titulo}</strong><span>${p.desc}</span></span>
+        <span class="paso-chev" aria-hidden="true">+</span>
+      </button>
+      <div class="paso-ej" id="ej-${p.n}" hidden>
+        <p>Ejemplos de la vida diaria</p>
+        <ul>${p.ejemplos.map((e) => `<li>${e}</li>`).join("")}</ul>
+      </div>
+    </div>`).join("");
+
+  cont.querySelectorAll(".paso-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const abierto = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!abierto));
+      btn.querySelector(".paso-chev").textContent = abierto ? "+" : "−";
+      document.getElementById("ej-" + btn.dataset.n).hidden = abierto;
+    });
+  });
+})();
 </script>
 </body>
 </html>

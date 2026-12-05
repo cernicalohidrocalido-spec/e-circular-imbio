@@ -200,6 +200,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
         <li><a href="#leyes">Leyes</a></li>
         <li><a href="#importancia">Importancia</a></li>
         <li><a href="#estadisticas">Estadísticas</a></li>
+        <li><a href="#aguascalientes">Aguascalientes</a></li>
         <li><a href="#calculadoras">Calculadoras</a></li>
         <li><a href="#directorio">Directorio</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
@@ -316,7 +317,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <article class="card">
         <span class="tag a">Por verificar</span>
         <h3>Legislación estatal y municipal</h3>
-        <p>Aguascalientes y sus municipios tienen reglamentos de limpia, residuos y bienes municipales. Esta plataforma aún no incluye su texto; revisa la normativa estatal vigente antes de citarla.</p>
+        <p>Aguascalientes y sus municipios tienen reglamentos de limpia, residuos y bienes municipales. El informe PS-098/2024 incluye un apartado de marco estatal (página 371). Revisa el texto oficial vigente antes de citarlo.</p>
       </article>
       <article class="card">
         <span class="tag">Normas técnicas</span>
@@ -405,6 +406,41 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
   </div>
 </section>
 
+<!-- AGUASCALIENTES -->
+<section class="block alt" id="aguascalientes" aria-labelledby="ags-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Aguascalientes</span>
+      <h2 id="ags-t">Diagnóstico estatal de residuos sólidos urbanos</h2>
+      <p class="lead">Datos del Informe final PS-098/2024-LICITACIÓN-SSMAA (febrero 2025), elaborado para la Secretaría de Sustentabilidad, Medio Ambiente y Agua de Aguascalientes. Son estimaciones del estudio, no registros verificados de operación.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>1,161 t/día</strong><span>generación estimada de RSU en 2025 (423,744 t al año)</span></div>
+      <div class="stat"><strong>1,288 t/día</strong><span>proyección para 2030, con incremento anual de 1 % en la generación per cápita</span></div>
+      <div class="stat"><strong>0.749 kg/hab/día</strong><span>generación per cápita regional usada en el estudio (2025)</span></div>
+      <div class="stat"><strong>69.9 %</strong><span>de los RSU del estado se genera en el municipio de Aguascalientes</span></div>
+    </div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Participación por municipio</h3>
+        <div class="chart-box"><canvas id="chart-mun" role="img" aria-label="Participación en la generación de RSU: Aguascalientes 69.9 %, Jesús María 9.6 %, San Francisco de los Romo 5.2 %, entre otros"></canvas></div>
+        <p class="note">Fuente: informe PS-098/2024, tabla 1.81. La suma de porcentajes es 99.9 % por redondeo.</p>
+      </div>
+      <div class="chart-card">
+        <h3>Proyección de generación de RSU (t/día)</h3>
+        <div class="chart-box"><canvas id="chart-proy" role="img" aria-label="Proyección de generación de RSU en el estado de 2025 a 2044, de 1,161 a 1,645 toneladas diarias"></canvas></div>
+        <p class="note">Fuente: informe PS-098/2024, tabla 1.33. Año base 2025; el estudio aplica 1 % anual de incremento a la generación per cápita.</p>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Destino de los RSU</h3>
+    <div class="cards">
+      <article class="card"><span class="tag">Relleno sanitario San Nicolás</span><h3>88 % de los RSU</h3><p>Según el informe, este sitio recibe 88 % de los RSU, con 54 % de fracción orgánica.</p></article>
+      <article class="card"><span class="tag">CARS La Loma</span><h3>12 % de los RSU</h3><p>Según el informe, este centro recibe 12 % de los RSU, con 49 % de fracción orgánica.</p></article>
+    </div>
+    <p class="note">Ambas cifras de destino provienen de la página 175 del informe y son referenciales para el año de análisis.</p>
+  </div>
+</section>
+
 <!-- CALCULADORAS -->
 <section class="block alt" id="calculadoras" aria-labelledby="calc-t">
   <div class="wrap">
@@ -490,6 +526,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <li>SEMARNAT. Diagnóstico Básico para la Gestión Integral de los Residuos 2026 (citado a través de Proyectos México).</li>
       <li>Circle Economy y Deloitte. The Circularity Gap Report 2026: The Value Gap. <a href="https://circularity-gap.world/report/2026/cgr-2026-introduction" rel="noopener">Sitio del informe</a></li>
       <li>Circle Economy y Deloitte. Circularity Gap Report 2025 (indicador de 6.9 %). <a href="https://www.sitra.fi/en/articles/circularity-gap-report-2025-cgr/" rel="noopener">Resumen</a></li>
+      <li>SSMAA de Aguascalientes, con Madridestrategia. Informe final PS-098/2024-LICITACIÓN-SSMAA: Servicio de consultoría para estudios de prefactibilidad del Programa de Manejo Integral de Residuos del Estado de Aguascalientes (febrero 2025).</li>
     </ul>
     <p class="note" style="margin-top:16px">Revisión de fuentes: diciembre de 2026. El año de cada dato aparece junto a él.</p>
   </div>
@@ -590,6 +627,37 @@ function renderCharts(){
   });
 }
 
+function renderAgsCharts(){
+  if (typeof Chart === "undefined") return;
+  new Chart(document.getElementById("chart-mun"), {
+    type: "bar",
+    data: {
+      labels: ["Aguascalientes","Jesús María","San Francisco de los Romo","Calvillo","Rincón de Romos","Asientos","Pabellón de Arteaga","Tepezalá","Cosío","El Llano","San José de Gracia"],
+      datasets: [{ data: [69.9,9.6,5.2,3.2,3.2,3.0,2.6,1.0,0.9,0.9,0.4], backgroundColor: "#0F4C81", borderRadius: 6 }]
+    },
+    options: {
+      indexAxis: "y", maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.x + " %" } } },
+      scales: { x: { ticks: { callback: v => v + " %" }, grid: { color: "#EEF2F6" } }, y: { grid: { display: false } } }
+    }
+  });
+  const years = [];
+  for (let y = 2025; y <= 2044; y++) years.push(String(y));
+  const proy = [1160.94,1186.51,1212.02,1237.43,1262.76,1288.05,1313.36,1338.67,1364.02,1389.40,1414.81,1440.27,1465.72,1491.15,1516.46,1541.65,1567.19,1593.16,1618.74,1644.74];
+  new Chart(document.getElementById("chart-proy"), {
+    type: "line",
+    data: {
+      labels: years,
+      datasets: [{ label: "t/día", data: proy, borderColor: "#16A34A", backgroundColor: "rgba(22,163,74,.12)", fill: true, tension: .25, pointRadius: 0, pointHoverRadius: 5 }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toLocaleString("es-MX") + " t/día" } } },
+      scales: { y: { ticks: { callback: v => v.toLocaleString("es-MX") }, grid: { color: "#EEF2F6" } }, x: { ticks: { autoSkip: true, maxTicksLimit: 10 }, grid: { display: false } } }
+    }
+  });
+}
+
 /* ---------- Calculadoras ---------- */
 const fmt = (n, d = 2) => Number(n).toLocaleString("es-MX", { maximumFractionDigits: d, minimumFractionDigits: 0 });
 const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
@@ -601,7 +669,8 @@ function calc1(){
   const diaKg = p * kg, anualT = diaKg * 365 / 1000, ratio = kg / 1.076;
   const comp = ratio > 1.005 ? "por encima" : ratio < 0.995 ? "por debajo" : "en línea con";
   out.innerHTML = `<strong>${fmt(anualT)} t al año</strong>
-    <div>${fmt(diaKg, 1)} kg al día en total. Por persona, el valor está ${comp} del promedio nacional de 1.076 kg/hab/día.</div>`;
+    <div>${fmt(diaKg, 1)} kg al día en total. Por persona, el valor está ${comp} del promedio nacional de 1.076 kg/hab/día (SEMARNAT).</div>
+    <div>Referencia estatal (informe PS-098/2024): 0.749 kg/hab/día. Las dos referencias usan metodologías distintas.</div>`;
 }
 
 function calc2(){
@@ -668,6 +737,7 @@ document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () =
 }));
 
 renderCharts();
+renderAgsCharts();
 renderDir();
 calc1(); calc2(); calc3();
 </script>

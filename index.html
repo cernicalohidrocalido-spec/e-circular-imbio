@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECIRCULAR Aguascalientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta: verdes para lo circular, azul para lo tecnológico, grises neutros */
+  --verde-oscuro:#14532D; --verde:#16A34A; --verde-claro:#DCFCE7;
+  --azul:#0F4C81; --azul-claro:#E0F2FE; --texto:#1F2937; --fondo:#F8FAFC;
+  --blanco:#FFFFFF; --borde:#D6DEE8; --muted:#4B5563;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:var(--sans);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--serif);color:var(--verde-oscuro);line-height:1.2;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(2rem,4.5vw,3rem)}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-top:0}
+h3{font-size:1.25rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--azul)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--borde)}
+section:first-of-type{border-top:0}
+.kicker{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde);font-weight:700;margin-bottom:.4rem}
+
+/* Encabezado y navegación */
+header.top{background:var(--verde-oscuro);color:#fff;position:sticky;top:0;z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.25rem;letter-spacing:.02em;color:#fff;text-decoration:none}
+.logo span{color:var(--verde-claro);font-weight:600}
+nav ul{list-style:none;display:flex;gap:4px;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:#E6F4EA;text-decoration:none;font-size:.95rem;padding:6px 10px;border-radius:6px;display:inline-block}
+nav a:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* Portada */
+.hero{padding:56px 0 48px;background:linear-gradient(180deg,var(--blanco),var(--fondo))}
+.hero p.lead{font-size:1.2rem;color:var(--muted)}
+.hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:28px}
+.stat{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:16px 18px}
+.stat strong{display:block;font-family:var(--serif);font-size:1.9rem;color:var(--azul);font-variant-numeric:tabular-nums}
+.stat span{font-size:.92rem;color:var(--muted)}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:var(--verde);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-family:var(--sans);font-size:1rem}
+.btn.sec{background:var(--blanco);color:var(--verde-oscuro);border:1px solid var(--verde)}
+.btn:hover{background:var(--verde-oscuro)}
+.btn.sec:hover{background:var(--verde-claro)}
+
+/* Tarjetas y listas */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:20px}
+.card{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:20px}
+.card h3{margin-bottom:.35em}
+.card p{margin-bottom:.4em;font-size:.97rem}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--azul-claro);color:var(--azul);margin-bottom:8px}
+.tag.v{background:var(--verde-claro);color:var(--verde-oscuro)}
+.tag.a{background:#FEF3C7;color:#78350F}
+
+/* Ciclo de jerarquía */
+.ladder{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.rung{display:flex;gap:14px;align-items:flex-start;background:var(--blanco);border:1px solid var(--borde);border-left:6px solid var(--verde);border-radius:10px;padding:12px 16px}
+.rung:nth-child(1){border-left-color:var(--verde-oscuro)}
+.rung:nth-child(5){border-left-color:#9CA3AF}
+.rung b{min-width:120px;color:var(--verde-oscuro)}
+
+/* Tablas */
+.tbl-wrap{overflow-x:auto;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.96rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{background:var(--azul-claro);color:var(--azul);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+/* Gráficas CSS */
+.bars{margin-top:14px;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:20px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,200px) 1fr 90px;gap:12px;align-items:center;margin-bottom:12px;font-size:.95rem}
+.bar-track{background:#EEF2F6;border-radius:6px;height:22px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--verde),var(--verde-oscuro));border-radius:6px;width:0;transition:width .8s ease}
+.bar-fill.az{background:linear-gradient(90deg,#3B82B0,var(--azul))}
+.bar-val{font-variant-numeric:tabular-nums;text-align:right;font-weight:700;color:var(--texto)}
+.note{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+/* Calculadoras */
+.calc{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;padding:22px;margin-top:18px}
+.calc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end}
+label{display:block;font-weight:600;font-size:.95rem;margin-bottom:4px}
+input[type=number]{width:100%;padding:9px 11px;border:1px solid #B8C4D2;border-radius:8px;font:inherit;background:#fff;color:var(--texto)}
+.help{font-size:.84rem;color:var(--muted);margin-top:4px}
+.result{margin-top:18px;background:var(--verde-claro);border-radius:10px;padding:14px 16px;color:var(--verde-oscuro)}
+.result strong{font-family:var(--serif);font-size:1.6rem;font-variant-numeric:tabular-nums;display:block}
+.result .err{color:#7F1D1D;font-weight:600}
+
+/* Directorio */
+.dir-filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{border:1px solid var(--azul);background:#fff;color:var(--azul);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--azul);color:#fff}
+.empty{border:2px dashed #B8C4D2;border-radius:12px;padding:26px;text-align:center;color:var(--muted);margin-top:16px;background:#fff}
+
+footer{background:var(--texto);color:#D1D5DB;padding:32px 0;font-size:.92rem}
+footer a{color:#A7F3D0}
+footer .small{margin-top:12px;color:#9CA3AF;font-size:.85rem}
+
+@media (max-width:720px){
+  .bar-row{grid-template-columns:1fr;gap:4px}
+  .bar-val{text-align:left}
+  nav a{padding:5px 7px;font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio">ECIRCULAR <span>Aguascalientes</span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#concepto">Concepto</a></li>
+        <li><a href="#leyes">Leyes</a></li>
+        <li><a href="#importancia">Importancia</a></li>
+        <li><a href="#estadisticas">Estadísticas</a></li>
+        <li><a href="#calculadoras">Calculadoras</a></li>
+        <li><a href="#directorio">Directorio</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- PORTADA -->
+<div class="hero" id="inicio">
+  <div class="wrap">
+    <div class="kicker">Plataforma informativa y estadística</div>
+    <h1>Economía circular: conceptos, leyes, cifras y herramientas</h1>
+    <p class="lead">Un punto de partida para entender cómo mantener materiales y recursos en uso, qué dice el marco legal vigente y qué tan lejos está México de cerrar el ciclo.</p>
+    <div class="hero-grid">
+      <div class="stat"><strong>139,902</strong><span>toneladas de residuos sólidos urbanos al día en México (SEMARNAT, 2026)</span></div>
+      <div class="stat"><strong>6.9 %</strong><span>de los materiales de la economía global provienen de fuentes secundarias (Circularity Gap Report 2025)</span></div>
+      <div class="stat"><strong>19-01-2026</strong><span>fecha de publicación en el DOF de la Ley General de Economía Circular</span></div>
+    </div>
+    <div class="cta-row">
+      <a class="btn" href="#calculadoras">Probar las calculadoras</a>
+      <a class="btn sec" href="#leyes">Revisar el marco legal</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONCEPTO -->
+<section id="concepto">
+  <div class="wrap">
+    <div class="kicker">Concepto</div>
+    <h2>Qué es la economía circular</h2>
+    <p>La economía lineal sigue el esquema extraer, producir, usar y desechar. La economía circular busca que los materiales conserven su valor durante más tiempo: se diseñan para durar, repararse y reutilizarse, y cuando ya no sirven como producto, sus componentes regresan al ciclo productivo.</p>
+    <p>En la práctica, esto se expresa en una jerarquía. Cuanto más arriba esté una acción, menos recursos y energía consume y menos impacto genera.</p>
+    <div class="ladder" role="list">
+      <div class="rung" role="listitem"><b>Rechazar y reducir</b><span>Evitar el consumo innecesario o diseñar productos con menos material.</span></div>
+      <div class="rung" role="listitem"><b>Reutilizar</b><span>Dar un segundo uso al producto tal como está, con o sin reparación.</span></div>
+      <div class="rung" role="listitem"><b>Reparar y renovar</b><span>Extender la vida útil del bien mediante mantenimiento, reparación o restauración.</span></div>
+      <div class="rung" role="listitem"><b>Reciclar</b><span>Convertir los residuos en materia prima secundaria para nuevos productos.</span></div>
+      <div class="rung" role="listitem"><b>Disponer</b><span>Último recurso: confinar en relleno sanitario solo lo que no se pudo aprovechar.</span></div>
+    </div>
+    <p class="note">Esta jerarquía es un marco conceptual de uso común. La ley vigente la incorpora como principio de jerarquización.</p>
+  </div>
+</section>
+
+<!-- LEYES -->
+<section id="leyes">
+  <div class="wrap">
+    <div class="kicker">Marco legal</div>
+    <h2>Leyes y normas aplicables</h2>
+    <p>México cuenta desde enero de 2026 con una ley específica de economía circular. Esta sección resume los instrumentos principales. Antes de tomar decisiones, consulta siempre el texto oficial y su versión vigente.</p>
+    <div class="grid-2">
+      <div class="card">
+        <span class="tag v">Vigente desde 2026</span>
+        <h3>Ley General de Economía Circular</h3>
+        <p>Publicada en el Diario Oficial de la Federación el 19 de enero de 2026. Define principios de circularidad, jerarquización y trazabilidad, y establece la concurrencia de atribuciones entre la Federación, los estados, los municipios y la Ciudad de México.</p>
+        <p>Su reglamento debía expedirse en un plazo de 180 días naturales; verifica si ya fue publicado.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Reformada en 2026</span>
+        <h3>Ley General para la Prevención y Gestión Integral de los Residuos</h3>
+        <p>Ley de 2003 que regula la gestión de residuos sólidos urbanos y de manejo especial. Su última reforma, publicada el 19 de enero de 2026, la alinea con la nueva ley en materia de circularidad y trazabilidad.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Complementaria</span>
+        <h3>Ley General del Equilibrio Ecológico y la Protección al Ambiente</h3>
+        <p>Marco general de protección ambiental. La reforma de enero de 2026 también la modificó para incorporar principios de circularidad en el aprovechamiento de recursos naturales.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Clima</span>
+        <h3>Ley General de Cambio Climático</h3>
+        <p>Establece la política nacional de mitigación y adaptación, dentro de la cual la gestión de residuos y las emisiones asociadas tienen un papel relevante.</p>
+      </div>
+      <div class="card">
+        <span class="tag a">Por verificar</span>
+        <h3>Legislación estatal y municipal</h3>
+        <p>Aguascalientes y sus municipios tienen reglamentos propios de limpia, residuos y bienes municipales. Esta plataforma aún no incluye su texto; se debe revisar la normativa estatal vigente antes de citarla.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Normas técnicas</span>
+        <h3>Normas Oficiales Mexicanas (NOM)</h3>
+        <p>Las NOM de SEMARNAT fijan requisitos técnicos para el manejo de residuos, incluidos los peligrosos. Para cada material, consulta la NOM aplicable en el catálogo oficial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPORTANCIA -->
+<section id="importancia">
+  <div class="wrap">
+    <div class="kicker">Importancia</div>
+    <h2>Por qué importa</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Ambiental</h3>
+        <p>Reduce la extracción de materias primas, el volumen en rellenos sanitarios y las emisiones asociadas a producir desde cero.</p>
+      </div>
+      <div class="card">
+        <h3>Económica</h3>
+        <p>El Circularity Gap Report 2026 estima una pérdida anual de €25.4 billones por prácticas lineales. Mantener el valor de los materiales en uso es una oportunidad de ahorro y de nuevos negocios.</p>
+      </div>
+      <div class="card">
+        <h3>Social</h3>
+        <p>La recolección, la separación y el reciclaje generan empleo local, desde recolectores hasta transformadores.</p>
+      </div>
+      <div class="card">
+        <h3>Municipal</h3>
+        <p>Los municipios tienen a su cargo la recolección y el manejo de residuos sólidos urbanos. Reducir lo que llega al relleno disminuye costos de operación y prolonga la vida de la infraestructura.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section id="estadisticas">
+  <div class="wrap">
+    <div class="kicker">Estadísticas</div>
+    <h2>Cifras de referencia</h2>
+    <p>Las cifras provienen de fuentes públicas oficiales e internacionales. Cada una indica su año y su origen en la sección de fuentes. Donde una cifra proviene de declaraciones o estimaciones de terceros, se indica expresamente.</p>
+
+    <h3 style="margin-top:28px">Residuos sólidos urbanos (toneladas al día)</h3>
+    <div class="bars" id="bars-rsu" aria-label="Comparativo de residuos sólidos urbanos"></div>
+    <p class="note">Recolección: INEGI, dato 2022. Generación total: SEMARNAT, Diagnóstico Básico 2026. Las cifras no son directamente comparables porque miden conceptos distintos.</p>
+
+    <h3 style="margin-top:28px">Destino de los residuos recolectados (INEGI, 2022)</h3>
+    <div class="grid-2" style="margin-top:12px">
+      <div class="card"><strong style="font-family:var(--serif);font-size:1.8rem;color:var(--azul)">108,146</strong><p>toneladas diarias recolectadas en el país.</p></div>
+      <div class="card"><strong style="font-family:var(--serif);font-size:1.8rem;color:var(--azul)">66.7 %</strong><p>de la recolección se realizó casa por casa.</p></div>
+      <div class="card"><strong style="font-family:var(--serif);font-size:1.8rem;color:var(--azul)">5,661</strong><p>toneladas diarias ingresaron a plantas de tratamiento.</p></div>
+      <div class="card"><strong style="font-family:var(--serif);font-size:1.8rem;color:var(--azul)">42.3 %</strong><p>de lo que ingresó a plantas de tratamiento se recuperó.</p></div>
+    </div>
+
+    <h3 style="margin-top:28px">Indicadores de circularidad</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Indicador</th><th>Valor</th><th>Alcance</th><th>Fuente</th></tr></thead>
+        <tbody>
+          <tr><td>Circularidad global</td><td class="num">6.9 %</td><td>Proporción de materiales de la economía mundial que son secundarios (dato de 2025)</td><td>Circularity Gap Report 2025</td></tr>
+          <tr><td>Pérdida de valor por economía lineal</td><td class="num">€25.4 billones/año</td><td>Estimación inicial del Value Gap</td><td>Circularity Gap Report 2026</td></tr>
+          <tr><td>Generación per cápita</td><td class="num">1.076 kg/hab/día</td><td>Promedio nacional</td><td>SEMARNAT, 2026</td></tr>
+          <tr><td>Reciclaje de RSU</td><td class="num">≈10 %</td><td>Cifra citada en una iniciativa legislativa; no es un dato oficial verificado en esta plataforma</td><td>Iniciativa de reforma, Senado, 2026 (por verificar)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Estadísticas nacionales y globales. Los indicadores municipales y de Aguascalientes se publicarán cuando existan registros verificables.</p>
+  </div>
+</section>
+
+<!-- CALCULADORAS -->
+<section id="calculadoras">
+  <div class="wrap">
+    <div class="kicker">Herramientas</div>
+    <h2>Calculadoras</h2>
+    <p>Son estimaciones simples para orientar. No sustituyen un inventario de residuos ni un cálculo de emisiones oficial.</p>
+
+    <div class="calc" aria-labelledby="c1">
+      <h3 id="c1">1. Generación de residuos de un hogar o empresa</h3>
+      <div class="calc-grid">
+        <div><label for="c1-personas">Número de personas</label><input type="number" id="c1-personas" min="1" value="4" step="1"></div>
+        <div><label for="c1-kg">Kilos por persona al día</label><input type="number" id="c1-kg" min="0" value="1.076" step="0.001"><div class="help">Referencia nacional: 1.076 kg/hab/día.</div></div>
+      </div>
+      <div class="result" id="r1" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" aria-labelledby="c2">
+      <h3 id="c2">2. Índice de circularidad de una empresa</h3>
+      <p class="help" style="margin-top:0">Porcentaje de materiales secundarios frente al total de materiales que usa la empresa en un periodo.</p>
+      <div class="calc-grid">
+        <div><label for="c2-virgen">Materia prima virgen (t)</label><input type="number" id="c2-virgen" min="0" value="80" step="any"></div>
+        <div><label for="c2-sec">Material secundario o reciclado (t)</label><input type="number" id="c2-sec" min="0" value="20" step="any"></div>
+      </div>
+      <div class="result" id="r2" aria-live="polite"></div>
+    </div>
+
+    <div class="calc" aria-labelledby="c3">
+      <h3 id="c3">3. Tasa de valorización de residuos</h3>
+      <p class="help" style="margin-top:0">Proporción de los residuos generados que se reincorporan a un uso, frente a los que van a disposición final.</p>
+      <div class="calc-grid">
+        <div><label for="c3-total">Residuos generados (t/año)</label><input type="number" id="c3-total" min="0" value="100" step="any"></div>
+        <div><label for="c3-val">Residuos valorizados (t/año)</label><input type="number" id="c3-val" min="0" value="35" step="any"></div>
+      </div>
+      <div class="result" id="r3" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIRECTORIO -->
+<section id="directorio">
+  <div class="wrap">
+    <div class="kicker">Directorio</div>
+    <h2>Instituciones y referentes</h2>
+    <p>Enlaces a instituciones públicas, centros de conocimiento y referentes de economía circular. Filtra por tipo.</p>
+    <div class="dir-filter" role="group" aria-label="Filtrar directorio">
+      <button class="chip" aria-pressed="true" data-f="todos">Todos</button>
+      <button class="chip" aria-pressed="false" data-f="publico">Públicos</button>
+      <button class="chip" aria-pressed="false" data-f="conocimiento">Conocimiento</button>
+      <button class="chip" aria-pressed="false" data-f="estatal">Aguascalientes</button>
+    </div>
+    <div class="grid-2" id="dir-list"></div>
+
+    <h3 style="margin-top:32px">Directorio de empresas circulares</h3>
+    <div class="empty">
+      Aún no hay empresas registradas. Cuando existan perfiles validados, aparecerán aquí con su actividad, municipio y materiales que reciben u ofrecen.
+    </div>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes">
+  <div class="wrap">
+    <div class="kicker">Fuentes</div>
+    <h2>Fuentes y nota metodológica</h2>
+    <ul style="padding-left:20px;max-width:80ch">
+      <li>Cámara de Diputados. Ley General de Economía Circular (DOF 19-01-2026). <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LGEC.pdf" rel="noopener">Texto</a></li>
+      <li>Cámara de Diputados. Ley General para la Prevención y Gestión Integral de los Residuos, última reforma DOF 19-01-2026. <a href="https://www.diputados.gob.mx/LeyesBiblio/ref/lgpgir.htm" rel="noopener">Texto</a></li>
+      <li>INEGI. Estadísticas a propósito del Día Mundial del Medio Ambiente, 2025 (datos 2022). <a href="https://www.inegi.org.mx/contenidos/saladeprensa/aproposito/2025/EAP_MedioAmb_25.pdf" rel="noopener">Comunicado</a></li>
+      <li>SEMARNAT. Diagnóstico Básico para la Gestión Integral de los Residuos 2026 (citado a través de Proyectos México).</li>
+      <li>Circle Economy y Deloitte. The Circularity Gap Report 2026: The Value Gap. <a href="https://circularity-gap.world/report/2026/cgr-2026-introduction" rel="noopener">Sitio del informe</a></li>
+      <li>Circle Economy y Deloitte. Circularity Gap Report 2025 (indicador de 6.9 %). <a href="https://www.sitra.fi/en/articles/circularity-gap-report-2025-cgr/" rel="noopener">Resumen</a></li>
+    </ul>
+    <p class="note" style="margin-top:16px">Última revisión de fuentes: diciembre de 2026. Las cifras se actualizan cuando se publican nuevos diagnósticos; el año de cada dato está indicado junto a él.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>ECIRCULAR Aguascalientes</strong> · Plataforma de Economía Circular</div>
+    <div class="small">Iniciativa impulsada por el Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO), Pabellón de Arteaga, Aguascalientes. Información con fines educativos e informativos.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- Datos de referencia (fuentes en la sección Fuentes) ---------- */
+const RSU = [
+  {label:"Generación total (SEMARNAT 2026)", value:139902, max:139902, cls:""},
+  {label:"Recolección (INEGI 2022)",         value:108146, max:139902, cls:"az"},
+  {label:"Ingreso a plantas (INEGI 2022)",   value:5661,   max:139902, cls:"az"}
+];
+
+function renderBars(){
+  const box = document.getElementById("bars-rsu");
+  box.innerHTML = "";
+  RSU.forEach(d => {
+    const row = document.createElement("div");
+    row.className = "bar-row";
+    const pct = Math.max(1.2, (d.value / d.max) * 100);
+    row.innerHTML =
+      '<span>'+d.label+'</span>' +
+      '<div class="bar-track" role="img" aria-label="'+d.label+': '+d.value.toLocaleString("es-MX")+' toneladas"><div class="bar-fill '+d.cls+'" data-w="'+pct.toFixed(2)+'"></div></div>' +
+      '<span class="bar-val">'+d.value.toLocaleString("es-MX")+' t</span>';
+    box.appendChild(row);
+  });
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    box.querySelectorAll(".bar-fill").forEach(el => el.style.width = el.dataset.w + "%");
+  }));
+}
+
+/* ---------- Calculadoras ---------- */
+const fmt = (n, d=2) => Number(n).toLocaleString("es-MX",{maximumFractionDigits:d,minimumFractionDigits:0});
+const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
+
+function calc1(){
+  const p = num("c1-personas"), kg = num("c1-kg"), out = document.getElementById("r1");
+  if (p === null || kg === null || p < 0 || kg < 0) { out.innerHTML = '<span class="err">Captura valores válidos.</span>'; return; }
+  const diaT = p * kg / 1000, anualT = diaT * 365, nacional = p * 1.076;
+  const ratio = kg / 1.076;
+  out.innerHTML =
+    '<strong>'+fmt(anualT,2)+' t al año</strong>' +
+    '<div>Equivale a '+fmt(p*kg,1)+' kg al día, es decir, '+fmt(diaT*1000/1,1)+' kg/día en total. ' +
+    (p ? 'Por persona, '+ (ratio>1.005 ? 'está por encima' : ratio<0.995 ? 'está por debajo' : 'coincide con') +' del promedio nacional de 1.076 kg/hab/día.' : '') +
+    '</div>';
+}
+
+function calc2(){
+  const v = num("c2-virgen"), s = num("c2-sec"), out = document.getElementById("r2");
+  if (v === null || s === null || v < 0 || s < 0) { out.innerHTML = '<span class="err">Captura valores válidos.</span>'; return; }
+  const total = v + s;
+  if (total === 0) { out.innerHTML = '<span class="err">La suma de materiales no puede ser cero.</span>'; return; }
+  const pct = (s / total) * 100;
+  out.innerHTML = '<strong>'+fmt(pct,1)+' % de circularidad</strong><div>Materiales secundarios: '+fmt(s)+' t de '+fmt(total)+' t totales.</div>';
+}
+
+function calc3(){
+  const t = num("c3-total"), v = num("c3-val"), out = document.getElementById("r3");
+  if (t === null || v === null || t < 0 || v < 0) { out.innerHTML = '<span class="err">Captura valores válidos.</span>'; return; }
+  if (t === 0) { out.innerHTML = '<span class="err">Los residuos generados deben ser mayores que cero.</span>'; return; }
+  if (v > t) { out.innerHTML = '<span class="err">Los residuos valorizados no pueden superar los generados.</span>'; return; }
+  const pct = (v / t) * 100;
+  out.innerHTML = '<strong>'+fmt(pct,1)+' % valorizado</strong><div>Quedan '+fmt(t-v)+' t para disposición final.</div>';
+}
+
+["c1-personas","c1-kg"].forEach(id => document.getElementById(id).addEventListener("input", calc1));
+["c2-virgen","c2-sec"].forEach(id => document.getElementById(id).addEventListener("input", calc2));
+["c3-total","c3-val"].forEach(id => document.getElementById(id).addEventListener("input", calc3));
+
+/* ---------- Directorio ---------- */
+const DIR = [
+  {tipo:"publico", tag:"Gobierno federal", name:"SEMARNAT", desc:"Secretaría de Medio Ambiente y Recursos Naturales. Normas oficiales y diagnósticos de residuos.", url:"https://www.gob.mx/semarnat"},
+  {tipo:"publico", tag:"Estadística", name:"INEGI", desc:"Instituto Nacional de Estadística y Geografía. Censos y estadísticas ambientales, incluidos residuos sólidos urbanos.", url:"https://www.inegi.org.mx"},
+  {tipo:"publico", tag:"Legislación", name:"Cámara de Diputados: leyes federales", desc:"Texto vigente de la Ley General de Economía Circular y de la Ley General de Residuos.", url:"https://www.diputados.gob.mx/LeyesBiblio/"},
+  {tipo:"conocimiento", tag:"Referente internacional", name:"Circle Economy", desc:"Organización que publica el Circularity Gap Report, la principal referencia sobre circularidad global.", url:"https://www.circle-economy.com"},
+  {tipo:"conocimiento", tag:"Referente de México", name:"Economía Circular Querétaro", desc:"Plataforma de articulación de empresas e instituciones con indicadores de circularidad.", url:"https://www.economiacircularqro.mx/"},
+  {tipo:"conocimiento", tag:"Referente", name:"Economía Circular (plataforma)", desc:"Recursos de formación, innovación y cooperación institucional en economía circular.", url:"https://economiacircular.org/"},
+  {tipo:"estatal", tag:"Aguascalientes", name:"IMBIO", desc:"Instituto Municipal de Biodiversidad y Protección Ambiental, Pabellón de Arteaga. Impulsor de esta plataforma.", url:"https://imbio.info"}
+];
+
+let dirFilter = "todos";
+function renderDir(){
+  const list = document.getElementById("dir-list");
+  list.innerHTML = "";
+  DIR.filter(d => dirFilter === "todos" || d.tipo === dirFilter).forEach(d => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = '<span class="tag">'+d.tag+'</span><h3>'+d.name+'</h3><p>'+d.desc+'</p><p><a href="'+d.url+'" rel="noopener">Visitar sitio</a></p>';
+    list.appendChild(c);
+  });
+}
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+  dirFilter = b.dataset.f;
+  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  renderDir();
+}));
+
+renderBars();
+renderDir();
+calc1(); calc2(); calc3();
+</script>
+</body>
+</html>

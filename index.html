@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ECIRCULAR Aguascalientes: concepto, marco legal, cifras, calculadoras y directorio de economía circular. Iniciativa de IMBIO, Pabellón de Arteaga.">
+<meta name="description" content="ECIRCULAR Aguascalientes: encuentra quién repara, regala o intercambia lo que te sobra, recicla y registra tu negocio. Economía circular en Pabellón de Arteaga, iniciativa del IMBIO.">
 <meta name="theme-color" content="#002A5C">
 <title>ECIRCULAR Aguascalientes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -232,6 +232,14 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .bol-form textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem}
 .bol-dueno{background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:12px 16px;margin:0 0 16px}
 .bol-dueno .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:8px 0 34px}
+.accion{display:flex;flex-direction:column;gap:6px;background:#fff;border:2px solid var(--borde);border-radius:18px;padding:20px;text-decoration:none;color:var(--texto);box-shadow:var(--sombra);transition:transform .15s,border-color .15s}
+.accion:hover,.accion:focus-visible{transform:translateY(-3px);border-color:var(--verde)}
+.accion .acc-ico{font-size:2.2rem;line-height:1}
+.accion b{font-size:1.2rem;color:var(--imbio)}
+.accion span{font-size:.93rem;color:var(--muted)}
+.accion em{font-style:normal;font-weight:700;color:var(--verde-oscuro);margin-top:auto}
+.accion.destacada{background:var(--verde-claro);border-color:var(--verde)}
 .rep-mas[hidden]{display:none}
 .nota-arrastre{display:none}
 @media (pointer:fine){.nota-arrastre{display:block}body{cursor:grab}a,button,input,select,textarea,label,summary,.chip{cursor:pointer}input,textarea{cursor:text}.leaflet-container{cursor:grab}}
@@ -290,14 +298,15 @@ html.seleccionando body{cursor:text}
     <button class="menu-btn" aria-expanded="false" aria-controls="nav-principal">Menú</button>
     <nav class="nav" id="nav-principal" aria-label="Principal">
       <ul>
+        <li><a href="#reparar">Repara</a></li>
+        <li><a href="#bolsa">Bolsa</a></li>
+        <li><a href="#acopio">Recicla</a></li>
         <li><a href="#concepto">Concepto</a></li>
         <li><a href="#leyes">Leyes</a></li>
         <li><a href="#importancia">Importancia</a></li>
         <li><a href="#estadisticas">Estadísticas</a></li>
         <li><a href="#aguascalientes">Aguascalientes</a></li>
         <li><a href="#calculadoras">Calculadoras</a></li>
-        <li><a href="#reparar">Repara</a></li>
-        <li><a href="#bolsa">Bolsa</a></li>
         <li><a href="#directorio">Directorio</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
       </ul>
@@ -311,12 +320,12 @@ html.seleccionando body{cursor:text}
 <section class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <span class="kicker">Plataforma informativa y estadística</span>
-      <h1>Economía circular para Aguascalientes</h1>
-      <p class="lead">Conceptos, marco legal, cifras, herramientas de cálculo y directorio para entender cómo mantener materiales y recursos en uso.</p>
+      <span class="kicker">Economía circular · Pabellón de Arteaga y Aguascalientes</span>
+      <h1>Antes de tirarlo: ¡arréglalo, regálalo o recíclalo!</h1>
+      <p class="lead">ECIRCULAR te conecta con costureras, zapateros, talleres, bazares y centros de acopio cerca de ti. Encuentra quién lo repara, publica lo que te sobra o registra tu negocio gratis.</p>
       <div class="cta-row">
-        <a class="btn" href="#calculadoras">Probar las calculadoras</a>
-        <a class="btn sec" href="#leyes">Revisar el marco legal</a>
+        <a class="btn" href="#reparar">🔧 Encuentra quién lo arregla</a>
+        <a class="btn sec" href="#bolsa">🎁 Publica en la Bolsa circular</a>
       </div>
     </div>
     <figure class="figure hero-art">
@@ -325,6 +334,12 @@ html.seleccionando body{cursor:text}
     </figure>
   </div>
   <div class="wrap">
+    <div class="acciones" aria-label="¿Qué quieres hacer?">
+      <a class="accion" href="#reparar"><span class="acc-ico">🔧</span><b>Repara</b><span>Costura, calzado, celulares, muebles, bicicletas y más: <strong id="acc-n-rep">más de 240</strong> negocios en Pabellón.</span><em>Buscar taller →</em></a>
+      <a class="accion" href="#bolsa"><span class="acc-ico">🎁</span><b>Regala o intercambia</b><span>Lo que a ti te sobra, a alguien le sirve. Publica muebles, ropa, aparatos o materiales.</span><em>Ir a la Bolsa →</em></a>
+      <a class="accion" href="#acopio"><span class="acc-ico">♻️</span><b>Recicla y gana</b><span>Centros de acopio y recicladoras del estado, con precios de referencia por kilo.</span><em>Dónde llevarlo →</em></a>
+      <a class="accion destacada" href="#registra"><span class="acc-ico">🧵</span><b>¿Tienes un oficio?</b><span>Si reparas, vendes de segunda mano o compras reciclables, regístrate gratis con tu WhatsApp.</span><em>Registrar mi negocio →</em></a>
+    </div>
     <div class="stats">
       <div class="stat"><strong>139,902</strong><span>toneladas de residuos sólidos urbanos al día en México (SEMARNAT, 2026)</span></div>
       <div class="stat"><strong>6.9 %</strong><span>de los materiales de la economía global son secundarios (Circularity Gap Report 2025)</span></div>
@@ -338,17 +353,172 @@ html.seleccionando body{cursor:text}
   <div class="wrap">
     <h2 id="rapido-t" style="font-size:1.25rem">Explora el sitio</h2>
     <div class="quick">
+      <a href="#reparar"><b>🔧 Repara en Pabellón</b><span>Talleres, costureras, zapateros, bazares y recicladoras.</span></a>
+      <a href="#bolsa"><b>🎁 Bolsa circular</b><span>Regala, intercambia o aprovecha materiales y subproductos.</span></a>
+      <a href="#acopio"><b>♻️ Recicla</b><span>Centros de acopio, rellenos sanitarios y precios por kilo.</span></a>
+      <a href="#registra"><b>🧵 Registra tu negocio</b><span>Aparece gratis en los directorios.</span></a>
       <a href="#concepto"><b>Concepto</b><span>Qué es la economía circular y cómo se ordena.</span></a>
       <a href="#leyes"><b>Leyes</b><span>Ley General de Economía Circular y leyes relacionadas.</span></a>
       <a href="#importancia"><b>Importancia</b><span>Beneficios ambientales, económicos y municipales.</span></a>
       <a href="#estadisticas"><b>Estadísticas</b><span>Cifras de referencia con fuente y año.</span></a>
       <a href="#calculadoras"><b>Calculadoras</b><span>Generación, circularidad y valorización.</span></a>
-      <a href="#reparar"><b>Repara en Pabellón</b><span>Talleres, costureras, zapateros, bazares y recicladoras.</span></a>
-      <a href="#bolsa"><b>Bolsa circular</b><span>Regala, intercambia o aprovecha materiales y subproductos.</span></a>
       <a href="#directorio"><b>Directorio</b><span>Instituciones, referentes y listados oficiales.</span></a>
     </div>
   </div>
 </section>
+
+<!-- REPARA EN PABELLÓN -->
+<section class="block alt" id="reparar" aria-labelledby="rep-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Repara · Reúsa · Recicla</span>
+      <h2 id="rep-t">Antes de tirarlo, arréglalo en Pabellón de Arteaga</h2>
+      <p class="lead">Negocios del municipio que reparan lo que solemos desechar: ropa, zapatos, muebles, aparatos, celulares, bicicletas y más. También bazares de segunda mano y centros de acopio de reciclables.</p>
+    </div>
+    <p class="rep-tip">♻️ Reparar es el escalón más alto después de reducir: alarga la vida de las cosas, ahorra dinero y le da trabajo a los oficios de tu colonia. Comprar de segunda mano ayuda cuando sustituye una compra nueva; si solo nos lleva a comprar más cosas porque son baratas, el beneficio se pierde.</p>
+    <div class="chips" id="rep-chips" role="group" aria-label="Filtrar por tipo de reparación"></div>
+    <div class="rep-barra">
+      <input type="search" id="rep-buscar" placeholder="Busca por nombre, calle o colonia" aria-label="Buscar en el directorio de reparación">
+      <span class="rep-cuenta" id="rep-cuenta" aria-live="polite"></span>
+    </div>
+    <div class="rep-mapa" id="rep-mapa" role="region" aria-label="Mapa de lugares para reparar, reusar y reciclar"></div>
+    <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
+    <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
+    <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. Para llevar reciclables, consulta también los <a href="#acopio">centros de acopio de todo el estado</a>. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+  </div>
+</section>
+
+<!-- BOLSA CIRCULAR -->
+<section class="block" id="bolsa" aria-labelledby="bolsa-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Bolsa circular</span>
+      <h2 id="bolsa-t">Regala, intercambia o aprovecha</h2>
+      <p class="lead">Lo que a ti te sobra, a alguien más le sirve. Publica muebles, ropa, aparatos o materiales que ya no usas, o busca lo que necesitas. Las empresas pueden ofrecer o buscar subproductos y residuos aprovechables.</p>
+    </div>
+    <div class="bol-impacto" id="bol-impacto" hidden></div>
+    <div class="chips" id="bol-seg" role="tablist" aria-label="Tipo de bolsa">
+      <button class="chip" type="button" aria-pressed="true" data-s="ciudadano">🏠 Entre vecinos</button>
+      <button class="chip" type="button" aria-pressed="false" data-s="empresa">🏭 Entre empresas (subproductos)</button>
+    </div>
+    <div class="rep-barra">
+      <select id="bol-tipo" class="aco-sel" aria-label="Tipo de publicación"></select>
+      <select id="bol-cat" class="aco-sel" aria-label="Categoría"></select>
+      <span class="rep-cuenta" id="bol-cuenta" aria-live="polite"></span>
+      <a class="btn" href="#bol-publicar" id="bol-abrir">＋ Publicar</a>
+    </div>
+    <div id="bol-dueno" class="bol-dueno" hidden></div>
+    <div class="rep-lista" id="bol-lista"><div class="empty">Cargando publicaciones…</div></div>
+    <p class="note">Consejos: queda en un lugar público y a la luz del día; no des pagos por adelantado ni compartas datos bancarios. Las publicaciones las revisa el IMBIO antes de mostrarse y duran 30 días.</p>
+
+    <details class="eci-form bol-form" id="bol-publicar">
+      <summary><b>＋ Publicar en la Bolsa circular</b></summary>
+      <form id="bol-f" novalidate>
+        <div class="eci-grid">
+          <label>¿Dónde publicas? *<select name="segmento" required>
+            <option value="ciudadano">Entre vecinos</option><option value="empresa">Entre empresas (subproductos)</option></select></label>
+          <label>Tipo *<select name="tipo" required></select></label>
+          <label class="eci-ancho">Título *<input name="titulo" required maxlength="90" placeholder="Ej. Regalo sillón de dos plazas · Ofrezco 2 t de tarimas de madera"></label>
+          <label class="eci-ancho">Descripción<textarea name="descripcion" maxlength="600" rows="3" placeholder="Estado, medidas, cómo recogerlo…"></textarea></label>
+          <label>Categoría *<select name="categoria" required></select></label>
+          <label>Cantidad<input name="cantidad" maxlength="60" placeholder="1 pieza · 200 kg · 3 costales"></label>
+          <label>Peso aproximado en kg<input name="kg" type="number" min="0" step="any" inputmode="decimal" placeholder="Para el contador de impacto"></label>
+          <label>Municipio *<select name="municipio" required>
+            <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
+            <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
+            <option>San José de Gracia</option><option>Tepezalá</option></select></label>
+          <label>Colonia o comunidad<input name="colonia" maxlength="80"></label>
+          <label>Nombre para mostrar<input name="contacto_nombre" maxlength="80" placeholder="Ej. Juan"></label>
+          <label>Contacto que se publicará *<input name="contacto_publico" required maxlength="120" placeholder="WhatsApp, teléfono o correo"></label>
+          <label class="bol-empresa">Empresa<input name="empresa" maxlength="120"></label>
+          <label>Correo para avisarte (no se publica)<input name="correo" type="email" maxlength="120"></label>
+        </div>
+        <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+        <label class="eci-check"><input type="checkbox" name="acepta"> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publique el contacto que escribí.</label>
+        <p class="eci-msg" aria-live="polite"></p>
+        <button type="submit" class="btn">Enviar publicación</button>
+      </form>
+    </details>
+  </div>
+</section>
+
+<!-- RECICLA -->
+<section class="block alt" id="acopio" aria-labelledby="acopio-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Recicla</span>
+      <h2 id="acopio-t">Centros de acopio y recicladoras en Aguascalientes</h2>
+      <p class="lead">Dónde llevar tus reciclables separados y limpios. Filtra por material o municipio. Antes de ir, llama para confirmar el horario y qué materiales reciben. En el mapa también aparecen los rellenos sanitarios (🗑️), a donde llega la basura que no se separa.</p>
+    </div>
+    <details class="eci-precios" id="precios" open>
+      <summary><b>💲 ¿Cuánto pagan por kilo?</b> <span class="tenue">Precios de referencia</span></summary>
+      <div id="precios-tabla"><p class="note">Cargando precios…</p></div>
+    </details>
+    <div class="chips" id="aco-chips" role="group" aria-label="Filtrar por material"></div>
+    <div class="rep-barra">
+      <select id="aco-mun" aria-label="Municipio" class="aco-sel"></select>
+      <span class="rep-cuenta" id="aco-cuenta" aria-live="polite"></span>
+    </div>
+    <div class="rep-mapa" id="aco-mapa" role="region" aria-label="Mapa de centros de acopio y recicladoras"></div>
+    <div class="rep-lista" id="aco-lista"><div class="empty">Cargando centros de acopio…</div></div>
+    <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>. ¿Viste un tiradero clandestino o quema de basura en Pabellón de Arteaga? <a href="https://denuncias.imbio.info/" rel="noopener">Haz una denuncia ambiental al IMBIO</a>.</p>
+
+  </div>
+</section>
+
+<!-- REGISTRA TU NEGOCIO -->
+<section class="block" id="registra" aria-labelledby="registra-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Para oficios y negocios</span>
+      <h2 id="registra-t">Registra tu negocio gratis</h2>
+      <p class="lead">¿Reparas, vendes artículos de segunda mano, compras reciclables o tienes un centro de acopio? Regístrate gratis para aparecer en los directorios de <a href="#reparar">Repara</a> y <a href="#acopio">Centros de acopio</a>. El IMBIO revisa cada registro antes de publicarlo y puede visitarte para darte el sello <b>✔ Verificado por IMBIO</b>.</p>
+    </div>
+    <form id="eci-registro" class="eci-form" novalidate>
+      <div class="eci-grid">
+        <label>Nombre del negocio *<input name="nombre" required maxlength="120"></label>
+        <label>Tipo de negocio *<select name="categoria" required>
+          <option value="">Elige una opción</option>
+          <option value="ropa">Costura y arreglo de ropa</option><option value="calzado">Reparación de calzado y piel</option>
+          <option value="electronica">Celulares, cómputo y electrónicos</option><option value="electro">Electrodomésticos</option>
+          <option value="muebles">Carpintería, muebles y tapicería</option><option value="herreria">Herrería y soldadura</option>
+          <option value="cerrajeria">Cerrajería</option><option value="bici">Bicicletas y motos</option><option value="autos">Taller automotriz</option>
+          <option value="maquinaria">Maquinaria</option><option value="otros">Otros arreglos</option><option value="segunda">Segunda mano y bazar</option>
+          <option value="reciclaje">Recicladora o chatarrería</option><option value="acopio">Centro de acopio</option>
+        </select></label>
+        <label class="eci-ancho">¿Qué haces o qué recibes?<input name="descripcion" maxlength="400" placeholder="Ej. arreglo de ropa y cierres; compostura de licuadoras; compro PET y cartón"></label>
+        <label>Domicilio *<input name="domicilio" required maxlength="200" placeholder="Calle y número"></label>
+        <label>Colonia<input name="colonia" maxlength="100"></label>
+        <label>Municipio *<select name="municipio" required>
+          <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
+          <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
+          <option>San José de Gracia</option><option>Tepezalá</option></select></label>
+        <label>Teléfono del negocio<input name="telefono" inputmode="tel" maxlength="30"></label>
+        <label>WhatsApp<input name="whatsapp" inputmode="tel" maxlength="30"></label>
+        <label>Horario<input name="horario" maxlength="120" placeholder="Lun a vie 9 a 18 h, sáb 9 a 14 h"></label>
+        <label class="eci-ancho">Materiales que recibes (centros de acopio y recicladoras)<input name="materiales" maxlength="200" placeholder="PET, cartón, aluminio, cobre…"></label>
+        <label class="eci-check eci-ancho"><input type="checkbox" name="compra"> Compro material (pago por kilo)</label>
+        <label>Página o red social<input name="web" maxlength="200"></label>
+      </div>
+      <fieldset class="eci-privado">
+        <legend>Datos de contacto para el IMBIO (no se publican)</legend>
+        <div class="eci-grid">
+          <label>Nombre de quien registra<input name="contacto" maxlength="120"></label>
+          <label>Correo<input name="correo" type="email" maxlength="120"></label>
+          <label>Teléfono<input name="telefono_contacto" inputmode="tel" maxlength="30"></label>
+        </div>
+      </fieldset>
+      <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+      <label class="eci-check"><input type="checkbox" name="acepta" required> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publiquen los datos del negocio.</label>
+      <details id="aviso-privacidad" class="eci-aviso"><summary>Aviso de privacidad simplificado</summary>
+        <p>El Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO) del H. Ayuntamiento de Pabellón de Arteaga es responsable de los datos que proporcionas en este formulario. Los datos del negocio (nombre, giro, domicilio, teléfono, horario y materiales) se usarán para publicarlo en los directorios de ECIRCULAR Aguascalientes. Tus datos de contacto solo se usarán para confirmar la información o programar una visita de verificación; no se publican ni se transfieren a terceros, salvo las excepciones que marca la ley. Puedes pedir que se corrijan o eliminen escribiendo a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+      </details>
+      <p class="eci-msg" aria-live="polite"></p>
+      <button type="submit" class="btn">Enviar registro</button>
+    </form>
+  </div>
+</section>
+
 
 <!-- CONCEPTO -->
 <section class="block alt" id="concepto" aria-labelledby="concepto-t">
@@ -613,83 +783,8 @@ html.seleccionando body{cursor:text}
   </div>
 </section>
 
-<!-- REPARA EN PABELLÓN -->
-<section class="block" id="reparar" aria-labelledby="rep-t">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">Repara · Reúsa · Recicla</span>
-      <h2 id="rep-t">Antes de tirarlo, arréglalo en Pabellón de Arteaga</h2>
-      <p class="lead">Negocios del municipio que reparan lo que solemos desechar: ropa, zapatos, muebles, aparatos, celulares, bicicletas y más. También bazares de segunda mano y centros de acopio de reciclables.</p>
-    </div>
-    <p class="rep-tip">♻️ Reparar es el escalón más alto después de reducir: alarga la vida de las cosas, ahorra dinero y le da trabajo a los oficios de tu colonia. Comprar de segunda mano ayuda cuando sustituye una compra nueva; si solo nos lleva a comprar más cosas porque son baratas, el beneficio se pierde.</p>
-    <div class="chips" id="rep-chips" role="group" aria-label="Filtrar por tipo de reparación"></div>
-    <div class="rep-barra">
-      <input type="search" id="rep-buscar" placeholder="Busca por nombre, calle o colonia" aria-label="Buscar en el directorio de reparación">
-      <span class="rep-cuenta" id="rep-cuenta" aria-live="polite"></span>
-    </div>
-    <div class="rep-mapa" id="rep-mapa" role="region" aria-label="Mapa de lugares para reparar, reusar y reciclar"></div>
-    <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
-    <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
-    <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. Para llevar reciclables, consulta también los <a href="#acopio">centros de acopio de todo el estado</a>. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
-  </div>
-</section>
-
-<!-- BOLSA CIRCULAR -->
-<section class="block alt" id="bolsa" aria-labelledby="bolsa-t">
-  <div class="wrap">
-    <div class="head">
-      <span class="kicker">Bolsa circular</span>
-      <h2 id="bolsa-t">Regala, intercambia o aprovecha</h2>
-      <p class="lead">Lo que a ti te sobra, a alguien más le sirve. Publica muebles, ropa, aparatos o materiales que ya no usas, o busca lo que necesitas. Las empresas pueden ofrecer o buscar subproductos y residuos aprovechables.</p>
-    </div>
-    <div class="bol-impacto" id="bol-impacto" hidden></div>
-    <div class="chips" id="bol-seg" role="tablist" aria-label="Tipo de bolsa">
-      <button class="chip" type="button" aria-pressed="true" data-s="ciudadano">🏠 Entre vecinos</button>
-      <button class="chip" type="button" aria-pressed="false" data-s="empresa">🏭 Entre empresas (subproductos)</button>
-    </div>
-    <div class="rep-barra">
-      <select id="bol-tipo" class="aco-sel" aria-label="Tipo de publicación"></select>
-      <select id="bol-cat" class="aco-sel" aria-label="Categoría"></select>
-      <span class="rep-cuenta" id="bol-cuenta" aria-live="polite"></span>
-      <a class="btn" href="#bol-publicar" id="bol-abrir">＋ Publicar</a>
-    </div>
-    <div id="bol-dueno" class="bol-dueno" hidden></div>
-    <div class="rep-lista" id="bol-lista"><div class="empty">Cargando publicaciones…</div></div>
-    <p class="note">Consejos: queda en un lugar público y a la luz del día; no des pagos por adelantado ni compartas datos bancarios. Las publicaciones las revisa el IMBIO antes de mostrarse y duran 30 días.</p>
-
-    <details class="eci-form bol-form" id="bol-publicar">
-      <summary><b>＋ Publicar en la Bolsa circular</b></summary>
-      <form id="bol-f" novalidate>
-        <div class="eci-grid">
-          <label>¿Dónde publicas? *<select name="segmento" required>
-            <option value="ciudadano">Entre vecinos</option><option value="empresa">Entre empresas (subproductos)</option></select></label>
-          <label>Tipo *<select name="tipo" required></select></label>
-          <label class="eci-ancho">Título *<input name="titulo" required maxlength="90" placeholder="Ej. Regalo sillón de dos plazas · Ofrezco 2 t de tarimas de madera"></label>
-          <label class="eci-ancho">Descripción<textarea name="descripcion" maxlength="600" rows="3" placeholder="Estado, medidas, cómo recogerlo…"></textarea></label>
-          <label>Categoría *<select name="categoria" required></select></label>
-          <label>Cantidad<input name="cantidad" maxlength="60" placeholder="1 pieza · 200 kg · 3 costales"></label>
-          <label>Peso aproximado en kg<input name="kg" type="number" min="0" step="any" inputmode="decimal" placeholder="Para el contador de impacto"></label>
-          <label>Municipio *<select name="municipio" required>
-            <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
-            <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
-            <option>San José de Gracia</option><option>Tepezalá</option></select></label>
-          <label>Colonia o comunidad<input name="colonia" maxlength="80"></label>
-          <label>Nombre para mostrar<input name="contacto_nombre" maxlength="80" placeholder="Ej. Juan"></label>
-          <label>Contacto que se publicará *<input name="contacto_publico" required maxlength="120" placeholder="WhatsApp, teléfono o correo"></label>
-          <label class="bol-empresa">Empresa<input name="empresa" maxlength="120"></label>
-          <label>Correo para avisarte (no se publica)<input name="correo" type="email" maxlength="120"></label>
-        </div>
-        <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
-        <label class="eci-check"><input type="checkbox" name="acepta"> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publique el contacto que escribí.</label>
-        <p class="eci-msg" aria-live="polite"></p>
-        <button type="submit" class="btn">Enviar publicación</button>
-      </form>
-    </details>
-  </div>
-</section>
-
 <!-- DIRECTORIO -->
-<section class="block alt" id="directorio" aria-labelledby="dir-t">
+<section class="block" id="directorio" aria-labelledby="dir-t">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Directorio</span>
@@ -706,70 +801,11 @@ html.seleccionando body{cursor:text}
     </div>
     <div class="cards" id="dir-list"></div>
 
-    <h3 style="margin-top:40px" id="acopio">Centros de acopio y recicladoras en Aguascalientes</h3>
-    <p>Dónde llevar tus reciclables separados y limpios. Filtra por material o municipio. Antes de ir, llama para confirmar el horario y qué materiales reciben. En el mapa también aparecen los rellenos sanitarios (🗑️), a donde llega la basura que no se separa.</p>
-    <details class="eci-precios" id="precios" open>
-      <summary><b>💲 ¿Cuánto pagan por kilo?</b> <span class="tenue">Precios de referencia</span></summary>
-      <div id="precios-tabla"><p class="note">Cargando precios…</p></div>
-    </details>
-    <div class="chips" id="aco-chips" role="group" aria-label="Filtrar por material"></div>
-    <div class="rep-barra">
-      <select id="aco-mun" aria-label="Municipio" class="aco-sel"></select>
-      <span class="rep-cuenta" id="aco-cuenta" aria-live="polite"></span>
-    </div>
-    <div class="rep-mapa" id="aco-mapa" role="region" aria-label="Mapa de centros de acopio y recicladoras"></div>
-    <div class="rep-lista" id="aco-lista"><div class="empty">Cargando centros de acopio…</div></div>
-    <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>. ¿Viste un tiradero clandestino o quema de basura en Pabellón de Arteaga? <a href="https://denuncias.imbio.info/" rel="noopener">Haz una denuncia ambiental al IMBIO</a>.</p>
-
-    <h3 style="margin-top:40px" id="registra">Registra tu negocio</h3>
-    <p>¿Reparas, vendes artículos de segunda mano, compras reciclables o tienes un centro de acopio? Regístrate gratis para aparecer en los directorios de <a href="#reparar">Repara</a> y <a href="#acopio">Centros de acopio</a>. El IMBIO revisa cada registro antes de publicarlo y puede visitarte para darte el sello <b>✔ Verificado por IMBIO</b>.</p>
-    <form id="eci-registro" class="eci-form" novalidate>
-      <div class="eci-grid">
-        <label>Nombre del negocio *<input name="nombre" required maxlength="120"></label>
-        <label>Tipo de negocio *<select name="categoria" required>
-          <option value="">Elige una opción</option>
-          <option value="ropa">Costura y arreglo de ropa</option><option value="calzado">Reparación de calzado y piel</option>
-          <option value="electronica">Celulares, cómputo y electrónicos</option><option value="electro">Electrodomésticos</option>
-          <option value="muebles">Carpintería, muebles y tapicería</option><option value="herreria">Herrería y soldadura</option>
-          <option value="cerrajeria">Cerrajería</option><option value="bici">Bicicletas y motos</option><option value="autos">Taller automotriz</option>
-          <option value="maquinaria">Maquinaria</option><option value="otros">Otros arreglos</option><option value="segunda">Segunda mano y bazar</option>
-          <option value="reciclaje">Recicladora o chatarrería</option><option value="acopio">Centro de acopio</option>
-        </select></label>
-        <label class="eci-ancho">¿Qué haces o qué recibes?<input name="descripcion" maxlength="400" placeholder="Ej. arreglo de ropa y cierres; compostura de licuadoras; compro PET y cartón"></label>
-        <label>Domicilio *<input name="domicilio" required maxlength="200" placeholder="Calle y número"></label>
-        <label>Colonia<input name="colonia" maxlength="100"></label>
-        <label>Municipio *<select name="municipio" required>
-          <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
-          <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
-          <option>San José de Gracia</option><option>Tepezalá</option></select></label>
-        <label>Teléfono del negocio<input name="telefono" inputmode="tel" maxlength="30"></label>
-        <label>WhatsApp<input name="whatsapp" inputmode="tel" maxlength="30"></label>
-        <label>Horario<input name="horario" maxlength="120" placeholder="Lun a vie 9 a 18 h, sáb 9 a 14 h"></label>
-        <label class="eci-ancho">Materiales que recibes (centros de acopio y recicladoras)<input name="materiales" maxlength="200" placeholder="PET, cartón, aluminio, cobre…"></label>
-        <label class="eci-check eci-ancho"><input type="checkbox" name="compra"> Compro material (pago por kilo)</label>
-        <label>Página o red social<input name="web" maxlength="200"></label>
-      </div>
-      <fieldset class="eci-privado">
-        <legend>Datos de contacto para el IMBIO (no se publican)</legend>
-        <div class="eci-grid">
-          <label>Nombre de quien registra<input name="contacto" maxlength="120"></label>
-          <label>Correo<input name="correo" type="email" maxlength="120"></label>
-          <label>Teléfono<input name="telefono_contacto" inputmode="tel" maxlength="30"></label>
-        </div>
-      </fieldset>
-      <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
-      <label class="eci-check"><input type="checkbox" name="acepta" required> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publiquen los datos del negocio.</label>
-      <details id="aviso-privacidad" class="eci-aviso"><summary>Aviso de privacidad simplificado</summary>
-        <p>El Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO) del H. Ayuntamiento de Pabellón de Arteaga es responsable de los datos que proporcionas en este formulario. Los datos del negocio (nombre, giro, domicilio, teléfono, horario y materiales) se usarán para publicarlo en los directorios de ECIRCULAR Aguascalientes. Tus datos de contacto solo se usarán para confirmar la información o programar una visita de verificación; no se publican ni se transfieren a terceros, salvo las excepciones que marca la ley. Puedes pedir que se corrijan o eliminen escribiendo a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
-      </details>
-      <p class="eci-msg" aria-live="polite"></p>
-      <button type="submit" class="btn">Enviar registro</button>
-    </form>
   </div>
 </section>
 
 <!-- FUENTES -->
-<section class="block" id="fuentes" aria-labelledby="fuentes-t">
+<section class="block alt" id="fuentes" aria-labelledby="fuentes-t">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Fuentes</span>
@@ -1204,6 +1240,7 @@ window.ECI = (function () {
     const orden = Object.fromEntries(CATS.map((c, i) => [c[0], i]));
     datos = d.lugares.concat(nuevos).filter(r => !cerr.has(r.id)).sort((a, b) => (orden[a.c] - orden[b.c]) || ((est.verificados[b.id] !== undefined) - (est.verificados[a.id] !== undefined)) || (a.sn - b.sn) || nombreDe(a).localeCompare(nombreDe(b), "es"));
     pintarChips(); pintar();
+    const nr = document.getElementById("acc-n-rep"); if (nr) nr.textContent = datos.length.toLocaleString("es-MX");
   }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio. Intenta de nuevo más tarde.</div>'; });
 })();
 </script>

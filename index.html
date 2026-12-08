@@ -8,6 +8,7 @@
 <title>ECIRCULAR Aguascalientes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -192,6 +193,13 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .rep-acc a{text-decoration:none}
 .rep-mas{margin-top:16px}
 .rep-mas[hidden]{display:none}
+.rep-mapa{height:420px;border-radius:var(--radio);border:1px solid var(--borde);margin:0 0 16px;background:#E5E7EB;z-index:0}
+@media (max-width:600px){.rep-mapa{height:320px}}
+.rep-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--imbio-2);font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.rep-pin.sel{border-color:var(--verde);transform:scale(1.25)}
+.leaflet-popup-content{font-family:var(--font);font-size:.88rem;line-height:1.4}
+.leaflet-popup-content b{color:var(--imbio)}
+.rep-item .rep-ver{background:none;border:0;padding:0;font:inherit;color:var(--imbio-2);cursor:pointer;font-weight:600}
 @media (max-width:600px){#rep-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#rep-chips .chip{flex:0 0 auto;white-space:nowrap}}
 .rep-tip{background:var(--verde-claro);border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:.95rem;color:var(--verde-oscuro);max-width:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -564,6 +572,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <input type="search" id="rep-buscar" placeholder="Busca por nombre, calle o colonia" aria-label="Buscar en el directorio de reparación">
       <span class="rep-cuenta" id="rep-cuenta" aria-live="polite"></span>
     </div>
+    <div class="rep-mapa" id="rep-mapa" role="region" aria-label="Mapa de lugares para reparar, reusar y reciclar"></div>
     <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
     <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
     <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
@@ -638,6 +647,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ---------- Navegación ---------- */
 (function(){
@@ -897,22 +907,48 @@ calc1(); calc2(); calc3();
   if (!lista) return;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let datos = [], cat = "todos", limite = 24;
+  let datos = [], cat = "todos", limite = 24, mapa = null, capa = null, marcas = new Map();
+  const divMapa = document.getElementById("rep-mapa");
+  function iniciarMapa() {
+    if (mapa || !window.L || !divMapa) return;
+    mapa = L.map(divMapa, { scrollWheelZoom: false }).setView([22.148, -102.276], 14);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap · Negocios: INEGI DENUE" }).addTo(mapa);
+    capa = L.layerGroup().addTo(mapa);
+  }
+  function popupHtml(r) {
+    const t = tel(r.t);
+    return "<b>" + esc(nombreDe(r)) + "</b><br><small>" + esc(r.g) + "</small><br>" + esc(r.d) +
+      (t ? '<br><a href="tel:' + esc(t) + '">📞 ' + esc(t) + "</a>" : "") +
+      (r.la != null ? ' · <a href="https://www.openstreetmap.org/?mlat=' + r.la + "&mlon=" + r.lo + '#map=18/' + r.la + "/" + r.lo + '" target="_blank" rel="noopener">Cómo llegar</a>' : "");
+  }
+  function pintarMapa(sel) {
+    iniciarMapa(); if (!mapa) return;
+    capa.clearLayers(); marcas.clear();
+    const icono = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
+    const pts = [];
+    sel.forEach(r => {
+      if (r.la == null) return;
+      const m = L.marker([r.la, r.lo], { icon: L.divIcon({ className: "", html: '<span class="rep-pin">' + icono[r.c] + "</span>", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }), title: nombreDe(r) })
+        .bindPopup(popupHtml(r)).addTo(capa);
+      marcas.set(r, m); pts.push([r.la, r.lo]);
+    });
+    if (pts.length) mapa.fitBounds(pts, { padding: [24, 24], maxZoom: 16 });
+  }
   const nombreDe = r => r.n || r.g;
   function tel(t) { return t && t.length >= 10 ? t.slice(-10) : t; }
   function pintar() {
     const q = norm(buscar.value.trim());
     const sel = datos.filter(r => (cat === "todos" || r.c === cat) && (!q || norm(r.n + " " + r.g + " " + r.d).includes(q)));
     cuenta.textContent = sel.length === 1 ? "1 lugar" : sel.length + " lugares";
+    try { pintarMapa(sel); } catch (e) { console.warn(e); }
     if (!sel.length) { lista.innerHTML = '<div class="empty">No hay lugares con esa búsqueda. Prueba con otra palabra o elige «Todos».</div>'; mas.hidden = true; return; }
     const icono = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
     lista.innerHTML = sel.slice(0, limite).map(r => {
       const t = tel(r.t);
-      const mapa = r.la != null ? "https://www.openstreetmap.org/?mlat=" + r.la + "&mlon=" + r.lo + "#map=18/" + r.la + "/" + r.lo : "";
       return '<article class="rep-item"><b>' + icono[r.c] + " " + esc(nombreDe(r)) + (r.sn ? ' <small class="rep-dir">(sin nombre)</small>' : "") + "</b>" +
         '<span class="rep-giro">' + esc(r.g) + "</span>" + '<span class="rep-dir">' + esc(r.d) + "</span>" +
         '<span class="rep-acc">' + (t ? '<a href="tel:' + esc(t) + '">📞 ' + esc(t.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")) + "</a>" : "") +
-        (mapa ? '<a href="' + mapa + '" target="_blank" rel="noopener">📍 Ver en mapa</a>' : "") +
+        (r.la != null ? '<button type="button" class="rep-ver" data-i="' + datos.indexOf(r) + '">📍 Ver en el mapa</button>' : "") +
         (r.w ? '<a href="' + esc(/^https?:/.test(r.w) ? r.w : "https://" + r.w) + '" target="_blank" rel="noopener">🌐 Sitio</a>' : "") + "</span></article>";
     }).join("");
     mas.hidden = sel.length <= limite;
@@ -931,6 +967,12 @@ calc1(); calc2(); calc3();
     pintar();
   });
   buscar.addEventListener("input", () => { limite = 24; pintar(); });
+  lista.addEventListener("click", e => {
+    const b = e.target.closest(".rep-ver"); if (!b || !mapa) return;
+    const r = datos[+b.dataset.i], m = marcas.get(r); if (!m) return;
+    divMapa.scrollIntoView({ behavior: "smooth", block: "center" });
+    mapa.setView(m.getLatLng(), 18); m.openPopup();
+  });
   mas.addEventListener("click", () => { limite += 48; pintar(); });
   fetch("assets/reparar-pabellon.json").then(r => r.json()).then(d => {
     // Primero los oficios de reparación de uso diario; los talleres automotrices al final del listado general.

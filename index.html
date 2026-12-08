@@ -177,6 +177,23 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
   .brand-text small{font-size:.68rem}
   .foot-credit{width:100%}
 }
+/* Repara en Pabellón */
+.rep-barra{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.rep-barra input{flex:1 1 240px;min-width:0;padding:10px 14px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem;background:#fff}
+.rep-cuenta{font-size:.9rem;color:var(--muted)}
+#rep-chips .chip{display:inline-flex;align-items:center;gap:6px}
+#rep-chips .chip small{font-weight:500;opacity:.8}
+.rep-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rep-item{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:14px 16px;box-shadow:var(--sombra);display:flex;flex-direction:column;gap:4px}
+.rep-item b{color:var(--imbio);font-size:1rem;line-height:1.3}
+.rep-item .rep-giro{font-size:.82rem;color:var(--verde-oscuro);font-weight:600}
+.rep-item .rep-dir{font-size:.88rem;color:var(--muted)}
+.rep-acc{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:.88rem;font-weight:600}
+.rep-acc a{text-decoration:none}
+.rep-mas{margin-top:16px}
+.rep-mas[hidden]{display:none}
+@media (max-width:600px){#rep-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}#rep-chips .chip{flex:0 0 auto;white-space:nowrap}}
+.rep-tip{background:var(--verde-claro);border-radius:12px;padding:14px 18px;margin:0 0 20px;font-size:.95rem;color:var(--verde-oscuro);max-width:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 .ladder { display: grid; gap: 12px; max-width: 760px; margin: 0 auto; }
@@ -218,6 +235,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
         <li><a href="#estadisticas">Estadísticas</a></li>
         <li><a href="#aguascalientes">Aguascalientes</a></li>
         <li><a href="#calculadoras">Calculadoras</a></li>
+        <li><a href="#reparar">Repara</a></li>
         <li><a href="#directorio">Directorio</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
       </ul>
@@ -263,6 +281,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <a href="#importancia"><b>Importancia</b><span>Beneficios ambientales, económicos y municipales.</span></a>
       <a href="#estadisticas"><b>Estadísticas</b><span>Cifras de referencia con fuente y año.</span></a>
       <a href="#calculadoras"><b>Calculadoras</b><span>Generación, circularidad y valorización.</span></a>
+      <a href="#reparar"><b>Repara en Pabellón</b><span>Talleres, costureras, zapateros, bazares y recicladoras.</span></a>
       <a href="#directorio"><b>Directorio</b><span>Instituciones, referentes y listados oficiales.</span></a>
     </div>
   </div>
@@ -531,8 +550,28 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
   </div>
 </section>
 
+<!-- REPARA EN PABELLÓN -->
+<section class="block" id="reparar" aria-labelledby="rep-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Repara · Reúsa · Recicla</span>
+      <h2 id="rep-t">Antes de tirarlo, arréglalo en Pabellón de Arteaga</h2>
+      <p class="lead">Negocios del municipio que reparan lo que solemos desechar: ropa, zapatos, muebles, aparatos, celulares, bicicletas y más. También bazares de segunda mano y centros de acopio de reciclables.</p>
+    </div>
+    <p class="rep-tip">♻️ Reparar es el escalón más alto después de reducir: alarga la vida de las cosas, ahorra dinero y le da trabajo a los oficios de tu colonia.</p>
+    <div class="chips" id="rep-chips" role="group" aria-label="Filtrar por tipo de reparación"></div>
+    <div class="rep-barra">
+      <input type="search" id="rep-buscar" placeholder="Busca por nombre, calle o colonia" aria-label="Buscar en el directorio de reparación">
+      <span class="rep-cuenta" id="rep-cuenta" aria-live="polite"></span>
+    </div>
+    <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
+    <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
+    <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+  </div>
+</section>
+
 <!-- DIRECTORIO -->
-<section class="block" id="directorio" aria-labelledby="dir-t">
+<section class="block alt" id="directorio" aria-labelledby="dir-t">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Directorio</span>
@@ -551,13 +590,13 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 
     <h3 style="margin-top:40px">Directorio de empresas circulares</h3>
     <div class="empty">
-      Aún no hay empresas registradas. Cuando existan perfiles validados, aparecerán aquí con su actividad, municipio y materiales que reciben u ofrecen.
+      Aún no hay empresas registradas. Cuando existan perfiles validados, aparecerán aquí con su actividad, municipio y materiales que reciben u ofrecen. Mientras tanto, consulta los <a href="#reparar">talleres, bazares y recicladoras de Pabellón de Arteaga</a>.
     </div>
   </div>
 </section>
 
 <!-- FUENTES -->
-<section class="block alt" id="fuentes" aria-labelledby="fuentes-t">
+<section class="block" id="fuentes" aria-labelledby="fuentes-t">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Fuentes</span>
@@ -570,6 +609,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <li>SEMARNAT. Diagnóstico Básico para la Gestión Integral de los Residuos 2026 (citado a través de Proyectos México).</li>
       <li>Circle Economy y Deloitte. The Circularity Gap Report 2026: The Value Gap. <a href="https://circularity-gap.world/report/2026/cgr-2026-introduction" rel="noopener">Sitio del informe</a></li>
       <li>Circle Economy y Deloitte. Circularity Gap Report 2025 (indicador de 6.9 %). <a href="https://www.sitra.fi/en/articles/circularity-gap-report-2025-cgr/" rel="noopener">Resumen</a></li>
+      <li>INEGI. Directorio Estadístico Nacional de Unidades Económicas (DENUE), Pabellón de Arteaga, 2026. <a href="https://www.inegi.org.mx/app/mapa/denue/" rel="noopener">Consulta</a></li>
       <li>SSMAA de Aguascalientes, con Madridestrategia. Informe final PS-098/2024-LICITACIÓN-SSMAA: Servicio de consultoría profesional técnica para estudios de prefactibilidad del Programa de Manejo Integral de Residuos del Estado de Aguascalientes (febrero 2025).</li>
     </ul>
     <p class="note" style="margin-top:16px">Revisión de fuentes: diciembre de 2026. El año de cada dato aparece junto a él.</p>
@@ -770,9 +810,9 @@ function renderDir(){
     list.appendChild(c);
   });
 }
-document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+document.querySelectorAll("#directorio .chip").forEach(b => b.addEventListener("click", () => {
   dirFilter = b.dataset.f;
-  document.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+  document.querySelectorAll("#directorio .chip").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
   renderDir();
 }));
 
@@ -840,6 +880,64 @@ calc1(); calc2(); calc3();
       document.getElementById("ej-" + btn.dataset.n).hidden = abierto;
     });
   });
+})();
+</script>
+<script>
+(function () {
+  const CATS = [
+    ["todos", "Todos", "🧭"], ["ropa", "Ropa y costura", "🧵"], ["calzado", "Calzado y piel", "👞"],
+    ["electronica", "Celulares, cómputo y electrónicos", "📱"], ["electro", "Electrodomésticos", "🔌"],
+    ["muebles", "Carpintería, muebles y tapicería", "🪑"], ["herreria", "Herrería y soldadura", "🔩"],
+    ["cerrajeria", "Cerrajerías", "🔑"], ["bici", "Bicicletas y motos", "🚲"], ["autos", "Talleres automotrices", "🚗"],
+    ["maquinaria", "Maquinaria", "🚜"], ["otros", "Otros arreglos", "🧰"], ["segunda", "Segunda mano y bazares", "🛍️"],
+    ["reciclaje", "Reciclaje y acopio", "♻️"]
+  ];
+  const lista = document.getElementById("rep-lista"), chips = document.getElementById("rep-chips");
+  const buscar = document.getElementById("rep-buscar"), cuenta = document.getElementById("rep-cuenta"), mas = document.getElementById("rep-mas");
+  if (!lista) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let datos = [], cat = "todos", limite = 24;
+  const nombreDe = r => r.n || r.g;
+  function tel(t) { return t && t.length >= 10 ? t.slice(-10) : t; }
+  function pintar() {
+    const q = norm(buscar.value.trim());
+    const sel = datos.filter(r => (cat === "todos" || r.c === cat) && (!q || norm(r.n + " " + r.g + " " + r.d).includes(q)));
+    cuenta.textContent = sel.length === 1 ? "1 lugar" : sel.length + " lugares";
+    if (!sel.length) { lista.innerHTML = '<div class="empty">No hay lugares con esa búsqueda. Prueba con otra palabra o elige «Todos».</div>'; mas.hidden = true; return; }
+    const icono = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
+    lista.innerHTML = sel.slice(0, limite).map(r => {
+      const t = tel(r.t);
+      const mapa = r.la != null ? "https://www.openstreetmap.org/?mlat=" + r.la + "&mlon=" + r.lo + "#map=18/" + r.la + "/" + r.lo : "";
+      return '<article class="rep-item"><b>' + icono[r.c] + " " + esc(nombreDe(r)) + (r.sn ? ' <small class="rep-dir">(sin nombre)</small>' : "") + "</b>" +
+        '<span class="rep-giro">' + esc(r.g) + "</span>" + '<span class="rep-dir">' + esc(r.d) + "</span>" +
+        '<span class="rep-acc">' + (t ? '<a href="tel:' + esc(t) + '">📞 ' + esc(t.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")) + "</a>" : "") +
+        (mapa ? '<a href="' + mapa + '" target="_blank" rel="noopener">📍 Ver en mapa</a>' : "") +
+        (r.w ? '<a href="' + esc(/^https?:/.test(r.w) ? r.w : "https://" + r.w) + '" target="_blank" rel="noopener">🌐 Sitio</a>' : "") + "</span></article>";
+    }).join("");
+    mas.hidden = sel.length <= limite;
+    mas.textContent = "Ver más (" + (sel.length - limite) + ")";
+  }
+  function pintarChips() {
+    const n = {}; datos.forEach(r => { n[r.c] = (n[r.c] || 0) + 1; });
+    chips.innerHTML = CATS.filter(c => c[0] === "todos" || n[c[0]]).map(c =>
+      '<button class="chip" type="button" aria-pressed="' + (c[0] === cat) + '" data-c="' + c[0] + '">' + c[2] + " " + esc(c[1]) +
+      " <small>" + (c[0] === "todos" ? datos.length : n[c[0]]) + "</small></button>").join("");
+  }
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("button[data-c]"); if (!b) return;
+    cat = b.dataset.c; limite = 24;
+    chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    pintar();
+  });
+  buscar.addEventListener("input", () => { limite = 24; pintar(); });
+  mas.addEventListener("click", () => { limite += 48; pintar(); });
+  fetch("assets/reparar-pabellon.json").then(r => r.json()).then(d => {
+    // Primero los oficios de reparación de uso diario; los talleres automotrices al final del listado general.
+    const orden = Object.fromEntries(CATS.map((c, i) => [c[0], i]));
+    datos = d.lugares.sort((a, b) => (orden[a.c] - orden[b.c]) || (a.sn - b.sn) || nombreDe(a).localeCompare(nombreDe(b), "es"));
+    pintarChips(); pintar();
+  }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio. Intenta de nuevo más tarde.</div>'; });
 })();
 </script>
 </body>

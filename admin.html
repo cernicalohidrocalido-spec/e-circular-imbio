@@ -37,6 +37,7 @@ small{color:var(--muted)}
   </form>
   <div id="panel" hidden>
     <div class="fila"><button id="recargar" type="button">↻ Recargar</button><button id="salir" type="button">Salir</button><small>Los cambios se publican en el sitio en unos 2 minutos.</small></div>
+    <h2>Composta Tierra Viva · inscripciones</h2><div id="composta"></div>
     <h2>Bolsa circular</h2><div id="publicaciones"></div>
     <h2>Registros de negocios</h2><div id="registros"></div>
     <h2>Reportes de ciudadanos</h2><div id="reportes"></div>
@@ -84,6 +85,13 @@ small{color:var(--muted)}
       (r.estado === "pendiente" ? '<div class="fila"><button data-rep="atender" data-id="' + r.id + '">Marcar atendido</button>' +
         '<button class="si" data-a2="verificar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">✔ Verificar lugar</button>' +
         '<button class="no" data-a2="cerrar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">Marcar cerrado</button></div>' : "") + "</div>").join("") : '<p class="vacio">No hay reportes.</p>';
+    const GIRO = { fruteria: "Frutería", floreria: "Florería", tienda: "Tienda", mercado: "Mercado", restaurante: "Restaurante", otro: "Otro" };
+    $("composta").innerHTML = (d.composta || []).length ? d.composta.map(c =>
+      '<div class="caja' + (c.estado === "baja" ? " hecho" : "") + '"><b>' + esc(c.negocio) + '</b> <span class="tag' + (c.estado === "pendiente" ? " p" : "") + '">' + esc(c.estado) + "</span> <small>#" + c.id + " · " + esc(GIRO[c.giro] || c.giro) + " · " + esc(c.creado) + "</small><br>" +
+      esc(c.domicilio) + (c.colonia ? ", " + esc(c.colonia) : "") + "<br><small>Tel. " + esc(c.telefono) + (c.contacto ? " · " + esc(c.contacto) : "") + " · " + (c.modalidad === "entrega" ? "Lo lleva a Chaneques" : "Recolección cada tercer día") + (c.kg_semana ? " · " + esc(c.kg_semana) + " por semana" : "") + (c.comentarios ? " · " + esc(c.comentarios) : "") + "</small>" +
+      (c.estado === "pendiente" ? '<div class="fila"><button class="si" data-cmp="aprobar_composta" data-id="' + c.id + '">Aprobar como Negocio Tierra Viva</button><button class="no" data-cmp="baja_composta" data-id="' + c.id + '">Descartar</button></div>'
+        : c.estado === "aprobado" ? '<div class="fila"><button class="no" data-cmp="baja_composta" data-id="' + c.id + '">Dar de baja</button></div>' : "") + "</div>").join("")
+      : '<p class="vacio">No hay inscripciones.</p>';
     const ET = { regalo: "Regalo", intercambio: "Intercambio", busco: "Busco", ofrezco: "Ofrezco" };
     $("publicaciones").innerHTML = (d.publicaciones || []).length ? d.publicaciones.map(p =>
       '<div class="caja' + (p.estado !== "pendiente" && p.estado !== "publicado" ? " hecho" : "") + '"><b>' + esc(p.titulo) + '</b> <span class="tag' + (p.estado === "pendiente" ? " p" : "") + '">' + esc(p.estado) + "</span> <small>#" + p.id + " · " + esc(p.segmento) + " · " + esc(ET[p.tipo] || p.tipo) + " · " + esc(p.categoria) + " · " + esc(p.creado) + (p.vence ? " · vence " + esc(p.vence) : "") + "</small>" +
@@ -114,6 +122,9 @@ small{color:var(--muted)}
       } else if (b.dataset.a2) {
         await api("/api/admin/accion", { accion: b.dataset.a2, lugar: b.dataset.lugar });
         await api("/api/admin/accion", { accion: "atender_reporte", id: b.dataset.id });
+      } else if (b.dataset.cmp) {
+        if (b.dataset.cmp === "baja_composta" && !confirm("¿Dar de baja o descartar esta inscripción?")) return;
+        await api("/api/admin/accion", { accion: b.dataset.cmp, id: b.dataset.id });
       } else if (b.dataset.pub) {
         if (b.dataset.pub === "descartar_pub" && !confirm("¿Quitar esta publicación?")) return;
         await api("/api/admin/accion", { accion: b.dataset.pub, id: b.dataset.id });

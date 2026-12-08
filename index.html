@@ -207,8 +207,8 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .eci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
 .eci-grid label{font-size:.9rem;font-weight:600;color:var(--imbio)}
 .eci-ancho{grid-column:1/-1}
-.eci-check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;margin:12px 0}
-.eci-check input{margin-top:5px}
+.eci-check{display:block;position:relative;padding-left:28px;font-size:.92rem;margin:12px 0}
+.eci-check input{position:absolute;left:0;top:4px;width:18px;height:18px;margin:0}
 .eci-privado{border:1px dashed var(--borde);border-radius:12px;margin:16px 0;padding:10px 14px}
 .eci-privado legend{font-size:.85rem;color:var(--muted);padding:0 6px}
 .eci-aviso{font-size:.85rem;color:var(--muted);margin-bottom:10px}
@@ -240,6 +240,22 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .accion span{font-size:.93rem;color:var(--muted)}
 .accion em{font-style:normal;font-weight:700;color:var(--verde-oscuro);margin-top:auto}
 .accion.destacada{background:var(--verde-claro);border-color:var(--verde)}
+.aco-composta{border-color:var(--verde);background:#F0FDF4}
+.rep-pin.pin-composta{border-color:var(--verde);background:var(--verde-claro)}
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px}
+.cmp-caja{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:18px 20px;box-shadow:var(--sombra)}
+.cmp-caja h3{font-size:1.05rem}
+.cmp-caja ul,.cmp-caja ol{margin:0;padding-left:1.2em;font-size:.94rem}
+.cmp-caja li{margin:.3em 0}
+.cmp-si{border-top:5px solid var(--verde)}
+.cmp-no{border-top:5px solid #DC2626}
+.cmp-aliados{background:var(--verde-claro);border-radius:var(--radio);padding:14px 18px;margin-bottom:16px}
+.cmp-aliados ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:8px 0 0}
+.cmp-aliados li{background:#fff;border-radius:999px;padding:4px 12px;font-size:.88rem;border:1px solid var(--verde)}
+.cmp-cifras{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.cmp-cifras div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 16px;box-shadow:var(--sombra)}
+.cmp-cifras b{display:block;font-size:1.5rem;color:var(--verde-oscuro);line-height:1.1}
+.cmp-cifras span{font-size:.85rem;color:var(--muted)}
 .rep-mas[hidden]{display:none}
 .nota-arrastre{display:none}
 @media (pointer:fine){.nota-arrastre{display:block}body{cursor:grab}a,button,input,select,textarea,label,summary,.chip{cursor:pointer}input,textarea{cursor:text}.leaflet-container{cursor:grab}}
@@ -301,6 +317,7 @@ html.seleccionando body{cursor:text}
         <li><a href="#reparar">Repara</a></li>
         <li><a href="#bolsa">Bolsa</a></li>
         <li><a href="#acopio">Recicla</a></li>
+        <li><a href="#composta">Composta</a></li>
         <li><a href="#concepto">Concepto</a></li>
         <li><a href="#leyes">Leyes</a></li>
         <li><a href="#importancia">Importancia</a></li>
@@ -338,6 +355,7 @@ html.seleccionando body{cursor:text}
       <a class="accion" href="#reparar"><span class="acc-ico">🔧</span><b>Repara</b><span>Costura, calzado, celulares, muebles, bicicletas y más: <strong id="acc-n-rep">más de 240</strong> negocios en Pabellón.</span><em>Buscar taller →</em></a>
       <a class="accion" href="#bolsa"><span class="acc-ico">🎁</span><b>Regala o intercambia</b><span>Lo que a ti te sobra, a alguien le sirve. Publica muebles, ropa, aparatos o materiales.</span><em>Ir a la Bolsa →</em></a>
       <a class="accion" href="#acopio"><span class="acc-ico">♻️</span><b>Recicla y gana</b><span>Centros de acopio y recicladoras del estado, con precios de referencia por kilo.</span><em>Dónde llevarlo →</em></a>
+      <a class="accion" href="#composta"><span class="acc-ico">🌱</span><b>Composta tus residuos vegetales</b><span>Fruterías, florerías y tiendas: el IMBIO recoge tus cáscaras, flores y hojas sin costo.</span><em>Inscribir mi negocio →</em></a>
       <a class="accion destacada" href="#registra"><span class="acc-ico">🧵</span><b>¿Tienes un oficio?</b><span>Si reparas, vendes de segunda mano o compras reciclables, regístrate gratis con tu WhatsApp.</span><em>Registrar mi negocio →</em></a>
     </div>
     <div class="stats">
@@ -356,6 +374,7 @@ html.seleccionando body{cursor:text}
       <a href="#reparar"><b>🔧 Repara en Pabellón</b><span>Talleres, costureras, zapateros, bazares y recicladoras.</span></a>
       <a href="#bolsa"><b>🎁 Bolsa circular</b><span>Regala, intercambia o aprovecha materiales y subproductos.</span></a>
       <a href="#acopio"><b>♻️ Recicla</b><span>Centros de acopio, rellenos sanitarios y precios por kilo.</span></a>
+      <a href="#composta"><b>🌱 Composta Tierra Viva</b><span>Recolección de residuos vegetales para fruterías, florerías y tiendas.</span></a>
       <a href="#registra"><b>🧵 Registra tu negocio</b><span>Aparece gratis en los directorios.</span></a>
       <a href="#concepto"><b>Concepto</b><span>Qué es la economía circular y cómo se ordena.</span></a>
       <a href="#leyes"><b>Leyes</b><span>Ley General de Economía Circular y leyes relacionadas.</span></a>
@@ -466,8 +485,61 @@ html.seleccionando body{cursor:text}
   </div>
 </section>
 
+<!-- COMPOSTA TIERRA VIVA -->
+<section class="block" id="composta" aria-labelledby="composta-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Programa del IMBIO · Pabellón de Arteaga</span>
+      <h2 id="composta-t">🌱 Tierra Viva: tus residuos vegetales se vuelven composta</h2>
+      <p class="lead">Para tiendas, fruterías, florerías y mercados. Las cáscaras, flores y hojas que hoy van a la basura se convierten en abono para la tierra en lugar de llegar al relleno sanitario. Sin costo para tu negocio.</p>
+    </div>
+    <div class="cmp-cifras" id="cmp-cifras" hidden></div>
+    <div class="cmp-grid">
+      <div class="cmp-caja">
+        <h3>¿Cómo participo?</h3>
+        <ol class="cmp-pasos">
+          <li><b>Inscribe tu negocio</b> con el formulario de abajo o llamando al <a href="tel:4659580116">465 958 0116, ext. 1438</a>.</li>
+          <li><b>Separa solo lo vegetal</b> en un contenedor, sin bolsas de plástico ni otros residuos. No hay cantidad mínima.</li>
+          <li><b>Entrégalo:</b> el IMBIO pasa a recogerlo <b>cada tercer día</b>, o llévalo al <a href="#acopio" data-cmp-mapa>Parque de Chaneques</a> de <b>8:00 a 15:00 h</b>.</li>
+          <li><b>Recibe tu distintivo</b> 🌱 <b>Negocio Tierra Viva</b> para tu aparador, y aparece en la lista de negocios aliados.</li>
+        </ol>
+      </div>
+      <div class="cmp-caja cmp-si">
+        <h3>✅ Sí se recibe</h3>
+        <ul><li>Cáscaras y restos de frutas y verduras</li><li>Frutas y verduras echadas a perder</li><li>Flores, tallos y follaje de arreglos</li><li>Hojas, pasto y ramas delgadas</li><li>Hierbas y plantas de ornato</li></ul>
+      </div>
+      <div class="cmp-caja cmp-no">
+        <h3>🚫 No se recibe</h3>
+        <ul><li>Carne, pescado, huesos o lácteos</li><li>Comida cocinada o con aceite</li><li>Bolsas, ligas, etiquetas, esponja floral o plásticos</li><li>Papel encerado, unicel o latas</li><li>Excremento de mascotas</li></ul>
+      </div>
+    </div>
+    <div class="cmp-aliados" id="cmp-aliados" hidden></div>
+
+    <details class="eci-form bol-form" id="cmp-inscribir" open>
+      <summary><b>🌱 Inscribir mi negocio a Tierra Viva</b></summary>
+      <form id="cmp-f" novalidate>
+        <div class="eci-grid">
+          <label>Nombre del negocio *<input name="negocio" required maxlength="120"></label>
+          <label>Giro *<select name="giro" required><option value="">Elige una opción</option><option value="fruteria">Frutería o verdulería</option><option value="floreria">Florería</option><option value="tienda">Tienda de abarrotes</option><option value="mercado">Mercado o tianguis</option><option value="restaurante">Restaurante o cocina</option><option value="otro">Otro</option></select></label>
+          <label>Domicilio *<input name="domicilio" required maxlength="200" placeholder="Calle y número"></label>
+          <label>Colonia<input name="colonia" maxlength="100"></label>
+          <label>Teléfono o WhatsApp *<input name="telefono" required inputmode="tel" maxlength="30"></label>
+          <label>Nombre de contacto<input name="contacto" maxlength="120"></label>
+          <label>¿Cómo prefieres entregar?<select name="modalidad"><option value="recoleccion">Que el IMBIO pase a recoger</option><option value="entrega">Lo llevo al Parque de Chaneques</option></select></label>
+          <label>Cantidad aproximada por semana<input name="kg_semana" maxlength="40" placeholder="Ej. 2 cubetas · 20 kg"></label>
+          <label class="eci-ancho">Comentarios<input name="comentarios" maxlength="400" placeholder="Horario en que conviene pasar, referencias del domicilio…"></label>
+        </div>
+        <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+        <label class="eci-check"><input type="checkbox" name="acepta"> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a>. Solo el nombre del negocio, el giro y la colonia se mostrarán en la lista de negocios aliados.</label>
+        <p class="eci-msg" aria-live="polite"></p>
+        <button type="submit" class="btn">Inscribir mi negocio</button>
+      </form>
+    </details>
+  </div>
+</section>
+
 <!-- REGISTRA TU NEGOCIO -->
-<section class="block" id="registra" aria-labelledby="registra-t">
+<section class="block" id="registra" aria-labelledby="registra-t" style="border-top:1px solid var(--borde)">
   <div class="wrap">
     <div class="head">
       <span class="kicker">Para oficios y negocios</span>
@@ -1247,21 +1319,22 @@ window.ECI = (function () {
 <script>
 (function () {
   const MATS = [["todos", "Todos", "♻️"], ["plastico", "Plástico y PET", "🧴"], ["papel", "Papel y cartón", "📦"], ["metal", "Metales y latas", "🥫"],
-    ["vidrio", "Vidrio", "🍾"], ["electronicos", "Electrónicos", "💻"], ["aceite", "Aceite", "🛢️"], ["llantas", "Llantas", "🛞"], ["madera", "Madera", "🪵"], ["textil", "Textiles", "🧵"], ["pilas", "Pilas", "🔋"], ["relleno", "Rellenos sanitarios", "🗑️"]];
+    ["vidrio", "Vidrio", "🍾"], ["electronicos", "Electrónicos", "💻"], ["aceite", "Aceite", "🛢️"], ["llantas", "Llantas", "🛞"], ["madera", "Madera", "🪵"], ["textil", "Textiles", "🧵"], ["pilas", "Pilas", "🔋"], ["organico", "Residuos vegetales (composta)", "🌱"], ["relleno", "Rellenos sanitarios", "🗑️"]];
   const lista = document.getElementById("aco-lista"), chips = document.getElementById("aco-chips"), sel = document.getElementById("aco-mun"), cuenta = document.getElementById("aco-cuenta"), divMapa = document.getElementById("aco-mapa");
   if (!lista) return;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   let datos = [], mat = "todos", mun = "", mapa = null, capa = null, marcas = new Map(), est = { verificados: {} };
-  const telLink = t => String(t).split(/\s*[·\/,]\s*/).filter(Boolean).map(x => { const d = x.replace(/\D/g, "").slice(-10); return d.length === 10 ? '<a href="tel:' + d + '">📞 ' + esc(x.trim()) + "</a>" : ""; }).join(" ");
+  const telLink = t => String(t).split(/\s*[·\/,]\s*/).filter(Boolean).map(x => { const d = x.split(/ext/i)[0].replace(/\D/g, "").slice(-10); return d.length === 10 ? '<a href="tel:' + d + '">📞 ' + esc(x.trim()) + "</a>" : ""; }).join(" ");
   function ficha(r, i) {
     const mats = r.mat && r.mat.length ? r.mat : (r.giro ? [r.giro] : []);
     const rell = r.tipo === "Relleno sanitario";
-    return '<article class="rep-item' + (rell ? ' aco-relleno' : '') + '"><b>' + (rell ? "🗑️ " : "♻️ ") + esc(r.n) + "</b>" + ECI.sello(r.id, est) +
+    const comp = r.tipo === "Punto de composta";
+    return '<article class="rep-item' + (rell ? ' aco-relleno' : comp ? ' aco-composta' : '') + '"><b>' + (rell ? "🗑️ " : comp ? "🌱 " : "♻️ ") + esc(r.n) + "</b>" + ECI.sello(r.id, est) +
       '<span class="rep-giro">' + esc(r.tipo) + (r.desc ? " · " + esc(r.desc) : "") + "</span>" +
       (r.compra ? '<span class="aco-compra">💲 Compra material</span>' : "") +
       (mats.length ? '<span class="aco-mats">' + mats.map(m => "<span>" + esc(m) + "</span>").join("") + "</span>" : "") +
       '<span class="rep-dir">' + esc(r.d) + (r.d.indexOf(r.m) < 0 ? ", " + esc(r.m) : "") + "</span>" +
-      (r.ref ? '<span class="rep-dir">' + (rell ? "" : "Referencia: ") + esc(r.ref) + "</span>" : "") +
+      (r.ref ? '<span class="rep-dir">' + (rell || comp ? "" : "Referencia: ") + esc(r.ref) + "</span>" : "") +
       (r.h ? '<span class="rep-dir">🕘 ' + esc(r.h) + "</span>" : "") +
       '<span class="rep-acc">' + (r.t ? telLink(r.t) : "") +
       (r.wa ? '<a href="https://wa.me/52' + esc(String(r.wa).replace(/\D/g, "").slice(-10)) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : "") +
@@ -1283,7 +1356,7 @@ window.ECI = (function () {
       capa.clearLayers(); marcas.clear(); const pts = [];
       vis.forEach(([r, i]) => {
         if (r.la == null) return;
-        const m = L.marker([r.la, r.lo], { icon: L.divIcon({ className: "", html: '<span class="rep-pin' + (r.tipo === "Relleno sanitario" ? ' pin-relleno' : '') + '">' + (r.tipo === "Relleno sanitario" ? "🗑️" : "♻️") + "</span>", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }), title: r.n })
+        const m = L.marker([r.la, r.lo], { icon: L.divIcon({ className: "", html: '<span class="rep-pin' + (r.tipo === "Relleno sanitario" ? ' pin-relleno' : r.tipo === "Punto de composta" ? ' pin-composta' : '') + '">' + (r.tipo === "Relleno sanitario" ? "🗑️" : r.tipo === "Punto de composta" ? "🌱" : "♻️") + "</span>", iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }), title: r.n })
           .bindPopup("<b>" + esc(r.n) + "</b><br><small>" + esc((r.mat || []).join(", ") || r.tipo) + "</small><br>" + esc(r.d) + (r.t ? "<br>" + telLink(r.t) : "") +
             '<br><a href="https://www.openstreetmap.org/?mlat=' + r.la + "&mlon=" + r.lo + "#map=18/" + r.la + "/" + r.lo + '" target="_blank" rel="noopener">Cómo llegar</a>').addTo(capa);
         marcas.set(i, m); pts.push([r.la, r.lo]);
@@ -1499,6 +1572,42 @@ window.ECI = (function () {
       });
     }).catch(() => {});
   }
+})();
+</script>
+<script>
+/* Programa de composta Tierra Viva */
+(function () {
+  const f = document.getElementById("cmp-f"); if (!f) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const GIRO = { fruteria: "Frutería", floreria: "Florería", tienda: "Tienda", mercado: "Mercado", restaurante: "Restaurante", otro: "Negocio" };
+  Promise.all([fetch("assets/composta.json").then(r => r.json()).catch(() => ({})), fetch("/api/composta").then(r => r.ok ? r.json() : { aliados: [] }).catch(() => ({ aliados: [] }))]).then(([c, a]) => {
+    const al = a.aliados || [], cif = document.getElementById("cmp-cifras");
+    const partes = [];
+    if (al.length) partes.push("<div><b>" + al.length + "</b><span>negocios aliados</span></div>");
+    if (c.kg_acumulado) partes.push("<div><b>" + Number(c.kg_acumulado).toLocaleString("es-MX") + " kg</b><span>de residuos vegetales convertidos en composta" + (c.kg_actualizado ? " (al " + esc(c.kg_actualizado) + ")" : "") + "</span></div>");
+    if (partes.length) { cif.innerHTML = partes.join(""); cif.hidden = false; }
+    if (al.length) {
+      const el = document.getElementById("cmp-aliados");
+      el.innerHTML = "<b>🌱 Negocios Tierra Viva</b> — ya separan sus residuos vegetales para composta:<ul>" + al.map(x => "<li>" + esc(x.negocio) + ' <small class="tenue">' + esc(GIRO[x.giro] || "") + (x.colonia ? " · " + esc(x.colonia) : "") + "</small></li>").join("") + "</ul>";
+      el.hidden = false;
+    }
+  });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = f.querySelector(".eci-msg"), btn = f.querySelector("button[type=submit]");
+    const v = n => (f.elements[n].value || "").trim();
+    if (!v("negocio") || !v("giro") || !v("domicilio") || !v("telefono")) { msg.textContent = "Completa el nombre, el giro, el domicilio y el teléfono."; return; }
+    if (!f.acepta.checked) { msg.textContent = "Para inscribirte, acepta el aviso de privacidad."; return; }
+    const body = {}; ["negocio", "giro", "domicilio", "colonia", "telefono", "contacto", "modalidad", "kg_semana", "comentarios", "sitio"].forEach(n => body[n] = v(n));
+    body.acepta = true; btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/composta", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (j.ok) { f.reset(); msg.textContent = "¡Gracias por sumarte a Tierra Viva! El IMBIO te llamará para acordar la recolección y entregarte tu distintivo."; }
+      else msg.textContent = j.error || "No se pudo enviar.";
+    } catch { msg.textContent = "No se pudo enviar. Revisa tu conexión o llama al 465 958 0116, ext. 1438."; }
+    btn.disabled = false;
+  });
 })();
 </script>
 </body>

@@ -23,3 +23,10 @@ CREATE TABLE IF NOT EXISTS publicaciones (
 );
 CREATE INDEX IF NOT EXISTS publicaciones_estado ON publicaciones (estado, vence);
 CREATE INDEX IF NOT EXISTS publicaciones_ip ON publicaciones (ip_hash, creado);
+CREATE TABLE IF NOT EXISTS composta (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  negocio TEXT NOT NULL, giro TEXT, domicilio TEXT NOT NULL, colonia TEXT, telefono TEXT, contacto TEXT, correo TEXT,
+  modalidad TEXT, kg_semana TEXT, comentarios TEXT, ip_hash TEXT,
+  estado TEXT NOT NULL DEFAULT 'pendiente', creado TEXT NOT NULL DEFAULT (datetime('now')), aprobado_en TEXT
+);
+CREATE INDEX IF NOT EXISTS composta_ip ON composta (ip_hash, creado);

@@ -1,0 +1,10 @@
+{
+  "nombre": "Tierra Viva Pabellón",
+  "distintivo": "Negocio Tierra Viva",
+  "telefono": "465 958 0116",
+  "extension": "1438",
+  "recoleccion": "El IMBIO pasa a recogerlos cada tercer día",
+  "punto": { "nombre": "Parque de Chaneques", "horario": "8:00 a 15:00 h", "la": 22.139795, "lo": -102.273878 },
+  "kg_acumulado": null,
+  "kg_actualizado": null
+}

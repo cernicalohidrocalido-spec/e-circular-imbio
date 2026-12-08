@@ -1,0 +1,9 @@
+# Configuración de Cloudflare Pages para ECIRCULAR (sitio estático + funciones en /functions con base de datos D1).
+name = "e-circular-imbio"
+pages_build_output_dir = "."
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ecircular"
+database_id = "5c2f4db0-834f-4f7c-99d1-11a34a3aa366"

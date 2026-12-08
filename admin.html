@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Administración ECIRCULAR</title>
+<style>
+:root{--imbio:#002A5C;--verde:#16A34A;--borde:#D6DEE8;--muted:#4B5563;--fondo:#F8FAFC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:#1F2937;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--imbio);color:#fff;padding:14px 20px}
+header h1{margin:0;font-size:1.15rem}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h2{color:var(--imbio);font-size:1.1rem;margin:24px 0 8px}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px 14px;margin:8px 0}
+.caja.hecho{opacity:.55}
+.fila{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button{font:inherit;font-size:.88rem;padding:6px 12px;border-radius:8px;border:1px solid var(--imbio);background:#fff;color:var(--imbio);cursor:pointer}
+button.si{background:var(--verde);border-color:var(--verde);color:#fff}
+button.no{border-color:#B91C1C;color:#B91C1C}
+input{font:inherit;padding:6px 10px;border:1px solid var(--borde);border-radius:8px}
+.tag{display:inline-block;font-size:.75rem;border-radius:999px;padding:1px 8px;background:#E0F2FE;color:var(--imbio)}
+.tag.p{background:#FEF3C7;color:#92400E}
+small{color:var(--muted)}
+#login{max-width:360px;margin:40px auto}
+.vacio{color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>ECIRCULAR · Administración de directorios</h1></header>
+<main>
+  <form id="login" class="caja">
+    <p>Clave de administración del IMBIO</p>
+    <input type="password" id="clave" autocomplete="current-password" style="width:100%">
+    <div class="fila"><button class="si" type="submit">Entrar</button><span id="lmsg"></span></div>
+  </form>
+  <div id="panel" hidden>
+    <div class="fila"><button id="recargar" type="button">↻ Recargar</button><button id="salir" type="button">Salir</button><small>Los cambios se publican en el sitio en unos 2 minutos.</small></div>
+    <h2>Registros de negocios</h2><div id="registros"></div>
+    <h2>Reportes de ciudadanos</h2><div id="reportes"></div>
+    <h2>Verificar o cerrar un lugar por su clave</h2>
+    <div class="caja">
+      <small>La clave aparece en los reportes (por ejemplo DENUE-10674452, ECOCE-AGS-0001, RM-plasttek o REG-3).</small>
+      <div class="fila"><input id="lugar" placeholder="Clave del lugar"><input id="nota" placeholder="Nota (opcional)">
+        <button class="si" data-a="verificar">✔ Verificar</button><button data-a="quitar_verificado">Quitar sello</button>
+        <button class="no" data-a="cerrar">Marcar cerrado</button><button data-a="reabrir">Reabrir</button></div>
+    </div>
+    <h2>Lugares con ajustes</h2><div id="ajustes"></div>
+  </div>
+</main>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let clave = "";
+  try { clave = sessionStorage.getItem("eci-clave") || ""; } catch (e) {}
+  const TIPO = { cerrado: "Ya cerró", datos: "Datos incorrectos", abierto: "Sigue abierto", otro: "Otro" };
+  async function api(path, body) {
+    const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "Authorization": "Bearer " + clave, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const j = await r.json().catch(() => ({ ok: false, error: "Respuesta inválida" }));
+    if (r.status === 401) { salir(); throw new Error("Clave incorrecta"); }
+    if (!j.ok) throw new Error(j.error || "Error");
+    return j;
+  }
+  function salir() { clave = ""; try { sessionStorage.removeItem("eci-clave"); } catch (e) {} $("panel").hidden = true; $("login").hidden = false; }
+  async function cargar() {
+    const d = await api("/api/admin/pendientes");
+    $("login").hidden = true; $("panel").hidden = false;
+    $("registros").innerHTML = d.registros.length ? d.registros.map(r => {
+      const p = r.publico, q = r.privado || {};
+      return '<div class="caja' + (r.estado !== "pendiente" ? " hecho" : "") + '"><b>' + esc(p.nombre) + '</b> <span class="tag' + (r.estado === "pendiente" ? " p" : "") + '">' + esc(r.estado) + "</span> <small>REG-" + r.id + " · " + esc(r.creado) + "</small><br>" +
+        esc(p.categoria) + " · " + esc(p.descripcion) + "<br>" + esc(p.domicilio) + ", " + esc(p.colonia) + ", " + esc(p.municipio) +
+        "<br><small>Tel. " + esc(p.telefono) + " · WhatsApp " + esc(p.whatsapp) + " · " + esc(p.horario) + (p.materiales ? " · Materiales: " + esc(p.materiales) : "") + (p.compra ? " · Compra material" : "") + (p.web ? " · " + esc(p.web) : "") + "</small>" +
+        "<br><small>Contacto (privado): " + esc(q.contacto) + " · " + esc(q.correo) + " · " + esc(q.telefono_contacto) + "</small>" +
+        (r.estado === "pendiente" ? '<div class="fila"><input class="coords" data-id="' + r.id + '" placeholder="Ubicación: 22.1489, -102.2761 o enlace de Google Maps" style="flex:1;min-width:260px">' +
+          '<label><input type="checkbox" class="ver" data-id="' + r.id + '"> Verificado (se visitó)</label>' +
+          '<button class="si" data-reg="aprobar" data-id="' + r.id + '">Aprobar y publicar</button><button class="no" data-reg="descartar" data-id="' + r.id + '">Descartar</button></div>' : "") + "</div>";
+    }).join("") : '<p class="vacio">No hay registros.</p>';
+    $("reportes").innerHTML = d.reportes.length ? d.reportes.map(r =>
+      '<div class="caja' + (r.estado !== "pendiente" ? " hecho" : "") + '"><b>' + esc(TIPO[r.tipo] || r.tipo) + "</b> · " + esc(r.nombre) + ' <small>' + esc(r.lugar) + " · " + esc(r.directorio) + " · " + esc(r.creado) + "</small>" +
+      (r.comentario ? "<br>" + esc(r.comentario) : "") +
+      (r.estado === "pendiente" ? '<div class="fila"><button data-rep="atender" data-id="' + r.id + '">Marcar atendido</button>' +
+        '<button class="si" data-a2="verificar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">✔ Verificar lugar</button>' +
+        '<button class="no" data-a2="cerrar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">Marcar cerrado</button></div>' : "") + "</div>").join("") : '<p class="vacio">No hay reportes.</p>';
+    $("ajustes").innerHTML = d.ajustes.length ? d.ajustes.map(a => '<div class="caja"><b>' + esc(a.lugar) + "</b> " + (a.cerrado ? '<span class="tag p">cerrado</span>' : a.verificado ? '<span class="tag">verificado ' + esc(a.verificado_en) + "</span>" : '<span class="tag">sin sello</span>') + (a.nota ? " <small>" + esc(a.nota) + "</small>" : "") + "</div>").join("") : '<p class="vacio">Sin ajustes todavía.</p>';
+  }
+  function coords(txt) {
+    const m = String(txt).match(/(-?\d{1,2}\.\d+)\s*,\s*\+?(-?\d{2,3}\.\d+)/) || String(txt).match(/@(-?\d{1,2}\.\d+),(-?\d{2,3}\.\d+)/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [null, null];
+  }
+  $("login").addEventListener("submit", async e => {
+    e.preventDefault(); clave = $("clave").value.trim();
+    try { await cargar(); try { sessionStorage.setItem("eci-clave", clave); } catch (er) {} $("clave").value = ""; } catch (er) { $("lmsg").textContent = er.message; }
+  });
+  $("salir").addEventListener("click", salir);
+  $("recargar").addEventListener("click", () => cargar().catch(er => alert(er.message)));
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("button"); if (!b || $("panel").hidden) return;
+    try {
+      if (b.dataset.a) {
+        const lugar = $("lugar").value.trim(); if (!lugar) return;
+        await api("/api/admin/accion", { accion: b.dataset.a, lugar, nota: $("nota").value });
+        $("lugar").value = ""; $("nota").value = "";
+      } else if (b.dataset.a2) {
+        await api("/api/admin/accion", { accion: b.dataset.a2, lugar: b.dataset.lugar });
+        await api("/api/admin/accion", { accion: "atender_reporte", id: b.dataset.id });
+      } else if (b.dataset.rep) {
+        await api("/api/admin/accion", { accion: "atender_reporte", id: b.dataset.id });
+      } else if (b.dataset.reg === "aprobar") {
+        const [lat, lon] = coords(document.querySelector('.coords[data-id="' + b.dataset.id + '"]').value);
+        if (lat == null && !confirm("Sin ubicación el negocio aparecerá en la lista pero no en el mapa. ¿Aprobar de todos modos?")) return;
+        await api("/api/admin/accion", { accion: "aprobar_registro", id: b.dataset.id, lat, lon, verificado: document.querySelector('.ver[data-id="' + b.dataset.id + '"]').checked });
+      } else if (b.dataset.reg === "descartar") {
+        if (!confirm("¿Descartar este registro?")) return;
+        await api("/api/admin/accion", { accion: "descartar_registro", id: b.dataset.id });
+      } else return;
+      await cargar();
+    } catch (er) { alert(er.message); }
+  });
+  if (clave) cargar().catch(() => {});
+})();
+</script>
+</body>
+</html>

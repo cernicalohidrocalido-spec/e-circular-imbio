@@ -192,6 +192,33 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .rep-acc{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px;font-size:.88rem;font-weight:600}
 .rep-acc a{text-decoration:none}
 .rep-mas{margin-top:16px}
+.eci-sello{display:inline-block;align-self:flex-start;font-size:.75rem;font-weight:700;color:#fff;background:var(--verde);border-radius:999px;padding:2px 9px}
+.eci-rep{align-self:flex-start;background:none;border:0;padding:0;margin-top:2px;font:inherit;font-size:.78rem;color:var(--muted);cursor:pointer;text-decoration:underline}
+.eci-dlg{border:0;border-radius:var(--radio);padding:22px;max-width:min(520px,92vw);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.eci-dlg::backdrop{background:rgba(0,20,40,.45)}
+.eci-dlg h3{font-size:1.05rem}
+.eci-dlg label{display:block;margin:8px 0;font-size:.92rem}
+.eci-dlg textarea,.eci-form input:not([type=checkbox]),.eci-form select{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem;background:#fff}
+.eci-op{display:flex!important;gap:8px;align-items:center}
+.eci-acc{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+.eci-trampa{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.eci-msg{font-weight:600;color:var(--verde-oscuro);min-height:1.2em;margin:8px 0}
+.eci-form{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:20px;box-shadow:var(--sombra);max-width:900px}
+.eci-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 16px}
+.eci-grid label{font-size:.9rem;font-weight:600;color:var(--imbio)}
+.eci-ancho{grid-column:1/-1}
+.eci-check{display:flex;gap:8px;align-items:flex-start;font-size:.92rem;margin:12px 0}
+.eci-check input{margin-top:5px}
+.eci-privado{border:1px dashed var(--borde);border-radius:12px;margin:16px 0;padding:10px 14px}
+.eci-privado legend{font-size:.85rem;color:var(--muted);padding:0 6px}
+.eci-aviso{font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.eci-aviso p{max-width:none}
+.eci-precios{background:#fff;border:1px solid var(--borde);border-radius:var(--radio);padding:12px 16px;margin:0 0 16px}
+.eci-precios summary{cursor:pointer}
+.tenue{color:var(--muted);font-size:.88rem}
+.eci-tabla{border-collapse:collapse;width:100%;max-width:560px;margin-top:10px;font-size:.92rem}
+.eci-tabla th,.eci-tabla td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--borde)}
+.eci-tabla th{color:#fff;font-size:.85rem}
 .rep-mas[hidden]{display:none}
 .nota-arrastre{display:none}
 @media (pointer:fine){.nota-arrastre{display:block}body{cursor:grab}a,button,input,select,textarea,label,summary,.chip{cursor:pointer}input,textarea{cursor:text}.leaflet-container{cursor:grab}}
@@ -612,6 +639,10 @@ html.seleccionando body{cursor:text}
 
     <h3 style="margin-top:40px" id="acopio">Centros de acopio y recicladoras en Aguascalientes</h3>
     <p>Dónde llevar tus reciclables separados y limpios. Filtra por material o municipio. Antes de ir, llama para confirmar el horario y qué materiales reciben. En el mapa también aparecen los rellenos sanitarios (🗑️), a donde llega la basura que no se separa.</p>
+    <details class="eci-precios" id="precios" open>
+      <summary><b>💲 ¿Cuánto pagan por kilo?</b> <span class="tenue">Precios de referencia</span></summary>
+      <div id="precios-tabla"><p class="note">Cargando precios…</p></div>
+    </details>
     <div class="chips" id="aco-chips" role="group" aria-label="Filtrar por material"></div>
     <div class="rep-barra">
       <select id="aco-mun" aria-label="Municipio" class="aco-sel"></select>
@@ -621,10 +652,50 @@ html.seleccionando body{cursor:text}
     <div class="rep-lista" id="aco-lista"><div class="empty">Cargando centros de acopio…</div></div>
     <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
 
-    <h3 style="margin-top:40px">Directorio de empresas circulares</h3>
-    <div class="empty">
-      Aún no hay empresas registradas. Cuando existan perfiles validados, aparecerán aquí con su actividad, municipio y materiales que reciben u ofrecen. Mientras tanto, consulta los <a href="#reparar">talleres, bazares y recicladoras de Pabellón de Arteaga</a>.
-    </div>
+    <h3 style="margin-top:40px" id="registra">Registra tu negocio</h3>
+    <p>¿Reparas, vendes artículos de segunda mano, compras reciclables o tienes un centro de acopio? Regístrate gratis para aparecer en los directorios de <a href="#reparar">Repara</a> y <a href="#acopio">Centros de acopio</a>. El IMBIO revisa cada registro antes de publicarlo y puede visitarte para darte el sello <b>✔ Verificado por IMBIO</b>.</p>
+    <form id="eci-registro" class="eci-form" novalidate>
+      <div class="eci-grid">
+        <label>Nombre del negocio *<input name="nombre" required maxlength="120"></label>
+        <label>Tipo de negocio *<select name="categoria" required>
+          <option value="">Elige una opción</option>
+          <option value="ropa">Costura y arreglo de ropa</option><option value="calzado">Reparación de calzado y piel</option>
+          <option value="electronica">Celulares, cómputo y electrónicos</option><option value="electro">Electrodomésticos</option>
+          <option value="muebles">Carpintería, muebles y tapicería</option><option value="herreria">Herrería y soldadura</option>
+          <option value="cerrajeria">Cerrajería</option><option value="bici">Bicicletas y motos</option><option value="autos">Taller automotriz</option>
+          <option value="maquinaria">Maquinaria</option><option value="otros">Otros arreglos</option><option value="segunda">Segunda mano y bazar</option>
+          <option value="reciclaje">Recicladora o chatarrería</option><option value="acopio">Centro de acopio</option>
+        </select></label>
+        <label class="eci-ancho">¿Qué haces o qué recibes?<input name="descripcion" maxlength="400" placeholder="Ej. arreglo de ropa y cierres; compostura de licuadoras; compro PET y cartón"></label>
+        <label>Domicilio *<input name="domicilio" required maxlength="200" placeholder="Calle y número"></label>
+        <label>Colonia<input name="colonia" maxlength="100"></label>
+        <label>Municipio *<select name="municipio" required>
+          <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
+          <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
+          <option>San José de Gracia</option><option>Tepezalá</option></select></label>
+        <label>Teléfono del negocio<input name="telefono" inputmode="tel" maxlength="30"></label>
+        <label>WhatsApp<input name="whatsapp" inputmode="tel" maxlength="30"></label>
+        <label>Horario<input name="horario" maxlength="120" placeholder="Lun a vie 9 a 18 h, sáb 9 a 14 h"></label>
+        <label class="eci-ancho">Materiales que recibes (centros de acopio y recicladoras)<input name="materiales" maxlength="200" placeholder="PET, cartón, aluminio, cobre…"></label>
+        <label class="eci-check eci-ancho"><input type="checkbox" name="compra"> Compro material (pago por kilo)</label>
+        <label>Página o red social<input name="web" maxlength="200"></label>
+      </div>
+      <fieldset class="eci-privado">
+        <legend>Datos de contacto para el IMBIO (no se publican)</legend>
+        <div class="eci-grid">
+          <label>Nombre de quien registra<input name="contacto" maxlength="120"></label>
+          <label>Correo<input name="correo" type="email" maxlength="120"></label>
+          <label>Teléfono<input name="telefono_contacto" inputmode="tel" maxlength="30"></label>
+        </div>
+      </fieldset>
+      <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+      <label class="eci-check"><input type="checkbox" name="acepta" required> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publiquen los datos del negocio.</label>
+      <details id="aviso-privacidad" class="eci-aviso"><summary>Aviso de privacidad simplificado</summary>
+        <p>El Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO) del H. Ayuntamiento de Pabellón de Arteaga es responsable de los datos que proporcionas en este formulario. Los datos del negocio (nombre, giro, domicilio, teléfono, horario y materiales) se usarán para publicarlo en los directorios de ECIRCULAR Aguascalientes. Tus datos de contacto solo se usarán para confirmar la información o programar una visita de verificación; no se publican ni se transfieren a terceros, salvo las excepciones que marca la ley. Puedes pedir que se corrijan o eliminen escribiendo a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+      </details>
+      <p class="eci-msg" aria-live="polite"></p>
+      <button type="submit" class="btn">Enviar registro</button>
+    </form>
   </div>
 </section>
 
@@ -642,6 +713,7 @@ html.seleccionando body{cursor:text}
       <li>SEMARNAT. Diagnóstico Básico para la Gestión Integral de los Residuos 2026 (citado a través de Proyectos México).</li>
       <li>Circle Economy y Deloitte. The Circularity Gap Report 2026: The Value Gap. <a href="https://circularity-gap.world/report/2026/cgr-2026-introduction" rel="noopener">Sitio del informe</a></li>
       <li>Circle Economy y Deloitte. Circularity Gap Report 2025 (indicador de 6.9 %). <a href="https://www.sitra.fi/en/articles/circularity-gap-report-2025-cgr/" rel="noopener">Resumen</a></li>
+      <li>Blackburn, O., Ritala, P., Keränen, J. y Bocken, N. (2025). Circular economy platforms: a systematic review. <i>Business Strategy and the Environment</i>. CC BY 4.0. <a href="https://onlinelibrary.wiley.com/doi/10.1002/bse.70307" rel="noopener">Artículo</a></li>
       <li>INEGI. Directorio Estadístico Nacional de Unidades Económicas (DENUE), Pabellón de Arteaga, 2026. <a href="https://www.inegi.org.mx/app/mapa/denue/" rel="noopener">Consulta</a></li>
       <li>SSMAA de Aguascalientes, con Madridestrategia. Informe final PS-098/2024-LICITACIÓN-SSMAA: Servicio de consultoría profesional técnica para estudios de prefactibilidad del Programa de Manejo Integral de Residuos del Estado de Aguascalientes (febrero 2025).</li>
     </ul>
@@ -650,6 +722,21 @@ html.seleccionando body{cursor:text}
 </section>
 
 </main>
+
+<dialog id="eci-dlg" class="eci-dlg" aria-labelledby="eci-dlg-t">
+  <form method="dialog">
+    <h3 id="eci-dlg-t">Reportar datos de <span id="eci-dlg-nombre"></span></h3>
+    <input type="hidden" name="lugar"><input type="hidden" name="directorio"><input type="hidden" name="nombre">
+    <label class="eci-op"><input type="radio" name="tipo" value="cerrado"> Ya cerró o no existe</label>
+    <label class="eci-op"><input type="radio" name="tipo" value="datos"> El teléfono, domicilio u horario está mal</label>
+    <label class="eci-op"><input type="radio" name="tipo" value="abierto"> Sigue abierto y los datos están bien</label>
+    <label class="eci-op"><input type="radio" name="tipo" value="otro"> Otro</label>
+    <label>Comentario (opcional)<textarea name="comentario" maxlength="500" rows="3" placeholder="Ej. ahora está en la calle Morelos 15; el teléfono correcto es…"></textarea></label>
+    <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+    <p class="eci-msg" aria-live="polite"></p>
+    <div class="eci-acc"><button type="button" class="btn sec eci-cancelar">Cancelar</button><button type="submit" class="btn">Enviar</button></div>
+  </form>
+</dialog>
 
 <footer class="site-footer">
   <div class="wrap foot">
@@ -918,6 +1005,43 @@ calc1(); calc2(); calc3();
 })();
 </script>
 <script>
+/* Estado publicado por el IMBIO (verificados, cerrados y negocios nuevos) y reporte de datos. */
+window.ECI = (function () {
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const estado = fetch("/api/estado").then(r => r.ok ? r.json() : null).catch(() => null).then(d => d || { verificados: {}, cerrados: [], nuevos: [] });
+  const sello = (id, est) => est && est.verificados && est.verificados[id] !== undefined
+    ? '<span class="eci-sello" title="Datos confirmados por el IMBIO' + (est.verificados[id] ? " el " + esc(est.verificados[id]) : "") + '">✔ Verificado por IMBIO</span>' : "";
+  const botonReporte = (id, dir, nombre) => '<button type="button" class="eci-rep" data-id="' + esc(id) + '" data-dir="' + dir + '" data-nombre="' + esc(nombre) + '">⚑ ¿Datos incorrectos?</button>';
+  const dlg = document.getElementById("eci-dlg");
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".eci-rep"); if (!b || !dlg) return;
+    const f = dlg.querySelector("form"); f.reset();
+    f.lugar.value = b.dataset.id; f.directorio.value = b.dataset.dir; f.nombre.value = b.dataset.nombre;
+    dlg.querySelector("#eci-dlg-nombre").textContent = b.dataset.nombre;
+    dlg.querySelector(".eci-msg").textContent = "";
+    dlg.showModal ? dlg.showModal() : dlg.setAttribute("open", "");
+  });
+  if (dlg) {
+    dlg.querySelector(".eci-cancelar").addEventListener("click", () => dlg.close());
+    dlg.querySelector("form").addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = e.target, msg = dlg.querySelector(".eci-msg"), btn = f.querySelector("button[type=submit]");
+      const body = { lugar: f.lugar.value, directorio: f.directorio.value, nombre: f.nombre.value, tipo: (f.tipo.value || ""), comentario: f.comentario.value, sitio: f.sitio.value };
+      if (!body.tipo) { msg.textContent = "Elige una opción."; return; }
+      btn.disabled = true; msg.textContent = "Enviando…";
+      try {
+        const r = await fetch("/api/reporte", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const j = await r.json();
+        msg.textContent = j.ok ? "¡Gracias! El IMBIO revisará el dato." : (j.error || "No se pudo enviar.");
+        if (j.ok) setTimeout(() => dlg.close(), 1600);
+      } catch { msg.textContent = "No se pudo enviar. Revisa tu conexión."; }
+      btn.disabled = false;
+    });
+  }
+  return { estado, sello, botonReporte, esc };
+})();
+</script>
+<script>
 (function () {
   const CATS = [
     ["todos", "Todos", "🧭"], ["ropa", "Ropa y costura", "🧵"], ["calzado", "Calzado y piel", "👞"],
@@ -932,7 +1056,7 @@ calc1(); calc2(); calc3();
   if (!lista) return;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let datos = [], cat = "todos", limite = 24, mapa = null, capa = null, marcas = new Map();
+  let datos = [], cat = "todos", limite = 24, mapa = null, capa = null, marcas = new Map(), est = null;
   const divMapa = document.getElementById("rep-mapa");
   function iniciarMapa() {
     if (mapa || !window.L || !divMapa) return;
@@ -970,11 +1094,11 @@ calc1(); calc2(); calc3();
     const icono = Object.fromEntries(CATS.map(c => [c[0], c[2]]));
     lista.innerHTML = sel.slice(0, limite).map(r => {
       const t = tel(r.t);
-      return '<article class="rep-item"><b>' + icono[r.c] + " " + esc(nombreDe(r)) + (r.sn ? ' <small class="rep-dir">(sin nombre)</small>' : "") + "</b>" +
+      return '<article class="rep-item"><b>' + icono[r.c] + " " + esc(nombreDe(r)) + (r.sn ? ' <small class="rep-dir">(sin nombre)</small>' : "") + "</b>" + ECI.sello(r.id, est) +
         '<span class="rep-giro">' + esc(r.g) + "</span>" + '<span class="rep-dir">' + esc(r.d) + "</span>" +
         '<span class="rep-acc">' + (t ? '<a href="tel:' + esc(t) + '">📞 ' + esc(t.replace(/(\d{3})(\d{3})(\d{4})/, "$1 $2 $3")) + "</a>" : "") +
         (r.la != null ? '<button type="button" class="rep-ver" data-i="' + datos.indexOf(r) + '">📍 Ver en el mapa</button>' : "") +
-        (r.w ? '<a href="' + esc(/^https?:/.test(r.w) ? r.w : "https://" + r.w) + '" target="_blank" rel="noopener">🌐 Sitio</a>' : "") + "</span></article>";
+        (r.w ? '<a href="' + esc(/^https?:/.test(r.w) ? r.w : "https://" + r.w) + '" target="_blank" rel="noopener">🌐 Sitio</a>' : "") + "</span>" + ECI.botonReporte(r.id, "reparar", nombreDe(r)) + "</article>";
     }).join("");
     mas.hidden = sel.length <= limite;
     mas.textContent = "Ver más (" + (sel.length - limite) + ")";
@@ -999,10 +1123,17 @@ calc1(); calc2(); calc3();
     mapa.setView(m.getLatLng(), 18); m.openPopup();
   });
   mas.addEventListener("click", () => { limite += 48; pintar(); });
-  fetch("assets/reparar-pabellon.json").then(r => r.json()).then(d => {
+  Promise.all([fetch("assets/reparar-pabellon.json").then(r => r.json()), ECI.estado]).then(([d, e]) => {
+    est = e;
+    // Quita los que el IMBIO confirmó cerrados y agrega los negocios registrados y aprobados.
+    const cerr = new Set(e.cerrados || []);
+    const nuevos = (e.nuevos || []).filter(x => x.categoria && !["acopio"].includes(x.categoria)).map(x => ({
+      id: x.id, c: x.categoria, n: x.nombre, sn: false, g: x.descripcion || "Registrado en ECIRCULAR", d: [x.domicilio, x.colonia].filter(Boolean).join(", "),
+      t: (x.whatsapp || x.telefono || "").replace(/\D/g, ""), w: x.web || "", la: x.la, lo: x.lo }));
+    (e.nuevos || []).forEach(x => { if (x.verificado) e.verificados[x.id] = x.verificado; });
     // Primero los oficios de reparación de uso diario; los talleres automotrices al final del listado general.
     const orden = Object.fromEntries(CATS.map((c, i) => [c[0], i]));
-    datos = d.lugares.sort((a, b) => (orden[a.c] - orden[b.c]) || (a.sn - b.sn) || nombreDe(a).localeCompare(nombreDe(b), "es"));
+    datos = d.lugares.concat(nuevos).filter(r => !cerr.has(r.id)).sort((a, b) => (orden[a.c] - orden[b.c]) || ((est.verificados[b.id] !== undefined) - (est.verificados[a.id] !== undefined)) || (a.sn - b.sn) || nombreDe(a).localeCompare(nombreDe(b), "es"));
     pintarChips(); pintar();
   }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio. Intenta de nuevo más tarde.</div>'; });
 })();
@@ -1014,12 +1145,12 @@ calc1(); calc2(); calc3();
   const lista = document.getElementById("aco-lista"), chips = document.getElementById("aco-chips"), sel = document.getElementById("aco-mun"), cuenta = document.getElementById("aco-cuenta"), divMapa = document.getElementById("aco-mapa");
   if (!lista) return;
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  let datos = [], mat = "todos", mun = "", mapa = null, capa = null, marcas = new Map();
+  let datos = [], mat = "todos", mun = "", mapa = null, capa = null, marcas = new Map(), est = { verificados: {} };
   const telLink = t => String(t).split(/\s*[·\/,]\s*/).filter(Boolean).map(x => { const d = x.replace(/\D/g, "").slice(-10); return d.length === 10 ? '<a href="tel:' + d + '">📞 ' + esc(x.trim()) + "</a>" : ""; }).join(" ");
   function ficha(r, i) {
     const mats = r.mat && r.mat.length ? r.mat : (r.giro ? [r.giro] : []);
     const rell = r.tipo === "Relleno sanitario";
-    return '<article class="rep-item' + (rell ? ' aco-relleno' : '') + '"><b>' + (rell ? "🗑️ " : "♻️ ") + esc(r.n) + "</b>" +
+    return '<article class="rep-item' + (rell ? ' aco-relleno' : '') + '"><b>' + (rell ? "🗑️ " : "♻️ ") + esc(r.n) + "</b>" + ECI.sello(r.id, est) +
       '<span class="rep-giro">' + esc(r.tipo) + (r.desc ? " · " + esc(r.desc) : "") + "</span>" +
       (r.compra ? '<span class="aco-compra">💲 Compra material</span>' : "") +
       (mats.length ? '<span class="aco-mats">' + mats.map(m => "<span>" + esc(m) + "</span>").join("") + "</span>" : "") +
@@ -1029,7 +1160,7 @@ calc1(); calc2(); calc3();
       '<span class="rep-acc">' + (r.t ? telLink(r.t) : "") +
       (r.wa ? '<a href="https://wa.me/52' + esc(String(r.wa).replace(/\D/g, "").slice(-10)) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : "") +
       (r.la != null ? '<button type="button" class="rep-ver" data-i="' + i + '">📍 Ver en el mapa</button>' : "") + "</span>" +
-      '<span class="aco-fuente">Fuente: ' + esc(r.f) + "</span></article>";
+      '<span class="aco-fuente">Fuente: ' + esc(r.f) + "</span>" + (rell ? "" : ECI.botonReporte(r.id, "acopio", r.n)) + "</article>";
   }
   function iniciarMapa() {
     if (mapa || !window.L || !divMapa) return;
@@ -1064,8 +1195,16 @@ calc1(); calc2(); calc3();
     const m = marcas.get(+b.dataset.i); if (!m) return;
     divMapa.scrollIntoView({ behavior: "smooth", block: "center" }); mapa.setView(m.getLatLng(), 17); m.openPopup();
   });
-  fetch("assets/acopio-ags.json").then(r => r.json()).then(d => {
-    datos = d.lugares.sort((a, b) => a.m.localeCompare(b.m, "es") || a.n.localeCompare(b.n, "es"));
+  const TAGS = [["plastico", /pet|pead|pl[aá]stic|unicel|playo/i], ["papel", /papel|cart[oó]n|peri[oó]dico|archivo|revista/i], ["metal", /alumin|lata|cobre|fierro|chatarra|metal|hojalata|bronce/i],
+    ["vidrio", /vidrio/i], ["electronicos", /electr[oó]nic|computad|celular/i], ["aceite", /aceite/i], ["llantas", /llanta|neum/i], ["madera", /madera|tarima/i], ["textil", /ropa|tela|textil/i], ["pilas", /pila|bater/i]];
+  Promise.all([fetch("assets/acopio-ags.json").then(r => r.json()), ECI.estado]).then(([d, e]) => {
+    est = e;
+    const cerr = new Set(e.cerrados || []);
+    const nuevos = (e.nuevos || []).filter(x => x.categoria === "acopio" || x.categoria === "reciclaje").map(x => ({
+      id: x.id, n: x.nombre, desc: x.descripcion, d: [x.domicilio, x.colonia].filter(Boolean).join(", "), m: x.municipio, t: x.telefono, wa: x.whatsapp, h: x.horario,
+      mat: (x.materiales || "").split(/\s*[,;]\s*/).filter(Boolean), tg: TAGS.filter(t => t[1].test(x.materiales || "")).map(t => t[0]),
+      tipo: x.categoria === "acopio" ? "Centro de acopio" : "Recicladora", compra: !!x.compra, f: "Registro en ECIRCULAR", la: x.la, lo: x.lo, ref: "" }));
+    datos = d.lugares.concat(nuevos).filter(r => !cerr.has(r.id)).sort((a, b) => a.m.localeCompare(b.m, "es") || a.n.localeCompare(b.n, "es"));
     const n = {}; datos.forEach(r => r.tg.forEach(t => { n[t] = (n[t] || 0) + 1; }));
     chips.innerHTML = MATS.filter(m => m[0] === "todos" || n[m[0]]).map(m => '<button class="chip" type="button" aria-pressed="' + (m[0] === "todos") + '" data-m="' + m[0] + '">' + m[2] + " " + m[1] + " <small>" + (m[0] === "todos" ? datos.length : n[m[0]]) + "</small></button>").join("");
     const muns = [...new Set(datos.map(r => r.m))].sort((a, b) => a.localeCompare(b, "es"));
@@ -1115,6 +1254,42 @@ calc1(); calc2(); calc3();
   window.addEventListener("keydown", e => { if (e.key === "Alt") { e.preventDefault(); modo(e); } });
   window.addEventListener("keyup", e => { if (e.key === "Alt") { e.preventDefault(); modo(e); } });
   window.addEventListener("blur", () => document.documentElement.classList.remove("seleccionando"));
+})();
+</script>
+<script>
+(function () {
+  const f = document.getElementById("eci-registro"); if (!f) return;
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = f.querySelector(".eci-msg"), btn = f.querySelector("button[type=submit]");
+    const v = n => (f.elements[n].value || "").trim();
+    if (!v("nombre") || !v("categoria") || !v("domicilio")) { msg.textContent = "Completa el nombre, el tipo de negocio y el domicilio."; return; }
+    if (!f.acepta.checked) { msg.textContent = "Para enviar, acepta el aviso de privacidad."; return; }
+    const body = {}; ["nombre", "categoria", "descripcion", "domicilio", "colonia", "municipio", "telefono", "whatsapp", "horario", "materiales", "web", "contacto", "correo", "telefono_contacto", "sitio"].forEach(n => body[n] = v(n));
+    body.compra = f.compra.checked; body.acepta = true;
+    btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/registro", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (j.ok) { f.reset(); msg.textContent = "¡Gracias! Recibimos tu registro. El IMBIO lo revisará y aparecerá en el directorio una vez aprobado."; }
+      else msg.textContent = j.error || "No se pudo enviar.";
+    } catch { msg.textContent = "No se pudo enviar. Revisa tu conexión e intenta de nuevo."; }
+    btn.disabled = false;
+  });
+})();
+</script>
+<script>
+(function () {
+  const el = document.getElementById("precios-tabla"); if (!el) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  fetch("assets/precios-reciclables.json").then(r => r.json()).then(d => {
+    const marca = { nacional: "¹", ags: "²" };
+    const f = new Date(d.actualizado + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "long", year: "numeric" });
+    el.innerHTML = '<table class="eci-tabla"><thead><tr><th>Material</th><th>Precio por kilo (MXN)</th></tr></thead><tbody>' +
+      d.precios.map(p => "<tr><td>" + p.icono + " " + esc(p.material) + "</td><td><b>" + esc(p.precio) + "</b><sup>" + marca[p.fuente] + "</sup></td></tr>").join("") + "</tbody></table>" +
+      '<p class="note">' + esc(d.nota) + " Actualizado: " + esc(f) + ".<br>" +
+      Object.entries(d.fuentes).map(([k, v]) => marca[k] + ' <a href="' + esc(v.url) + '" rel="noopener" target="_blank">' + esc(v.nombre) + "</a>").join("<br>") + "</p>";
+  }).catch(() => { el.innerHTML = '<p class="note">No se pudieron cargar los precios.</p>'; });
 })();
 </script>
 </body>

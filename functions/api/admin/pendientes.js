@@ -1,0 +1,13 @@
+import { json, claveValida } from "../../../lib/comun.js";
+
+export async function onRequestGet({ request, env }) {
+  if (!claveValida(request, env)) return json({ ok: false, error: "Clave incorrecta" }, 401);
+  const rep = await env.DB.prepare("SELECT id, lugar, directorio, nombre, tipo, comentario, creado, estado FROM reportes ORDER BY estado = 'pendiente' DESC, id DESC LIMIT 200").all();
+  const reg = await env.DB.prepare("SELECT id, publico, privado, creado, estado, lat, lon FROM registros ORDER BY estado = 'pendiente' DESC, id DESC LIMIT 200").all();
+  const aj = await env.DB.prepare("SELECT lugar, verificado, cerrado, verificado_en, nota FROM ajustes ORDER BY actualizado DESC").all();
+  return json({
+    ok: true, reportes: rep.results,
+    registros: reg.results.map(r => ({ ...r, publico: JSON.parse(r.publico), privado: JSON.parse(r.privado || "{}") })),
+    ajustes: aj.results
+  });
+}

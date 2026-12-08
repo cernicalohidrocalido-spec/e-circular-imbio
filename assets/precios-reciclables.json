@@ -1,0 +1,20 @@
+{
+  "actualizado": "2026-12-07",
+  "nota": "Precios de referencia por kilo. Cada comprador fija el suyo según limpieza, cantidad y ubicación; llama antes de ir.",
+  "precios": [
+    {"material": "PET (botellas transparentes)", "icono": "🧴", "precio": "desde $5", "fuente": "nacional"},
+    {"material": "PEAD (garrafas, envases de limpieza)", "icono": "🧴", "precio": "desde $6", "fuente": "nacional"},
+    {"material": "Cartón corrugado", "icono": "📦", "precio": "desde $2", "fuente": "nacional"},
+    {"material": "Papel blanco / archivo", "icono": "📄", "precio": "desde $3", "fuente": "nacional"},
+    {"material": "Periódico", "icono": "📰", "precio": "desde $1.50", "fuente": "nacional"},
+    {"material": "Latas de aluminio", "icono": "🥫", "precio": "$18 a $30", "fuente": "ags"},
+    {"material": "Aluminio de perfil o grueso", "icono": "🪟", "precio": "alrededor de $33", "fuente": "ags"},
+    {"material": "Cobre limpio (sin forro)", "icono": "🔌", "precio": "$130 a $158", "fuente": "ags"},
+    {"material": "Fierro / chatarra", "icono": "🔩", "precio": "$4.50 a $5", "fuente": "ags"},
+    {"material": "Vidrio", "icono": "🍾", "precio": "desde $1", "fuente": "nacional"}
+  ],
+  "fuentes": {
+    "nacional": {"nombre": "Reaquila, precios de materiales reciclables en México (noviembre 2026, con datos de Supraciclaje)", "url": "https://www.reaquila.com/reaquila/mx/precios/"},
+    "ags": {"nombre": "Azteca Aguascalientes, precios de aluminio, cobre y fierro en Aguascalientes (2026)", "url": "https://www.aztecaaguascalientes.com/noticias/precio-del-aluminio-cobre-y-fierro-hoy-martes-3-de-febrero-en-aguascalientes-como-esta-la-compra-y-venta-de-estos-materiales-en-mexico"}
+  }
+}

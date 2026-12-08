@@ -193,6 +193,13 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .rep-acc a{text-decoration:none}
 .rep-mas{margin-top:16px}
 .rep-mas[hidden]{display:none}
+.aco-sel{padding:10px 14px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem;background:#fff;max-width:100%}
+.aco-mats{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
+.aco-mats span{font-size:.75rem;background:var(--azul-claro);color:var(--imbio);border-radius:999px;padding:2px 8px}
+.aco-compra{font-size:.75rem;font-weight:700;color:var(--verde-oscuro);background:var(--verde-claro);border-radius:999px;padding:2px 8px;align-self:flex-start}
+.aco-fuente{font-size:.75rem;color:var(--muted)}
+#aco-chips .chip small{font-weight:500;opacity:.8}
+@media (max-width:600px){#aco-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}#aco-chips .chip{flex:0 0 auto;white-space:nowrap}}
 .rep-mapa{height:420px;border-radius:var(--radio);border:1px solid var(--borde);margin:0 0 16px;background:#E5E7EB;z-index:0}
 @media (max-width:600px){.rep-mapa{height:320px}}
 .rep-pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--imbio-2);font-size:15px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
@@ -575,7 +582,7 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
     <div class="rep-mapa" id="rep-mapa" role="region" aria-label="Mapa de lugares para reparar, reusar y reciclar"></div>
     <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
     <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
-    <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+    <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. Para llevar reciclables, consulta también los <a href="#acopio">centros de acopio de todo el estado</a>. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
   </div>
 </section>
 
@@ -596,6 +603,17 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
       <button class="chip" aria-pressed="false" data-f="estatal">Aguascalientes</button>
     </div>
     <div class="cards" id="dir-list"></div>
+
+    <h3 style="margin-top:40px" id="acopio">Centros de acopio y recicladoras en Aguascalientes</h3>
+    <p>Dónde llevar tus reciclables separados y limpios. Filtra por material o municipio. Antes de ir, llama para confirmar el horario y qué materiales reciben.</p>
+    <div class="chips" id="aco-chips" role="group" aria-label="Filtrar por material"></div>
+    <div class="rep-barra">
+      <select id="aco-mun" aria-label="Municipio" class="aco-sel"></select>
+      <span class="rep-cuenta" id="aco-cuenta" aria-live="polite"></span>
+    </div>
+    <div class="rep-mapa" id="aco-mapa" role="region" aria-label="Mapa de centros de acopio y recicladoras"></div>
+    <div class="rep-lista" id="aco-lista"><div class="empty">Cargando centros de acopio…</div></div>
+    <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
 
     <h3 style="margin-top:40px">Directorio de empresas circulares</h3>
     <div class="empty">
@@ -980,6 +998,72 @@ calc1(); calc2(); calc3();
     datos = d.lugares.sort((a, b) => (orden[a.c] - orden[b.c]) || (a.sn - b.sn) || nombreDe(a).localeCompare(nombreDe(b), "es"));
     pintarChips(); pintar();
   }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio. Intenta de nuevo más tarde.</div>'; });
+})();
+</script>
+<script>
+(function () {
+  const MATS = [["todos", "Todos", "♻️"], ["plastico", "Plástico y PET", "🧴"], ["papel", "Papel y cartón", "📦"], ["metal", "Metales y latas", "🥫"],
+    ["vidrio", "Vidrio", "🍾"], ["electronicos", "Electrónicos", "💻"], ["aceite", "Aceite", "🛢️"], ["llantas", "Llantas", "🛞"], ["madera", "Madera", "🪵"], ["textil", "Textiles", "🧵"], ["pilas", "Pilas", "🔋"]];
+  const lista = document.getElementById("aco-lista"), chips = document.getElementById("aco-chips"), sel = document.getElementById("aco-mun"), cuenta = document.getElementById("aco-cuenta"), divMapa = document.getElementById("aco-mapa");
+  if (!lista) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let datos = [], mat = "todos", mun = "", mapa = null, capa = null, marcas = new Map();
+  const telLink = t => String(t).split(/\s*[·\/,]\s*/).filter(Boolean).map(x => { const d = x.replace(/\D/g, "").slice(-10); return d.length === 10 ? '<a href="tel:' + d + '">📞 ' + esc(x.trim()) + "</a>" : ""; }).join(" ");
+  function ficha(r, i) {
+    const mats = r.mat && r.mat.length ? r.mat : (r.giro ? [r.giro] : []);
+    return '<article class="rep-item"><b>♻️ ' + esc(r.n) + "</b>" +
+      '<span class="rep-giro">' + esc(r.tipo) + (r.desc ? " · " + esc(r.desc) : "") + "</span>" +
+      (r.compra ? '<span class="aco-compra">💲 Compra material</span>' : "") +
+      (mats.length ? '<span class="aco-mats">' + mats.map(m => "<span>" + esc(m) + "</span>").join("") + "</span>" : "") +
+      '<span class="rep-dir">' + esc(r.d) + (r.d.indexOf(r.m) < 0 ? ", " + esc(r.m) : "") + "</span>" +
+      (r.ref ? '<span class="rep-dir">Referencia: ' + esc(r.ref) + "</span>" : "") +
+      (r.h ? '<span class="rep-dir">🕘 ' + esc(r.h) + "</span>" : "") +
+      '<span class="rep-acc">' + (r.t ? telLink(r.t) : "") +
+      (r.wa ? '<a href="https://wa.me/52' + esc(String(r.wa).replace(/\D/g, "").slice(-10)) + '" target="_blank" rel="noopener">💬 WhatsApp</a>' : "") +
+      (r.la != null ? '<button type="button" class="rep-ver" data-i="' + i + '">📍 Ver en el mapa</button>' : "") + "</span>" +
+      '<span class="aco-fuente">Fuente: ' + esc(r.f) + "</span></article>";
+  }
+  function iniciarMapa() {
+    if (mapa || !window.L || !divMapa) return;
+    mapa = L.map(divMapa, { scrollWheelZoom: false }).setView([21.95, -102.3], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap · ECOCE · Recicla México · INEGI" }).addTo(mapa);
+    capa = L.layerGroup().addTo(mapa);
+  }
+  function pintar() {
+    const vis = datos.map((r, i) => [r, i]).filter(([r]) => (mat === "todos" || r.tg.includes(mat)) && (!mun || r.m === mun));
+    cuenta.textContent = vis.length === 1 ? "1 lugar" : vis.length + " lugares";
+    lista.innerHTML = vis.length ? vis.map(([r, i]) => ficha(r, i)).join("") : '<div class="empty">No hay centros registrados con ese filtro. Prueba con «Todos».</div>';
+    try {
+      iniciarMapa(); if (!mapa) return;
+      capa.clearLayers(); marcas.clear(); const pts = [];
+      vis.forEach(([r, i]) => {
+        if (r.la == null) return;
+        const m = L.marker([r.la, r.lo], { icon: L.divIcon({ className: "", html: '<span class="rep-pin">♻️</span>', iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -14] }), title: r.n })
+          .bindPopup("<b>" + esc(r.n) + "</b><br><small>" + esc((r.mat || []).join(", ") || r.tipo) + "</small><br>" + esc(r.d) + (r.t ? "<br>" + telLink(r.t) : "") +
+            '<br><a href="https://www.openstreetmap.org/?mlat=' + r.la + "&mlon=" + r.lo + "#map=18/" + r.la + "/" + r.lo + '" target="_blank" rel="noopener">Cómo llegar</a>').addTo(capa);
+        marcas.set(i, m); pts.push([r.la, r.lo]);
+      });
+      if (pts.length) mapa.fitBounds(pts, { padding: [24, 24], maxZoom: 15 });
+    } catch (e) { console.warn(e); }
+  }
+  chips.addEventListener("click", e => {
+    const b = e.target.closest("button[data-m]"); if (!b) return;
+    mat = b.dataset.m; chips.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); pintar();
+  });
+  sel.addEventListener("change", () => { mun = sel.value; pintar(); });
+  lista.addEventListener("click", e => {
+    const b = e.target.closest(".rep-ver"); if (!b || !mapa) return;
+    const m = marcas.get(+b.dataset.i); if (!m) return;
+    divMapa.scrollIntoView({ behavior: "smooth", block: "center" }); mapa.setView(m.getLatLng(), 17); m.openPopup();
+  });
+  fetch("assets/acopio-ags.json").then(r => r.json()).then(d => {
+    datos = d.lugares.sort((a, b) => a.m.localeCompare(b.m, "es") || a.n.localeCompare(b.n, "es"));
+    const n = {}; datos.forEach(r => r.tg.forEach(t => { n[t] = (n[t] || 0) + 1; }));
+    chips.innerHTML = MATS.filter(m => m[0] === "todos" || n[m[0]]).map(m => '<button class="chip" type="button" aria-pressed="' + (m[0] === "todos") + '" data-m="' + m[0] + '">' + m[2] + " " + m[1] + " <small>" + (m[0] === "todos" ? datos.length : n[m[0]]) + "</small></button>").join("");
+    const muns = [...new Set(datos.map(r => r.m))].sort((a, b) => a.localeCompare(b, "es"));
+    sel.innerHTML = '<option value="">Todos los municipios</option>' + muns.map(m => '<option value="' + esc(m) + '">' + esc(m) + " (" + datos.filter(r => r.m === m).length + ")</option>").join("");
+    pintar();
+  }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio de acopio.</div>'; });
 })();
 </script>
 </body>

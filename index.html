@@ -193,6 +193,8 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .rep-acc a{text-decoration:none}
 .rep-mas{margin-top:16px}
 .rep-mas[hidden]{display:none}
+@media (pointer:fine){body{cursor:grab}a,button,input,select,textarea,label,summary,.chip{cursor:pointer}input,textarea{cursor:text}.leaflet-container{cursor:grab}}
+html.arrastrando,html.arrastrando *{cursor:grabbing!important;user-select:none!important}
 .aco-sel{padding:10px 14px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem;background:#fff;max-width:100%}
 .aco-mats{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0}
 .aco-mats span{font-size:.75rem;background:var(--azul-claro);color:var(--imbio);border-radius:999px;padding:2px 8px}
@@ -1064,6 +1066,44 @@ calc1(); calc2(); calc3();
     sel.innerHTML = '<option value="">Todos los municipios</option>' + muns.map(m => '<option value="' + esc(m) + '">' + esc(m) + " (" + datos.filter(r => r.m === m).length + ")</option>").join("");
     pintar();
   }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar el directorio de acopio.</div>'; });
+})();
+</script>
+<script>
+/* Arrastrar la página con el mouse para subir y bajar (como con el dedo en el celular). */
+(function () {
+  if (!window.matchMedia || !matchMedia("(pointer:fine)").matches) return;
+  const NO = "a,button,input,select,textarea,label,summary,[contenteditable],.leaflet-container,.chips,.rep-barra,canvas";
+  let activo = false, movido = false, y0 = 0, s0 = 0, ultY = 0, ultT = 0, vel = 0, anim = 0;
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(NO)) return;
+    cancelAnimationFrame(anim);
+    activo = true; movido = false; y0 = ultY = e.clientY; s0 = window.scrollY; ultT = performance.now(); vel = 0;
+  });
+  document.addEventListener("pointermove", e => {
+    if (!activo) return;
+    const dy = e.clientY - y0;
+    if (!movido && Math.abs(dy) < 6) return;
+    if (!movido) { movido = true; document.documentElement.classList.add("arrastrando"); window.getSelection && window.getSelection().removeAllRanges(); }
+    e.preventDefault();
+    window.scrollTo({ top: s0 - dy, behavior: "instant" });
+    const t = performance.now(); vel = (e.clientY - ultY) / Math.max(1, t - ultT); ultY = e.clientY; ultT = t;
+  });
+  function soltar() {
+    if (!activo) return;
+    activo = false;
+    if (!movido) return;
+    document.documentElement.classList.remove("arrastrando");
+    // Impide que el clic al soltar active algo y deja un poco de inercia.
+    const bloquear = ev => { ev.stopPropagation(); ev.preventDefault(); };
+    window.addEventListener("click", bloquear, { capture: true, once: true });
+    setTimeout(() => window.removeEventListener("click", bloquear, { capture: true }), 50);
+    let v = vel * 16;
+    const paso = () => { if (Math.abs(v) < 0.5) return; window.scrollBy(0, -v); v *= 0.92; anim = requestAnimationFrame(paso); };
+    anim = requestAnimationFrame(paso);
+  }
+  document.addEventListener("pointerup", soltar);
+  window.addEventListener("blur", soltar);
+  document.addEventListener("wheel", () => cancelAnimationFrame(anim), { passive: true });
 })();
 </script>
 </body>

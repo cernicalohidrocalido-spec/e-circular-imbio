@@ -37,6 +37,7 @@ small{color:var(--muted)}
   </form>
   <div id="panel" hidden>
     <div class="fila"><button id="recargar" type="button">↻ Recargar</button><button id="salir" type="button">Salir</button><small>Los cambios se publican en el sitio en unos 2 minutos.</small></div>
+    <h2>Bolsa circular</h2><div id="publicaciones"></div>
     <h2>Registros de negocios</h2><div id="registros"></div>
     <h2>Reportes de ciudadanos</h2><div id="reportes"></div>
     <h2>Verificar o cerrar un lugar por su clave</h2>
@@ -83,6 +84,14 @@ small{color:var(--muted)}
       (r.estado === "pendiente" ? '<div class="fila"><button data-rep="atender" data-id="' + r.id + '">Marcar atendido</button>' +
         '<button class="si" data-a2="verificar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">✔ Verificar lugar</button>' +
         '<button class="no" data-a2="cerrar" data-lugar="' + esc(r.lugar) + '" data-id="' + r.id + '">Marcar cerrado</button></div>' : "") + "</div>").join("") : '<p class="vacio">No hay reportes.</p>';
+    const ET = { regalo: "Regalo", intercambio: "Intercambio", busco: "Busco", ofrezco: "Ofrezco" };
+    $("publicaciones").innerHTML = (d.publicaciones || []).length ? d.publicaciones.map(p =>
+      '<div class="caja' + (p.estado !== "pendiente" && p.estado !== "publicado" ? " hecho" : "") + '"><b>' + esc(p.titulo) + '</b> <span class="tag' + (p.estado === "pendiente" ? " p" : "") + '">' + esc(p.estado) + "</span> <small>#" + p.id + " · " + esc(p.segmento) + " · " + esc(ET[p.tipo] || p.tipo) + " · " + esc(p.categoria) + " · " + esc(p.creado) + (p.vence ? " · vence " + esc(p.vence) : "") + "</small>" +
+      (p.descripcion ? "<br>" + esc(p.descripcion) : "") + "<br><small>" + esc(p.cantidad) + (p.kg ? " · " + esc(p.kg) + " kg" : "") + " · " + esc(p.colonia) + " " + esc(p.municipio) + " · Contacto público: " + esc(p.contacto_nombre) + " " + esc(p.contacto_publico) +
+      (p.privado && (p.privado.correo || p.privado.empresa) ? " · Privado: " + esc(p.privado.empresa) + " " + esc(p.privado.correo) : "") + "</small>" +
+      (p.estado === "pendiente" ? '<div class="fila"><button class="si" data-pub="aprobar_pub" data-id="' + p.id + '">Aprobar y publicar 30 días</button><button class="no" data-pub="descartar_pub" data-id="' + p.id + '">Descartar</button></div>'
+        : p.estado === "publicado" ? '<div class="fila"><button data-pub="entregado_pub" data-id="' + p.id + '">Marcar entregado</button><button class="no" data-pub="descartar_pub" data-id="' + p.id + '">Quitar</button></div>' : "") + "</div>").join("")
+      : '<p class="vacio">No hay publicaciones.</p>';
     $("ajustes").innerHTML = d.ajustes.length ? d.ajustes.map(a => '<div class="caja"><b>' + esc(a.lugar) + "</b> " + (a.cerrado ? '<span class="tag p">cerrado</span>' : a.verificado ? '<span class="tag">verificado ' + esc(a.verificado_en) + "</span>" : '<span class="tag">sin sello</span>') + (a.nota ? " <small>" + esc(a.nota) + "</small>" : "") + "</div>").join("") : '<p class="vacio">Sin ajustes todavía.</p>';
   }
   function coords(txt) {
@@ -105,6 +114,9 @@ small{color:var(--muted)}
       } else if (b.dataset.a2) {
         await api("/api/admin/accion", { accion: b.dataset.a2, lugar: b.dataset.lugar });
         await api("/api/admin/accion", { accion: "atender_reporte", id: b.dataset.id });
+      } else if (b.dataset.pub) {
+        if (b.dataset.pub === "descartar_pub" && !confirm("¿Quitar esta publicación?")) return;
+        await api("/api/admin/accion", { accion: b.dataset.pub, id: b.dataset.id });
       } else if (b.dataset.rep) {
         await api("/api/admin/accion", { accion: "atender_reporte", id: b.dataset.id });
       } else if (b.dataset.reg === "aprobar") {

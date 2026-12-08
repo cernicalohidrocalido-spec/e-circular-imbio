@@ -24,6 +24,11 @@ export async function onRequestPost({ request, env }) {
         .bind(ok ? la : null, ok ? lo : null, b.verificado ? hoy : null, id).run();
       return json({ ok: true });
     }
+    case "aprobar_pub": if (!id) break;
+      await db.prepare("UPDATE publicaciones SET estado = 'publicado', publicado_en = datetime('now'), vence = date('now', '+30 day') WHERE id = ? AND estado = 'pendiente'").bind(id).run();
+      return json({ ok: true });
+    case "descartar_pub": if (!id) break; await db.prepare("UPDATE publicaciones SET estado = 'descartado', cerrado_en = datetime('now') WHERE id = ?").bind(id).run(); return json({ ok: true });
+    case "entregado_pub": if (!id) break; await db.prepare("UPDATE publicaciones SET estado = 'entregado', cerrado_en = datetime('now') WHERE id = ?").bind(id).run(); return json({ ok: true });
     case "descartar_registro": if (!id) break; await db.prepare("UPDATE registros SET estado = 'descartado' WHERE id = ?").bind(id).run(); return json({ ok: true });
   }
   return json({ ok: false, error: "Acción no válida" }, 400);

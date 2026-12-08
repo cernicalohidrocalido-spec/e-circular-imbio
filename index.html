@@ -219,6 +219,19 @@ input[type=number]{width:100%;padding:10px 12px;border:1px solid #B8C4D2;border-
 .eci-tabla{border-collapse:collapse;width:100%;max-width:560px;margin-top:10px;font-size:.92rem}
 .eci-tabla th,.eci-tabla td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--borde)}
 .eci-tabla th{color:#fff;font-size:.85rem}
+.bol-impacto{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.bol-impacto div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:10px 16px;box-shadow:var(--sombra)}
+.bol-impacto b{display:block;font-size:1.5rem;color:var(--verde-oscuro);line-height:1.1}
+.bol-impacto span{font-size:.85rem;color:var(--muted)}
+.bol-tipo{align-self:flex-start;font-size:.75rem;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--verde-claro);color:var(--verde-oscuro)}
+.bol-tipo.busco{background:#FEF3C7;color:#92400E}.bol-tipo.intercambio{background:var(--azul-claro);color:var(--imbio)}
+.bol-desc{font-size:.9rem;color:var(--texto);white-space:pre-line}
+.bol-form{margin-top:20px}
+.bol-form summary{cursor:pointer;font-size:1rem}
+.bol-form form{margin-top:14px}
+.bol-form textarea{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--borde);border-radius:10px;font:inherit;font-size:.95rem}
+.bol-dueno{background:#FFFBEB;border:1px solid #F59E0B;border-radius:12px;padding:12px 16px;margin:0 0 16px}
+.bol-dueno .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .rep-mas[hidden]{display:none}
 .nota-arrastre{display:none}
 @media (pointer:fine){.nota-arrastre{display:block}body{cursor:grab}a,button,input,select,textarea,label,summary,.chip{cursor:pointer}input,textarea{cursor:text}.leaflet-container{cursor:grab}}
@@ -284,6 +297,7 @@ html.seleccionando body{cursor:text}
         <li><a href="#aguascalientes">Aguascalientes</a></li>
         <li><a href="#calculadoras">Calculadoras</a></li>
         <li><a href="#reparar">Repara</a></li>
+        <li><a href="#bolsa">Bolsa</a></li>
         <li><a href="#directorio">Directorio</a></li>
         <li><a href="#fuentes">Fuentes</a></li>
       </ul>
@@ -330,6 +344,7 @@ html.seleccionando body{cursor:text}
       <a href="#estadisticas"><b>Estadísticas</b><span>Cifras de referencia con fuente y año.</span></a>
       <a href="#calculadoras"><b>Calculadoras</b><span>Generación, circularidad y valorización.</span></a>
       <a href="#reparar"><b>Repara en Pabellón</b><span>Talleres, costureras, zapateros, bazares y recicladoras.</span></a>
+      <a href="#bolsa"><b>Bolsa circular</b><span>Regala, intercambia o aprovecha materiales y subproductos.</span></a>
       <a href="#directorio"><b>Directorio</b><span>Instituciones, referentes y listados oficiales.</span></a>
     </div>
   </div>
@@ -606,7 +621,7 @@ html.seleccionando body{cursor:text}
       <h2 id="rep-t">Antes de tirarlo, arréglalo en Pabellón de Arteaga</h2>
       <p class="lead">Negocios del municipio que reparan lo que solemos desechar: ropa, zapatos, muebles, aparatos, celulares, bicicletas y más. También bazares de segunda mano y centros de acopio de reciclables.</p>
     </div>
-    <p class="rep-tip">♻️ Reparar es el escalón más alto después de reducir: alarga la vida de las cosas, ahorra dinero y le da trabajo a los oficios de tu colonia.</p>
+    <p class="rep-tip">♻️ Reparar es el escalón más alto después de reducir: alarga la vida de las cosas, ahorra dinero y le da trabajo a los oficios de tu colonia. Comprar de segunda mano ayuda cuando sustituye una compra nueva; si solo nos lleva a comprar más cosas porque son baratas, el beneficio se pierde.</p>
     <div class="chips" id="rep-chips" role="group" aria-label="Filtrar por tipo de reparación"></div>
     <div class="rep-barra">
       <input type="search" id="rep-buscar" placeholder="Busca por nombre, calle o colonia" aria-label="Buscar en el directorio de reparación">
@@ -616,6 +631,60 @@ html.seleccionando body{cursor:text}
     <div class="rep-lista" id="rep-lista"><div class="empty">Cargando directorio…</div></div>
     <button class="btn sec rep-mas" id="rep-mas" type="button" hidden>Ver más</button>
     <p class="note">Fuente: INEGI, Directorio Estadístico Nacional de Unidades Económicas (DENUE), consulta de 2026. Es un listado informativo, no una recomendación: algunos datos pueden haber cambiado. Para llevar reciclables, consulta también los <a href="#acopio">centros de acopio de todo el estado</a>. ¿Tu negocio repara, reúsa o recicla y no aparece, o hay que corregir algo? Escribe a <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+  </div>
+</section>
+
+<!-- BOLSA CIRCULAR -->
+<section class="block alt" id="bolsa" aria-labelledby="bolsa-t">
+  <div class="wrap">
+    <div class="head">
+      <span class="kicker">Bolsa circular</span>
+      <h2 id="bolsa-t">Regala, intercambia o aprovecha</h2>
+      <p class="lead">Lo que a ti te sobra, a alguien más le sirve. Publica muebles, ropa, aparatos o materiales que ya no usas, o busca lo que necesitas. Las empresas pueden ofrecer o buscar subproductos y residuos aprovechables.</p>
+    </div>
+    <div class="bol-impacto" id="bol-impacto" hidden></div>
+    <div class="chips" id="bol-seg" role="tablist" aria-label="Tipo de bolsa">
+      <button class="chip" type="button" aria-pressed="true" data-s="ciudadano">🏠 Entre vecinos</button>
+      <button class="chip" type="button" aria-pressed="false" data-s="empresa">🏭 Entre empresas (subproductos)</button>
+    </div>
+    <div class="rep-barra">
+      <select id="bol-tipo" class="aco-sel" aria-label="Tipo de publicación"></select>
+      <select id="bol-cat" class="aco-sel" aria-label="Categoría"></select>
+      <span class="rep-cuenta" id="bol-cuenta" aria-live="polite"></span>
+      <a class="btn" href="#bol-publicar" id="bol-abrir">＋ Publicar</a>
+    </div>
+    <div id="bol-dueno" class="bol-dueno" hidden></div>
+    <div class="rep-lista" id="bol-lista"><div class="empty">Cargando publicaciones…</div></div>
+    <p class="note">Consejos: queda en un lugar público y a la luz del día; no des pagos por adelantado ni compartas datos bancarios. Las publicaciones las revisa el IMBIO antes de mostrarse y duran 30 días.</p>
+
+    <details class="eci-form bol-form" id="bol-publicar">
+      <summary><b>＋ Publicar en la Bolsa circular</b></summary>
+      <form id="bol-f" novalidate>
+        <div class="eci-grid">
+          <label>¿Dónde publicas? *<select name="segmento" required>
+            <option value="ciudadano">Entre vecinos</option><option value="empresa">Entre empresas (subproductos)</option></select></label>
+          <label>Tipo *<select name="tipo" required></select></label>
+          <label class="eci-ancho">Título *<input name="titulo" required maxlength="90" placeholder="Ej. Regalo sillón de dos plazas · Ofrezco 2 t de tarimas de madera"></label>
+          <label class="eci-ancho">Descripción<textarea name="descripcion" maxlength="600" rows="3" placeholder="Estado, medidas, cómo recogerlo…"></textarea></label>
+          <label>Categoría *<select name="categoria" required></select></label>
+          <label>Cantidad<input name="cantidad" maxlength="60" placeholder="1 pieza · 200 kg · 3 costales"></label>
+          <label>Peso aproximado en kg<input name="kg" type="number" min="0" step="any" inputmode="decimal" placeholder="Para el contador de impacto"></label>
+          <label>Municipio *<select name="municipio" required>
+            <option>Pabellón de Arteaga</option><option>Aguascalientes</option><option>Asientos</option><option>Calvillo</option><option>Cosío</option>
+            <option>El Llano</option><option>Jesús María</option><option>Rincón de Romos</option><option>San Francisco de los Romo</option>
+            <option>San José de Gracia</option><option>Tepezalá</option></select></label>
+          <label>Colonia o comunidad<input name="colonia" maxlength="80"></label>
+          <label>Nombre para mostrar<input name="contacto_nombre" maxlength="80" placeholder="Ej. Juan"></label>
+          <label>Contacto que se publicará *<input name="contacto_publico" required maxlength="120" placeholder="WhatsApp, teléfono o correo"></label>
+          <label class="bol-empresa">Empresa<input name="empresa" maxlength="120"></label>
+          <label>Correo para avisarte (no se publica)<input name="correo" type="email" maxlength="120"></label>
+        </div>
+        <input type="text" name="sitio" tabindex="-1" autocomplete="off" class="eci-trampa" aria-hidden="true">
+        <label class="eci-check"><input type="checkbox" name="acepta"> Acepto el <a href="#aviso-privacidad">aviso de privacidad</a> y autorizo que se publique el contacto que escribí.</label>
+        <p class="eci-msg" aria-live="polite"></p>
+        <button type="submit" class="btn">Enviar publicación</button>
+      </form>
+    </details>
   </div>
 </section>
 
@@ -650,7 +719,7 @@ html.seleccionando body{cursor:text}
     </div>
     <div class="rep-mapa" id="aco-mapa" role="region" aria-label="Mapa de centros de acopio y recicladoras"></div>
     <div class="rep-lista" id="aco-lista"><div class="empty">Cargando centros de acopio…</div></div>
-    <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>.</p>
+    <p class="note">Fuentes: <a href="https://old.ecoce.mx/directorio-nacional-acopio" rel="noopener">ECOCE, Directorio Nacional de Acopiadores</a>; <a href="https://reciclamexico.com.mx/centros-de-reciclaje/mexico/aguascalientes/" rel="noopener">Recicla México</a>; e INEGI DENUE (Pabellón de Arteaga). Consulta de diciembre de 2026. Es un listado informativo, no una recomendación ni una autorización ambiental; los datos pueden haber cambiado. Correcciones: <a href="mailto:imbio@pabellon.gob.mx">imbio@pabellon.gob.mx</a>. ¿Viste un tiradero clandestino o quema de basura en Pabellón de Arteaga? <a href="https://denuncias.imbio.info/" rel="noopener">Haz una denuncia ambiental al IMBIO</a>.</p>
 
     <h3 style="margin-top:40px" id="registra">Registra tu negocio</h3>
     <p>¿Reparas, vendes artículos de segunda mano, compras reciclables o tienes un centro de acopio? Regístrate gratis para aparecer en los directorios de <a href="#reparar">Repara</a> y <a href="#acopio">Centros de acopio</a>. El IMBIO revisa cada registro antes de publicarlo y puede visitarte para darte el sello <b>✔ Verificado por IMBIO</b>.</p>
@@ -1290,6 +1359,109 @@ window.ECI = (function () {
       '<p class="note">' + esc(d.nota) + " Actualizado: " + esc(f) + ".<br>" +
       Object.entries(d.fuentes).map(([k, v]) => marca[k] + ' <a href="' + esc(v.url) + '" rel="noopener" target="_blank">' + esc(v.nombre) + "</a>").join("<br>") + "</p>";
   }).catch(() => { el.innerHTML = '<p class="note">No se pudieron cargar los precios.</p>'; });
+})();
+</script>
+<script>
+/* Bolsa circular: publicaciones entre vecinos y entre empresas. */
+(function () {
+  const lista = document.getElementById("bol-lista"); if (!lista) return;
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const TIPOS = { ciudadano: [["regalo", "🎁 Regalo"], ["intercambio", "🔄 Intercambio"], ["busco", "🔎 Busco"]], empresa: [["ofrezco", "📤 Ofrezco subproducto"], ["busco", "📥 Busco material"]] };
+  const CATS = { ciudadano: [["muebles", "Muebles"], ["ropa", "Ropa y calzado"], ["electro", "Electrodomésticos"], ["electronica", "Electrónicos"], ["construccion", "Material de construcción"], ["jardin", "Jardín y plantas"], ["libros", "Libros y útiles"], ["juguetes", "Juguetes"], ["hogar", "Artículos del hogar"], ["otros", "Otros"]],
+    empresa: [["plastico", "Plásticos"], ["papel", "Papel y cartón"], ["metal", "Metales"], ["vidrio", "Vidrio"], ["madera", "Madera y tarimas"], ["organico", "Orgánicos (estiércol, rastrojo, merma)"], ["textil", "Textiles"], ["construccion", "Residuos de construcción"], ["otros", "Otros"]] };
+  const nombreCat = Object.fromEntries([...CATS.ciudadano, ...CATS.empresa]);
+  let datos = [], seg = "ciudadano";
+  const selTipo = document.getElementById("bol-tipo"), selCat = document.getElementById("bol-cat"), cuenta = document.getElementById("bol-cuenta");
+  function opciones() {
+    selTipo.innerHTML = '<option value="">Todo</option>' + TIPOS[seg].map(t => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
+    selCat.innerHTML = '<option value="">Todas las categorías</option>' + CATS[seg].map(c => '<option value="' + c[0] + '">' + c[1] + "</option>").join("");
+  }
+  function contacto(p) {
+    const c = p.contacto_publico || "", d = c.replace(/\D/g, "");
+    const msg = encodeURIComponent("Hola, vi tu publicación «" + p.titulo + "» en la Bolsa circular de ECIRCULAR.");
+    if (/@/.test(c)) return '<a href="mailto:' + esc(c.trim()) + "?subject=" + encodeURIComponent(p.titulo) + '">✉️ ' + esc(c) + "</a>";
+    if (d.length >= 10) return '<a href="https://wa.me/52' + d.slice(-10) + "?text=" + msg + '" target="_blank" rel="noopener">💬 WhatsApp</a><a href="tel:' + d.slice(-10) + '">📞 ' + esc(c) + "</a>";
+    return "<span>" + esc(c) + "</span>";
+  }
+  function pintar() {
+    const t = selTipo.value, c = selCat.value;
+    const vis = datos.filter(p => p.segmento === seg && (!t || p.tipo === t) && (!c || p.categoria === c));
+    cuenta.textContent = vis.length === 1 ? "1 publicación" : vis.length + " publicaciones";
+    const et = Object.fromEntries(TIPOS[seg]);
+    lista.innerHTML = vis.length ? vis.map(p => '<article class="rep-item"><span class="bol-tipo ' + esc(p.tipo) + '">' + esc(et[p.tipo] || p.tipo) + "</span><b>" + esc(p.titulo) + "</b>" +
+      '<span class="rep-giro">' + esc(nombreCat[p.categoria] || p.categoria) + (p.cantidad ? " · " + esc(p.cantidad) : "") + "</span>" +
+      (p.descripcion ? '<span class="bol-desc">' + esc(p.descripcion) + "</span>" : "") +
+      '<span class="rep-dir">📍 ' + esc([p.colonia, p.municipio].filter(Boolean).join(", ")) + " · " + esc(String(p.publicado_en || "").slice(0, 10)) + (p.contacto_nombre ? " · " + esc(p.contacto_nombre) : "") + "</span>" +
+      '<span class="rep-acc">' + contacto(p) + "</span></article>").join("")
+      : '<div class="empty">Todavía no hay publicaciones aquí. ¡Sé la primera persona en publicar!</div>';
+  }
+  document.getElementById("bol-seg").addEventListener("click", e => {
+    const b = e.target.closest("button[data-s]"); if (!b) return;
+    seg = b.dataset.s; document.querySelectorAll("#bol-seg button").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
+    opciones(); pintar();
+  });
+  selTipo.addEventListener("change", pintar); selCat.addEventListener("change", pintar);
+  opciones();
+  fetch("/api/bolsa").then(r => r.json()).then(d => {
+    datos = d.publicaciones || [];
+    const imp = d.impacto || {};
+    if (imp.entregados) {
+      const el = document.getElementById("bol-impacto");
+      el.innerHTML = "<div><b>" + imp.entregados.toLocaleString("es-MX") + "</b><span>cosas y materiales que encontraron nuevo dueño</span></div>" +
+        (imp.kg ? "<div><b>≈ " + imp.kg.toLocaleString("es-MX") + " kg</b><span>que no llegaron al relleno sanitario (estimado por quienes publican)</span></div>" : "");
+      el.hidden = false;
+    }
+    pintar();
+  }).catch(() => { lista.innerHTML = '<div class="empty">No se pudo cargar la Bolsa circular.</div>'; });
+
+  // Formulario de publicación
+  const f = document.getElementById("bol-f");
+  function tiposForm() {
+    const sg = f.segmento.value;
+    f.tipo.innerHTML = TIPOS[sg].map(t => '<option value="' + t[0] + '">' + t[1] + "</option>").join("");
+    f.categoria.innerHTML = '<option value="">Elige una opción</option>' + CATS[sg].map(c => '<option value="' + c[0] + '">' + c[1] + "</option>").join("");
+    f.querySelector(".bol-empresa").hidden = sg !== "empresa";
+  }
+  f.segmento.addEventListener("change", tiposForm); tiposForm();
+  document.getElementById("bol-abrir").addEventListener("click", () => { document.getElementById("bol-publicar").open = true; f.segmento.value = seg; tiposForm(); });
+  f.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = f.querySelector(".eci-msg"), btn = f.querySelector("button[type=submit]");
+    const v = n => (f.elements[n].value || "").trim();
+    if (!v("titulo") || !v("categoria") || !v("contacto_publico")) { msg.textContent = "Completa el título, la categoría y el contacto."; return; }
+    if (!f.acepta.checked) { msg.textContent = "Para publicar, acepta el aviso de privacidad."; return; }
+    const body = {}; ["segmento", "tipo", "titulo", "descripcion", "categoria", "cantidad", "kg", "municipio", "colonia", "contacto_nombre", "contacto_publico", "empresa", "correo", "sitio"].forEach(n => body[n] = v(n));
+    body.acepta = true; btn.disabled = true; msg.textContent = "Enviando…";
+    try {
+      const r = await fetch("/api/bolsa", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const j = await r.json();
+      if (j.ok) {
+        const enlace = location.origin + j.enlace;
+        f.reset(); tiposForm();
+        msg.innerHTML = "¡Listo! El IMBIO revisará tu publicación y aparecerá en la Bolsa. <b>Guarda este enlace</b>: con él podrás marcarla como entregada o retirarla.<br><a href=\"" + esc(enlace) + "\">" + esc(enlace) + "</a>";
+      } else msg.textContent = j.error || "No se pudo enviar.";
+    } catch { msg.textContent = "No se pudo enviar. Revisa tu conexión."; }
+    btn.disabled = false;
+  });
+
+  // Enlace privado de quien publicó
+  const q = new URLSearchParams(location.search), pid = q.get("pub"), tok = q.get("t");
+  if (pid && tok) {
+    const box = document.getElementById("bol-dueno");
+    const llamar = accion => fetch("/api/bolsa/estado", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: pid, token: tok, accion }) }).then(r => r.json());
+    llamar("consultar").then(j => {
+      if (!j.ok) return;
+      const est = { pendiente: "en revisión", publicado: "publicada (vence el " + j.vence + ")", entregado: "entregada ✔", retirado: "retirada", descartado: "no aprobada", vencido: "vencida" }[j.estado] || j.estado;
+      box.innerHTML = "<b>Tu publicación: " + esc(j.titulo) + "</b> — " + esc(est) +
+        (["pendiente", "publicado"].includes(j.estado) ? '<div class="fila"><button class="btn" data-acc="entregado">✔ Ya se entregó</button>' + (j.estado === "publicado" ? '<button class="btn sec" data-acc="renovar">Renovar 30 días</button>' : "") + '<button class="btn sec" data-acc="retirar">Retirar</button></div>' : "");
+      box.hidden = false;
+      box.addEventListener("click", async e => {
+        const b = e.target.closest("button[data-acc]"); if (!b) return;
+        const r = await llamar(b.dataset.acc);
+        box.innerHTML = r.ok ? (b.dataset.acc === "entregado" ? "¡Gracias! Tu entrega ya cuenta en el contador de la Bolsa circular. ♻️" : b.dataset.acc === "renovar" ? "Listo, tu publicación sigue 30 días más." : "Tu publicación se retiró.") : esc(r.error || "No se pudo.");
+      });
+    }).catch(() => {});
+  }
 })();
 </script>
 </body>

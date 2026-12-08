@@ -14,3 +14,12 @@ CREATE TABLE IF NOT EXISTS ajustes (
 );
 CREATE INDEX IF NOT EXISTS reportes_ip ON reportes (ip_hash, creado);
 CREATE INDEX IF NOT EXISTS registros_ip ON registros (ip_hash, creado);
+CREATE TABLE IF NOT EXISTS publicaciones (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  segmento TEXT NOT NULL, tipo TEXT NOT NULL, titulo TEXT NOT NULL, descripcion TEXT, categoria TEXT,
+  cantidad TEXT, kg REAL, municipio TEXT, colonia TEXT, contacto_nombre TEXT, contacto_publico TEXT, privado TEXT,
+  token_hash TEXT NOT NULL, ip_hash TEXT, estado TEXT NOT NULL DEFAULT 'pendiente',
+  creado TEXT NOT NULL DEFAULT (datetime('now')), publicado_en TEXT, vence TEXT, cerrado_en TEXT
+);
+CREATE INDEX IF NOT EXISTS publicaciones_estado ON publicaciones (estado, vence);
+CREATE INDEX IF NOT EXISTS publicaciones_ip ON publicaciones (ip_hash, creado);

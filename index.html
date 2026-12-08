@@ -929,7 +929,7 @@ calc1(); calc2(); calc3();
   const divMapa = document.getElementById("rep-mapa");
   function iniciarMapa() {
     if (mapa || !window.L || !divMapa) return;
-    mapa = L.map(divMapa, { scrollWheelZoom: false }).setView([22.148, -102.276], 14);
+    mapa = L.map(divMapa, { scrollWheelZoom: true }).setView([22.148, -102.276], 14);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap · Negocios: INEGI DENUE" }).addTo(mapa);
     capa = L.layerGroup().addTo(mapa);
   }
@@ -1025,7 +1025,7 @@ calc1(); calc2(); calc3();
   }
   function iniciarMapa() {
     if (mapa || !window.L || !divMapa) return;
-    mapa = L.map(divMapa, { scrollWheelZoom: false }).setView([21.95, -102.3], 10);
+    mapa = L.map(divMapa, { scrollWheelZoom: true }).setView([21.95, -102.3], 10);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap · ECOCE · Recicla México · INEGI" }).addTo(mapa);
     capa = L.layerGroup().addTo(mapa);
   }

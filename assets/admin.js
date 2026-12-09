@@ -231,13 +231,14 @@
         const e = expediente(v) || {};
         const atr = v.estado === "programada" && v.fecha < h;
         const ck = v.checklist || {}, items = CHECK[v.origen].si.filter(([k]) => ck[k]).map(([k, t]) => (ck[k] === "si" ? "✅" : ck[k] === "no" ? "❌" : "➖") + " " + t.replace(/^¿|\?$/g, ""));
-        return '<div class="caja' + (v.estado === "cancelada" ? " hecho" : "") + (atr ? " alerta" : "") + '"><div class="titulo"><b>' + esc(v.nombre) + "</b>" + tag(v.estado === "realizada" ? v.resultado : atr ? "atrasada" : v.estado) +
+        return '<div class="caja' + (v.estado === "cancelada" ? " hecho" : "") + (atr ? " alerta" : "") + '"><div class="titulo"><b>' + esc(v.nombre) + "</b>" + tag(v.estado === "realizada" ? v.resultado : atr ? "atrasada" : v.estado) + (v.estado === "realizada" ? (v.firmado_en ? ' <span class="tag aprobado">✍ Acta firmada</span>' : ' <span class="tag pendiente">Acta sin firmar</span>') : "") +
           " <small>" + (v.origen === "composta" ? "🌱 Composta #" : "🏪 REG-") + v.origen_id + " · " + (v.estado === "realizada" ? "visitado " + esc(Distintivo.fecha(v.realizada_en)) : "📅 " + esc(Distintivo.fecha(v.fecha)) + (v.hora ? " " + esc(v.hora) : "")) + (v.responsable ? " · 👤 " + esc(v.responsable) : "") + "</small></div>" +
           (e.dir ? esc(e.dir) : "") + (v.nota ? '<div class="nota">' + esc(v.nota) + "</div>" : "") +
           (v.estado === "realizada" ? '<div class="priv">' + (v.atendio ? "Atendió: " + esc(v.atendio) + "<br>" : "") + (items.length ? items.map(esc).join("<br>") : "") + Object.entries(ck).filter(([k]) => CHECK[v.origen].textos.some(([t]) => t === k) && ck[k]).map(([k, x]) => "<br><small>" + esc(CHECK[v.origen].textos.find(([t]) => t === k)[1]) + ": <b>" + esc(x) + "</b></small>").join("") + (v.observaciones ? "<br><b>Observaciones:</b> " + esc(v.observaciones) : "") + "</div>" : "") +
           '<div class="fila">' + (v.estado === "programada" ? '<button class="si" data-visita-reg="' + v.origen + '" data-id="' + v.origen_id + '" data-vid="' + v.id + '">📋 Registrar visita</button><button data-visita-prog="' + v.origen + '" data-id="' + v.origen_id + '" data-vid="' + v.id + '">Reprogramar</button><button class="no" data-visita-cancel="' + v.id + '">Cancelar</button>' : "") +
           contacto(e.tel, e.tel, "", e.mapa) + (v.lat ? '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=' + v.lat + "," + v.lon + '">🛰 Punto GPS de la visita' + (v.precision_m ? " (±" + Math.round(v.precision_m) + " m)" : "") + "</a>" : "") +
-          (v.fotos ? '<button data-visita-fotos="' + v.id + '">🖼 Fotos (' + v.fotos + ")</button>" : "") + "</div></div>";
+          (v.fotos ? '<button data-visita-fotos="' + v.id + '">🖼 Fotos (' + v.fotos + ")</button>" : "") +
+          (v.estado === "realizada" ? '<button class="' + (v.firmado_en ? "" : "si") + '" data-acta="' + v.id + '">📄 ' + (v.firmado_en ? "Acta firmada" : "Acta · firmar") + "</button>" : "") + "</div></div>";
       }).join("") : vacio(f === "programada" ? "No hay visitas programadas." : "No hay visitas con este filtro."));
     },
 
@@ -466,12 +467,15 @@
     const resp = $("v-responsable").value.trim(); if (resp) recordar("responsable", resp);
     const b = $("v-guardar"); b.disabled = true; b.textContent = "Guardando…";
     try {
-      await api("/api/admin/visita", { accion: "registrar", id: vis.vid || undefined, origen: vis.origen, origen_id: vis.origen_id, nombre: vis.e.nombre, resultado: res, checklist, observaciones: $("v-obs").value, atendio: $("v-atendio").value, responsable: resp, lat: gps && gps.lat, lon: gps && gps.lon, precision: gps && gps.precision, fotos });
+      const rv = await api("/api/admin/visita", { accion: "registrar", id: vis.vid || undefined, origen: vis.origen, origen_id: vis.origen_id, nombre: vis.e.nombre, resultado: res, checklist, observaciones: $("v-obs").value, atendio: $("v-atendio").value, responsable: resp, lat: gps && gps.lat, lon: gps && gps.lon, precision: gps && gps.precision, fotos });
       $("dlg-visita").close();
       const aprobar = $("v-aprobar").checked && !$("v-aprobar-l").hidden && (res === "cumple" || res === "observaciones");
-      if (aprobar && vis.origen === "composta") { await accion("aprobar_composta", { id: vis.origen_id }); await cargar(); toast("Visita guardada e inscripción aprobada"); nuevoDist("composta", vis.origen_id); return; }
-      if (aprobar && vis.origen === "registro") { await accion("aprobar_registro", { id: vis.origen_id, lat: gps && gps.lat, lon: gps && gps.lon, verificado: true }); await cargar(); toast("Visita guardada y negocio publicado"); nuevoDist("registro", vis.origen_id); return; }
-      await cargar(); toast("Visita guardada");
+      const o = vis.origen, oid = vis.origen_id;
+      if (aprobar && o === "composta") { await accion("aprobar_composta", { id: oid }); toast("Visita guardada e inscripción aprobada"); }
+      else if (aprobar && o === "registro") { await accion("aprobar_registro", { id: oid, lat: gps && gps.lat, lon: gps && gps.lon, verificado: true }); toast("Visita guardada y negocio publicado"); }
+      else toast("Visita guardada. Ahora firma el acta.");
+      await cargar();
+      abrirActa(rv.id, aprobar ? () => nuevoDist(o, oid) : null);
     } catch (er) { toast(er.message, true); }
     finally { b.disabled = false; b.textContent = "Guardar visita"; }
   });
@@ -486,6 +490,78 @@
     } catch (er) { $("f-lista").textContent = er.message; }
   }
   function verVisita(vid) { est.tab = "visitas"; est.filtro.visitas = "realizada"; const v = D.visitas.find(x => x.id === vid); est.q = v ? v.nombre : ""; $("buscar").value = est.q; render(); }
+
+  // ---------- Acta de visita ----------
+  let acta = null;
+  function pad(id) {
+    const c = $(id), x = c.getContext("2d"); let dib = false, usado = false, ult = null;
+    function ajustar() { const r = c.getBoundingClientRect(), k = window.devicePixelRatio || 1; if (!r.width) return; c.width = r.width * k; c.height = r.height * k; x.setTransform(k, 0, 0, k, 0, 0); x.lineWidth = 2.4; x.lineCap = x.lineJoin = "round"; x.strokeStyle = "#0B2545"; usado = false; }
+    const pt = e => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    c.addEventListener("pointerdown", e => { dib = true; ult = pt(e); c.setPointerCapture(e.pointerId); x.beginPath(); x.arc(ult[0], ult[1], 1, 0, 7); x.fill(); usado = true; });
+    c.addEventListener("pointermove", e => { if (!dib) return; const p = pt(e); x.beginPath(); x.moveTo(ult[0], ult[1]); x.lineTo(p[0], p[1]); x.stroke(); ult = p; usado = true; });
+    ["pointerup", "pointercancel"].forEach(t => c.addEventListener(t, () => dib = false));
+    return {
+      ajustar, limpiar: () => { x.clearRect(0, 0, c.width, c.height); usado = false; }, usado: () => usado,
+      png() { // recorta y reduce a máx. 600 px de ancho
+        const d = x.getImageData(0, 0, c.width, c.height).data; let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+        for (let y = 0; y < c.height; y += 2) for (let i = 0; i < c.width; i += 2) if (d[(y * c.width + i) * 4 + 3]) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        if (x1 <= x0) return "";
+        const w = x1 - x0 + 12, h = y1 - y0 + 12, k = Math.min(1, 600 / w), o = document.createElement("canvas");
+        o.width = Math.round(w * k); o.height = Math.round(h * k);
+        o.getContext("2d").drawImage(c, x0 - 6, y0 - 6, w, h, 0, 0, o.width, o.height);
+        return o.toDataURL("image/png");
+      }
+    };
+  }
+  const pads = { "a-pad1": pad("a-pad1"), "a-pad2": pad("a-pad2") };
+  document.querySelectorAll("[data-limpiar]").forEach(b => b.addEventListener("click", () => pads[b.dataset.limpiar].limpiar()));
+  $("a-nofirma").addEventListener("change", e => { $("a-motivo-l").hidden = !e.target.checked; });
+  const urlActa = t => location.origin + "/acta?t=" + encodeURIComponent(t);
+  async function abrirActa(vid, despues) {
+    try {
+      const { token } = await api("/api/admin/visita", { accion: "preparar_acta", id: vid });
+      const r = await fetch("/api/acta?t=" + encodeURIComponent(token)), d = await r.json();
+      if (!d.ok) throw new Error(d.error);
+      acta = { vid, token, d, despues };
+      const a = d.acta, firmado = !!a.firmado_en;
+      $("a-titulo").textContent = "Acta " + a.folio + " · " + a.nombre;
+      $("a-estado").innerHTML = firmado ? (d.integridad === "integra" ? '<span class="tag aprobado">✍ Firmada e íntegra</span>' : '<span class="tag baja">⚠ No coincide con la huella</span>') : '<span class="tag pendiente">Borrador</span> Revisa el acta abajo, recaba las dos firmas y ciérrala.';
+      $("a-firmar").hidden = firmado;
+      if (!firmado) {
+        $("a-atendio").value = a.atendio || ""; $("a-caracter").value = a.caracter_atendio || ""; $("a-resp").value = a.responsable || recordar("responsable"); $("a-cargo").value = a.cargo_responsable || recordar("cargo");
+        $("a-nofirma").checked = false; $("a-motivo-l").hidden = true; $("a-motivo").value = "";
+      }
+      const v = D.visitas.find(x => x.id === vid), e = v && expediente(v), w = digitos(e && e.tel);
+      $("a-wa").hidden = !(firmado && w.length === 10);
+      if (w.length === 10) $("a-wa").href = "https://wa.me/52" + w + "?text=" + encodeURIComponent("Le compartimos el acta de la visita de verificación del IMBIO a " + a.nombre + " (folio " + a.folio + "): " + urlActa(token));
+      $("a-vista").innerHTML = "<style>" + ActaVista.CSS + "</style>" + ActaVista.html(a, { url: urlActa(token), huella: d.huella, logo: logo || undefined, fotoUrl: id => "/api/acta?t=" + encodeURIComponent(token) + "&foto=" + id });
+      if (!$("dlg-acta").open) $("dlg-acta").showModal();
+      if (!firmado) requestAnimationFrame(() => { pads["a-pad1"].ajustar(); pads["a-pad2"].ajustar(); });
+    } catch (er) { toast(er.message, true); }
+  }
+  $("a-cerrar").addEventListener("click", () => { $("dlg-acta").close(); });
+  $("dlg-acta").addEventListener("close", () => { const f = acta && acta.despues; if (acta) acta.despues = null; if (f) f(); });
+  $("a-firmar-btn").addEventListener("click", async () => {
+    const nof = $("a-nofirma").checked, f1 = nof ? "" : pads["a-pad1"].png(), f2 = pads["a-pad2"].png();
+    if (!nof && !f1) { toast("Falta la firma de quien atendió", true); return; }
+    if (nof && !$("a-motivo").value.trim()) { toast("Escribe el motivo por el que no firmó", true); return; }
+    if (!f2) { toast("Falta la firma del personal del IMBIO", true); return; }
+    if (!$("a-resp").value.trim()) { toast("Escribe quién hizo la visita", true); return; }
+    if (!confirm("Al firmar, el acta queda cerrada y ya no se puede modificar. ¿Continuar?")) return;
+    recordar("responsable", $("a-resp").value.trim()); if ($("a-cargo").value.trim()) recordar("cargo", $("a-cargo").value.trim());
+    const b = $("a-firmar-btn"); b.disabled = true;
+    try {
+      await api("/api/admin/visita", { accion: "firmar", id: acta.vid, firma_atendio: f1, firma_responsable: f2, motivo_sin_firma: nof ? $("a-motivo").value : "", atendio: $("a-atendio").value, caracter_atendio: $("a-caracter").value, responsable: $("a-resp").value, cargo_responsable: $("a-cargo").value });
+      toast("Acta firmada y cerrada"); await cargar(); await abrirActa(acta.vid, acta.despues);
+    } catch (er) { toast(er.message, true); } finally { b.disabled = false; }
+  });
+  $("a-imprimir").addEventListener("click", () => { if (!window.open(urlActa(acta.token) + "&imprimir=1", "_blank")) toast("Permite las ventanas emergentes", true); });
+  $("a-copiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText(urlActa(acta.token)); toast("Enlace copiado"); } catch (e) { prompt("Copia el enlace:", urlActa(acta.token)); } });
+  $("a-compartir").addEventListener("click", async () => {
+    const u = urlActa(acta.token);
+    if (navigator.share) { try { await navigator.share({ title: "Acta " + acta.d.acta.folio, text: "Acta de visita de verificación del IMBIO · " + acta.d.acta.nombre, url: u }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(u); toast("Enlace copiado"); } catch (e) { prompt("Copia el enlace:", u); }
+  });
 
   // ---------- Eventos ----------
   function coords(txt) {
@@ -509,6 +585,7 @@
       if (ds.tabIr) { est.tab = ds.tabIr; render(); return; }
       if (ds.visitaProg) { await programarVisita(ds.visitaProg, id, parseInt(ds.vid, 10) || null); return; }
       if (ds.visitaReg) { registrarVisita(ds.visitaReg, id, parseInt(ds.vid, 10) || null); return; }
+      if (ds.acta) { if (!logo) logo = await Distintivo.logoDataUrl(); abrirActa(parseInt(ds.acta, 10)); return; }
       if (ds.visitaFotos) { verFotos(parseInt(ds.visitaFotos, 10)); return; }
       if (ds.visitaVer) { verVisita(parseInt(ds.visitaVer, 10)); return; }
       if (ds.visitaCancel) { const n = prompt("¿Cancelar la visita? Motivo (opcional):", ""); if (n === null) return; await api("/api/admin/visita", { accion: "cancelar", id: parseInt(ds.visitaCancel, 10), nota: n }); await cargar(); toast("Visita cancelada"); return; }

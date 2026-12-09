@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Acta de visita de verificación · IMBIO</title>
+<style>
+@page{size:letter;margin:.5in}
+body{margin:0;background:#E5E9EF;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.barra{position:sticky;top:0;background:#002A5C;color:#fff;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;z-index:2}
+.barra b{flex:1;min-width:180px}
+.barra button{font:inherit;font-size:.9rem;padding:7px 14px;border-radius:8px;border:1px solid #8FA3BD;background:transparent;color:#fff;cursor:pointer}
+.estado{margin:12px auto;max-width:8.5in;padding:10px 14px;border-radius:10px;font-weight:600}
+.estado.integra{background:#DCFCE7;color:#166534}.estado.borrador{background:#FEF3C7;color:#92400E}.estado.alterada,.estado.error{background:#FEE2E2;color:#B91C1C}
+.hoja{margin:0 auto 30px;max-width:8.5in;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+@media print{body{background:#fff}.barra,.estado{display:none}.hoja{box-shadow:none;margin:0}}
+</style>
+<style id="css-acta"></style>
+</head>
+<body>
+<div class="barra"><b>Acta de visita de verificación</b><button id="imprimir" type="button">🖨 Imprimir / Guardar PDF</button><button id="compartir" type="button">↗ Compartir</button></div>
+<div class="estado" id="estado">Cargando acta…</div>
+<div class="hoja" id="hoja"></div>
+<script src="assets/qrcode.js?v=1"></script>
+<script src="assets/acta-vista.js?v=1"></script>
+<script src="assets/acta-publica.js?v=1"></script>
+</body>
+</html>

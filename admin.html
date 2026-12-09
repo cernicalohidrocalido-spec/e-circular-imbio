@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Administración ECIRCULAR</title>
-<link rel="stylesheet" href="assets/admin.css?v=2">
+<link rel="stylesheet" href="assets/admin.css?v=3">
 </head>
 <body>
 <header class="barra">
@@ -104,9 +104,38 @@
 
 <dialog id="dlg-fotos" class="dlg ancho"><h2 id="f-titulo">Fotos</h2><div id="f-lista" class="miniaturas grandes"></div><div class="fila fin"><button type="button" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
 
+<dialog id="dlg-acta" class="dlg ancho acta-dlg">
+  <div class="fila" style="margin-top:0"><h2 id="a-titulo" style="flex:1;margin:0">Acta de visita</h2><button type="button" id="a-cerrar">Cerrar</button></div>
+  <p class="aviso" id="a-estado"></p>
+  <div id="a-firmar" class="campos">
+    <h3>Firmas</h3>
+    <div class="dos">
+      <label>Nombre de quien atendió<input id="a-atendio" maxlength="120"></label>
+      <label>Carácter (propietario, encargada…)<input id="a-caracter" maxlength="80"></label>
+    </div>
+    <div class="pad-caja"><span>Firma de quien atendió</span><canvas class="pad" id="a-pad1"></canvas><button type="button" data-limpiar="a-pad1">Borrar</button></div>
+    <label class="check-final" style="background:#FFFBEB;border-color:#FCD34D"><input type="checkbox" id="a-nofirma"> Quien atendió no quiso o no pudo firmar</label>
+    <label id="a-motivo-l" hidden>Motivo<input id="a-motivo" maxlength="200"></label>
+    <div class="dos">
+      <label>Quién hizo la visita<input id="a-resp" maxlength="80"></label>
+      <label>Cargo<input id="a-cargo" maxlength="80" placeholder="Ej. Inspector ambiental del IMBIO"></label>
+    </div>
+    <div class="pad-caja"><span>Firma del personal del IMBIO</span><canvas class="pad" id="a-pad2"></canvas><button type="button" data-limpiar="a-pad2">Borrar</button></div>
+    <div class="fila"><button class="si" type="button" id="a-firmar-btn">✍ Firmar y cerrar el acta</button><small class="tenue">Al firmar, el acta queda cerrada y ya no se puede modificar.</small></div>
+  </div>
+  <div class="fila" id="a-salidas">
+    <button type="button" id="a-imprimir">🖨 Imprimir / PDF</button>
+    <button type="button" id="a-compartir">↗ Compartir</button>
+    <a class="btn wa" id="a-wa" target="_blank" rel="noopener" hidden>💬 Enviar por WhatsApp al negocio</a>
+    <button type="button" id="a-copiar">🔗 Copiar enlace</button>
+  </div>
+  <div class="acta-prev" id="a-vista"></div>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/distintivo.js?v=1"></script>
-<script src="assets/admin.js?v=2"></script>
+<script src="assets/acta-vista.js?v=1"></script>
+<script src="assets/admin.js?v=3"></script>
 </body>
 </html>

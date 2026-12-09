@@ -94,3 +94,12 @@ th{background:#F8FAFC;color:var(--muted);font-weight:600}
 .tag.cumple{background:#DCFCE7;color:#166534}.tag.observaciones{background:#FEF3C7;color:var(--ambar)}.tag.no_cumple,.tag.no_localizado{background:#FEE2E2;color:var(--rojo)}
 @media (max-width:640px){.dlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0}.check .item{flex-direction:column;align-items:stretch}.seg{display:flex}.seg label{flex:1;text-align:center;padding:10px}}
 input[type=radio],input[type=checkbox]{width:auto;margin:0 6px 0 0}
+.acta-dlg{max-width:920px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pad-caja{border:1px solid var(--borde);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.pad-caja span{font-size:.86rem;color:var(--muted)}
+.pad-caja button{align-self:flex-end}
+canvas.pad{width:100%;height:160px;background:#fff;border:1px dashed #94A3B8;border-radius:8px;touch-action:none;cursor:crosshair}
+.acta-prev{margin-top:12px;border:1px solid var(--borde);border-radius:8px;overflow:auto;background:#E5E9EF;padding:8px}
+@media (max-width:640px){.dos{grid-template-columns:1fr}.acta-prev .acta{padding:14px;font-size:9pt}.acta-prev .acta .fotos img{height:1.3in}}
+.campos label.check-final{flex-direction:row;color:#1F2937}

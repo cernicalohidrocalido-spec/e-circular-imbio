@@ -1,4 +1,5 @@
-import { json, claveValida, texto, leerJson } from "../../../lib/comun.js";
+import { json, claveValida, texto, leerJson, tokenAleatorio } from "../../../lib/comun.js";
+import { datosActa, huellaActa } from "../../../lib/acta.js";
 
 const RESULTADOS = ["cumple", "observaciones", "no_cumple", "no_localizado"];
 const hoyMx = () => new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 10);
@@ -52,8 +53,9 @@ export async function onRequestPost({ request, env }) {
       const r = await db.prepare("INSERT INTO visitas (origen, origen_id, nombre, fecha, responsable) VALUES (?, ?, ?, ?, ?) RETURNING id").bind(origen, oid, texto(b.nombre, 120), hoy, texto(b.responsable, 80)).first();
       vid = r.id;
     }
-    const v = await db.prepare("SELECT origen, origen_id FROM visitas WHERE id = ?").bind(vid).first();
+    const v = await db.prepare("SELECT origen, origen_id, firmado_en FROM visitas WHERE id = ?").bind(vid).first();
     if (!v) return json({ ok: false, error: "No existe la visita" }, 404);
+    if (v.firmado_en) return json({ ok: false, error: "El acta de esta visita ya está firmada; registra una visita nueva." }, 409);
     const ck = {}; if (b.checklist && typeof b.checklist === "object") for (const k in b.checklist) ck[texto(k, 40)] = texto(b.checklist[k], 120);
     const la = parseFloat(b.lat), lo = parseFloat(b.lon), gps = enAgs(la, lo);
     await db.prepare(`UPDATE visitas SET estado = 'realizada', realizada_en = datetime('now'), resultado = ?, checklist = ?, observaciones = ?, atendio = ?,
@@ -69,6 +71,35 @@ export async function onRequestPost({ request, env }) {
     }
     await log(v.origen + " " + v.origen_id, res + (fotos.length ? " · " + fotos.length + " foto(s)" : "") + (gps ? " · GPS" : ""));
     return json({ ok: true, id: vid });
+  }
+  if (a === "preparar_acta") {
+    const v = id && await db.prepare("SELECT * FROM visitas WHERE id = ?").bind(id).first();
+    if (!v || v.estado !== "realizada") return json({ ok: false, error: "La visita aún no se registra" }, 400);
+    let token = v.token;
+    if (!token) { token = tokenAleatorio(20); await db.prepare("UPDATE visitas SET token = ? WHERE id = ?").bind(token, id).run(); }
+    return json({ ok: true, token });
+  }
+  if (a === "firmar") {
+    const v = id && await db.prepare("SELECT * FROM visitas WHERE id = ?").bind(id).first();
+    if (!v || v.estado !== "realizada") return json({ ok: false, error: "La visita aún no se registra" }, 400);
+    if (v.firmado_en) return json({ ok: false, error: "El acta ya está firmada y cerrada." }, 409);
+    const fir = x => typeof x === "string" && /^data:image\/png;base64,/.test(x) && x.length < 250000 ? x : "";
+    const fa = fir(b.firma_atendio), fr = fir(b.firma_responsable);
+    if (!fr) return json({ ok: false, error: "Falta la firma de quien hizo la visita." }, 400);
+    const sinFirma = !fa ? texto(b.motivo_sin_firma, 200) : "";
+    if (!fa && !sinFirma) return json({ ok: false, error: "Falta la firma de quien atendió (o el motivo por el que no firmó)." }, 400);
+    v.atendio = texto(b.atendio, 120) || v.atendio; v.caracter_atendio = texto(b.caracter_atendio, 80); v.responsable = texto(b.responsable, 80) || v.responsable; v.cargo_responsable = texto(b.cargo_responsable, 80);
+    if (sinFirma) v.observaciones = (v.observaciones ? v.observaciones + "\n" : "") + "Quien atendió no firmó: " + sinFirma;
+    const pre = await datosActa(db, v);
+    v.nombre = pre.nombre; v.domicilio = pre.domicilio; v.firma_atendio = fa; v.firma_responsable = fr;
+    v.firmado_en = new Date().toISOString().replace("T", " ").slice(0, 19);
+    v.token = v.token || tokenAleatorio(20);
+    const huella = await huellaActa(await datosActa(db, v));
+    await db.prepare(`UPDATE visitas SET nombre = ?, domicilio = ?, atendio = ?, caracter_atendio = ?, responsable = ?, cargo_responsable = ?, observaciones = ?,
+      firma_atendio = ?, firma_responsable = ?, firmado_en = ?, token = ?, huella = ? WHERE id = ? AND firmado_en IS NULL`)
+      .bind(v.nombre, v.domicilio, v.atendio, v.caracter_atendio, v.responsable, v.cargo_responsable, v.observaciones, fa || null, fr, v.firmado_en, v.token, huella, id).run();
+    await log("visita " + id, "acta firmada " + huella.slice(0, 12));
+    return json({ ok: true, token: v.token, huella });
   }
   return json({ ok: false, error: "Acción no válida" }, 400);
 }

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar distintivo · ECIRCULAR</title>
+<meta name="description" content="Verifica que un distintivo del programa de economía circular ECIRCULAR del IMBIO de Pabellón de Arteaga sea auténtico y esté vigente.">
+<style>
+:root{--imbio:#002A5C;--verde:#15803D;--rojo:#B91C1C;--borde:#D6DEE8}
+*{box-sizing:border-box}
+body{margin:0;background:#F4F7FA;color:#1F2937;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--imbio);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center}
+header img{width:40px;height:40px;border-radius:50%;background:#fff}
+header b{display:block;font-size:1rem}
+header small{color:#C7D2E0}
+main{flex:1;width:100%;max-width:520px;margin:0 auto;padding:24px 16px}
+.caja{background:#fff;border:1px solid var(--borde);border-radius:16px;padding:22px;text-align:center}
+.icono{font-size:3rem;line-height:1}
+.estado{font-size:1.4rem;font-weight:800;margin:8px 0 4px}
+.ok .estado{color:var(--verde)}
+.mal .estado{color:var(--rojo)}
+.ok{border-color:#86EFAC;box-shadow:0 0 0 3px #DCFCE7}
+.mal{border-color:#FCA5A5;box-shadow:0 0 0 3px #FEE2E2}
+.nombre{font-size:1.5rem;font-weight:800;margin:14px 0 2px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:18px 0 0;font-size:.95rem}
+dt{color:#6B7280}dd{margin:0;font-weight:600}
+form{display:flex;gap:8px;margin-top:18px}
+input{flex:1;font:inherit;padding:10px 12px;border:1px solid var(--borde);border-radius:10px;text-transform:uppercase}
+button{font:inherit;padding:10px 16px;border-radius:10px;border:0;background:var(--imbio);color:#fff;cursor:pointer}
+p.nota{color:#4B5563;font-size:.9rem;margin-top:18px}
+a{color:var(--imbio)}
+footer{text-align:center;padding:16px;font-size:.85rem;color:#6B7280}
+</style>
+</head>
+<body>
+<header><img src="assets/logo_ayuntamiento.jpg" alt=""><div><b>Verificación de distintivos</b><small>ECIRCULAR · IMBIO · Pabellón de Arteaga</small></div></header>
+<main>
+  <div class="caja" id="res"><p>Escribe el folio que aparece en el distintivo.</p></div>
+  <form id="f"><input id="folio" placeholder="Ej. TV-2026-001" maxlength="14" aria-label="Folio del distintivo" autocomplete="off"><button>Verificar</button></form>
+  <p class="nota">Los distintivos del programa ECIRCULAR los entrega el Instituto Municipal de Biodiversidad y Protección Ambiental (IMBIO) de Pabellón de Arteaga a negocios que participan en composta, reparación, reúso o reciclaje. Si un distintivo no aparece aquí o está revocado, avísanos.</p>
+  <p class="nota"><a href="/">Conoce el programa ECIRCULAR</a></p>
+</main>
+<footer>H. Ayuntamiento de Pabellón de Arteaga · IMBIO</footer>
+<script src="assets/verificar.js?v=1"></script>
+</body>
+</html>

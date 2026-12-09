@@ -67,3 +67,30 @@ th{background:#F8FAFC;color:var(--muted);font-weight:600}
 #toast.ver{opacity:1}
 #toast.error{background:var(--rojo)}
 @media (max-width:760px){.dist-grid{grid-template-columns:1fr}.dist-vista{order:-1;max-width:360px;margin:0 auto}.barra small{display:none}}
+.dlg.visita{max-width:720px}
+.dlg h3{color:var(--imbio);font-size:.95rem;margin:16px 0 6px}
+.check{display:flex;flex-direction:column;gap:6px}
+.check .item{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--borde);border-radius:10px;padding:8px 10px;flex-wrap:wrap}
+.check .item span{flex:1;min-width:200px}
+.seg{display:inline-flex;border:1px solid var(--borde);border-radius:8px;overflow:hidden}
+.seg label{padding:6px 12px;cursor:pointer;font-size:.86rem;border-left:1px solid var(--borde);user-select:none}
+.seg label:first-child{border-left:0}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--imbio);color:#fff}
+.seg label.si:has(input:checked){background:var(--verde)}
+.seg label.no:has(input:checked){background:var(--rojo)}
+.resultado{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px}
+.resultado label{border:1px solid var(--borde);border-radius:10px;padding:10px;cursor:pointer}
+.resultado label:has(input:checked){border-color:var(--imbio);background:#EEF3F9;font-weight:600}
+.check-final{display:flex;gap:8px;align-items:center;margin-top:12px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;padding:10px;font-weight:600}
+.check-final input{width:auto}
+.miniaturas{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.miniaturas img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--borde)}
+.miniaturas.grandes img{width:min(100%,320px);height:auto}
+.miniaturas .x{position:relative}
+.miniaturas .x button{position:absolute;top:2px;right:2px;padding:0 6px;background:#fff}
+.tag.visita{background:#EEF2FF;color:#3730A3;cursor:pointer}
+.tag.atrasada{background:#FEE2E2;color:var(--rojo)}
+.tag.cumple{background:#DCFCE7;color:#166534}.tag.observaciones{background:#FEF3C7;color:var(--ambar)}.tag.no_cumple,.tag.no_localizado{background:#FEE2E2;color:var(--rojo)}
+@media (max-width:640px){.dlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0}.check .item{flex-direction:column;align-items:stretch}.seg{display:flex}.seg label{flex:1;text-align:center;padding:10px}}
+input[type=radio],input[type=checkbox]{width:auto;margin:0 6px 0 0}

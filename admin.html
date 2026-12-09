@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Administración ECIRCULAR</title>
-<link rel="stylesheet" href="assets/admin.css?v=1">
+<link rel="stylesheet" href="assets/admin.css?v=2">
 </head>
 <body>
 <header class="barra">
@@ -74,9 +74,39 @@
   </div>
 </dialog>
 
+<dialog id="dlg-visita" class="dlg ancho visita">
+  <form id="form-visita" onsubmit="return false">
+    <h2 id="v-titulo">Visita de verificación</h2>
+    <div id="v-datos" class="priv"></div>
+    <h3>Lista de verificación</h3>
+    <div id="v-check" class="check"></div>
+    <div id="v-textos" class="campos"></div>
+    <h3>Evidencia</h3>
+    <div class="fila"><button type="button" id="v-gps">📍 Tomar ubicación aquí</button><span id="v-gps-txt" class="tenue">Sin ubicación</span></div>
+    <div class="fila"><label class="btn" for="v-fotos">📷 Agregar fotos</label><input type="file" id="v-fotos" accept="image/*" capture="environment" multiple hidden><small class="tenue">Hasta 4 · se reducen automáticamente</small></div>
+    <div id="v-mini" class="miniaturas"></div>
+    <div class="campos">
+      <label>Persona que atendió<input id="v-atendio" maxlength="120"></label>
+      <label>Quién hizo la visita<input id="v-responsable" maxlength="80"></label>
+      <label>Observaciones<textarea id="v-obs" maxlength="1500"></textarea></label>
+    </div>
+    <h3>Resultado</h3>
+    <div class="resultado" id="v-res">
+      <label><input type="radio" name="res" value="cumple"> ✅ Cumple</label>
+      <label><input type="radio" name="res" value="observaciones"> 🟡 Cumple con observaciones</label>
+      <label><input type="radio" name="res" value="no_cumple"> ❌ No cumple</label>
+      <label><input type="radio" name="res" value="no_localizado"> 🚫 No se localizó / cerrado</label>
+    </div>
+    <label class="check-final" id="v-aprobar-l" hidden><input type="checkbox" id="v-aprobar"> <span id="v-aprobar-txt"></span></label>
+    <div class="fila fin"><button type="button" id="v-cancelar">Cancelar</button><button type="button" class="si" id="v-guardar">Guardar visita</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-fotos" class="dlg ancho"><h2 id="f-titulo">Fotos</h2><div id="f-lista" class="miniaturas grandes"></div><div class="fila fin"><button type="button" onclick="this.closest('dialog').close()">Cerrar</button></div></dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="assets/qrcode.js?v=1"></script>
 <script src="assets/distintivo.js?v=1"></script>
-<script src="assets/admin.js?v=1"></script>
+<script src="assets/admin.js?v=2"></script>
 </body>
 </html>
